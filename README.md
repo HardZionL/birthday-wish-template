@@ -140,7 +140,6 @@
 ### 一、准备服务器
 
 - Ubuntu 22.04 / 24.04 等 Linux 服务器，具有公网 IPv4 地址。
-- Ubuntu 22.04 / 24.04，具有公网 IPv4 地址。
 - Node.js 22 或更高版本（若尚未安装，可执行下面命令）：
 
 ~~~bash
@@ -150,6 +149,7 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 node -v
 ~~~
+
 - 云厂商安全组放行 **TCP 8000**。需要让收件人的手机访问时，通常需允许公网访问。
 - 如果系统启用了 UFW，部署脚本会尝试放行 TCP 8000。
 
