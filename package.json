@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "audit": "node scripts/audit-public.mjs"
+    "audit": "node scripts/audit-public.mjs",
+    "test:cards": "node scripts/smoke-cards.mjs"
   },
   "engines": {
     "node": ">=22"

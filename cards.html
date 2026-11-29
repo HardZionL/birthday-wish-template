@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee7">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'">
+  <meta name="description" content="选择五款贝母生日贺卡，填写日期和称呼，生成可扫码打开的高清邀请卡。所有内容在浏览器本地处理。">
+  <title>Birthday Card Atelier · 生日贺卡工坊</title>
+  <link rel="stylesheet" href="./cards.css">
+  <script src="./vendor/qrcode.min.js" defer></script>
+  <script src="./cards.js" defer></script>
+</head>
+<body>
+  <div class="atelier-shell">
+    <header class="atelier-header">
+      <a class="back-link" href="./index.html" aria-label="返回生日纪念册">← <span>返回纪念册</span></a>
+      <div class="atelier-mark"><span class="mark-gem">✧</span> BIRTHDAY CARD ATELIER</div>
+      <span class="privacy-chip"><span></span> 本地生成 · 不上传资料</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A LITTLE CARD, A BIG SURPRISE</p>
+        <h1>把一份心意，<em>认真装帧。</em></h1>
+        <p class="intro-copy">从五款贝母主题贺卡中选一款，填入祝福网页链接，即可生成专属二维码邀请卡。</p>
+      </section>
+
+      <section class="template-section" aria-labelledby="templateHeading">
+        <div class="section-heading">
+          <div><span class="section-kicker">01 / THE COLLECTION</span><h2 id="templateHeading">选择贺卡款式</h2></div>
+          <span class="section-hint">共 5 款 · 可随时切换</span>
+        </div>
+        <div class="template-grid" id="templateGrid">
+          <button class="template-option is-active" type="button" data-template="navy-minimal" aria-pressed="true">
+            <span class="template-image"><img src="./assets/cards/navy-minimal.avif" alt="深蓝鎏金极简贺卡预览" loading="eager"></span>
+            <span class="template-name">深蓝鎏金</span><span class="template-sub">极简 · E 底版</span>
+          </button>
+          <button class="template-option" type="button" data-template="navy-pearl-type" aria-pressed="false">
+            <span class="template-image"><img src="./assets/cards/navy-pearl-type.avif" alt="深蓝母贝字体贺卡预览" loading="lazy"></span>
+            <span class="template-name">深蓝母贝</span><span class="template-sub">虹彩字体 · 珍珠光</span>
+          </button>
+          <button class="template-option" type="button" data-template="navy-crescent" aria-pressed="false">
+            <span class="template-image"><img src="./assets/cards/navy-crescent.avif" alt="深蓝贝母月牙贺卡预览" loading="lazy"></span>
+            <span class="template-name">贝母月牙</span><span class="template-sub">月牙 · 星芒 · 深蓝</span>
+          </button>
+          <button class="template-option" type="button" data-template="pink-envelope" aria-pressed="false">
+            <span class="template-image"><img src="./assets/cards/pink-envelope.avif" alt="粉色贝母信封贺卡预览" loading="lazy"></span>
+            <span class="template-name">贝母封印</span><span class="template-sub">信封 · 透纱 · 心形封印</span>
+          </button>
+          <button class="template-option" type="button" data-template="pink-rose" aria-pressed="false">
+            <span class="template-image"><img src="./assets/cards/pink-rose.avif" alt="粉色贝母玫瑰贺卡预览" loading="lazy"></span>
+            <span class="template-name">贝母玫瑰</span><span class="template-sub">玫瑰枝影 · 淡粉纸感</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="贺卡编辑与预览">
+        <div class="editor-panel">
+          <div class="section-heading compact">
+            <div><span class="section-kicker">02 / PERSONAL TOUCH</span><h2>填写贺卡信息</h2></div>
+          </div>
+          <form id="cardForm" autocomplete="off">
+            <label class="field-label" for="targetUrl">祝福网页链接 <span class="required">必填</span></label>
+            <input id="targetUrl" name="targetUrl" type="url" inputmode="url" placeholder="填写可公开访问的网页链接" required maxlength="2048">
+            <p class="field-help">扫码后打开的网页地址。请使用收件人能够访问的公开 HTTPS 链接。</p>
+
+            <div class="field-grid">
+              <div>
+                <label class="field-label" for="recipient">收件人称呼 <span class="optional">选填</span></label>
+                <input id="recipient" name="recipient" type="text" maxlength="24" placeholder="留空则不显示">
+              </div>
+              <div>
+                <label class="field-label" for="dateText">日期 <span class="optional">选填</span></label>
+                <input id="dateText" name="dateText" type="text" maxlength="28" placeholder="输入要展示的日期">
+              </div>
+            </div>
+            <div class="privacy-note"><span class="note-icon">✦</span><span>链接、称呼和日期只在当前浏览器中用于生成图片，不会发送到服务器，也不会写入仓库。</span></div>
+            <div class="form-actions">
+              <button class="download-button" id="downloadButton" type="button" disabled><span>下载高清 PNG</span><span aria-hidden="true">↗</span></button>
+              <button class="reset-button" id="resetButton" type="button">清空信息</button>
+            </div>
+            <p class="status-line" id="statusLine" role="status" aria-live="polite">先填写祝福网页链接，即可生成二维码。</p>
+          </form>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-heading"><div><span class="section-kicker">03 / LIVE PREVIEW</span><h2>贺卡预览</h2></div><span class="preview-size">高清导出 1800 × 2700</span></div>
+          <div class="preview-stage"><canvas id="cardPreview" width="1024" height="1536" aria-label="正在生成的生日二维码贺卡预览"></canvas></div>
+          <p class="preview-caption">二维码会嵌入原图中的留白框内；不填写日期或称呼时，对应文字保持空白。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="atelier-footer"><span>DESIGNED WITH CARE</span><span>FIVE PEARL-INSPIRED INVITATIONS · 2026</span></footer>
+  </div>
+</body>
+</html>

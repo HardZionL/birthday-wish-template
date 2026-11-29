@@ -681,3 +681,27 @@ body:before{opacity:.085}
   .lomo-your-cake{width:57px;height:68px;right:3%;bottom:6%;padding:4px 4px 11px}
   .lomo-your-cake figcaption{font-size:6px}
 }
+
+
+/* Standalone QR invitation-card studio entry. */
+.lomo-navigation .lomo-card-studio-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  flex:0 0 auto;padding:9px 10px;margin-left:3px;
+  border:1px solid #dfc7b2;border-radius:999px;
+  background:#fff9f3;color:#8b6263;text-decoration:none;
+  font:600 clamp(10px,.82vw,12px)/1 var(--lomo-serif);
+  white-space:nowrap;transition:transform .2s,background .2s,border-color .2s;
+}
+.lomo-navigation .lomo-card-studio-link:hover{
+  transform:translateY(-1px);background:#fffdf9;border-color:#bd9b78;color:#79505a;
+}
+.lomo-navigation .lomo-card-studio-link:focus-visible{
+  outline:2px solid #b88a79;outline-offset:3px;
+}
+@media(max-width:840px){
+  .lomo-navigation .lomo-card-studio-link{
+    min-height:44px;width:100%;margin:0;padding:9px 6px;
+    border-radius:6px;background:#fff9f4;border-color:#e4c7c6;
+    font-size:12px;
+  }
+}

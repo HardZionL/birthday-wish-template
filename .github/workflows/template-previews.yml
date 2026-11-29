@@ -31,9 +31,12 @@ jobs:
         run: |
           node --check server.mjs
           node --check admin.js
+          node --check cards.js
           bash -n deploy.sh
       - name: Smoke-test online server and admin APIs
         run: node scripts/smoke-server.mjs
+      - name: Smoke-test five QR card templates
+        run: node scripts/smoke-cards.mjs
       - name: Audit public template files
         run: node scripts/audit-public.mjs
       - name: Capture complete desktop and mobile pages
