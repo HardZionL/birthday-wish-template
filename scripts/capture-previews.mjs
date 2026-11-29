@@ -14,7 +14,7 @@ const config = context.window.BIRTHDAY_CONFIG;
 if (config.photos?.length || config.wallpaper || config.cakePhoto || config.mapImage) throw new Error('Private media found in demo config.');
 
 await mkdir(resolve(root, 'docs/previews'), { recursive:true });
-const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.avif':'image/avif', '.jpg':'image/png' };
+const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.avif':'image/avif', '.jpg':'image/jpeg' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -64,6 +64,39 @@ try {
       await page.screenshot({ path:file, type:'jpeg', quality:88, fullPage:true, animations:'disabled', caret:'hide' });
       console.log('Captured full page:', file, '(' + title + ')');
     }
+    await page.close();
+  }
+  // Capture the standalone QR card studio with safe, generic demonstration values.
+  // These are rendered locally and never sent to a server.
+  for (const [device, width, height] of [['desktop',1440,1000],['mobile',390,844]]) {
+    const page = await browser.newPage({
+      viewport:{width,height},
+      deviceScaleFactor:1,
+      reducedMotion:'reduce',
+      isMobile:device==='mobile',
+      hasTouch:device==='mobile'
+    });
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin) return route.continue();
+      return route.abort();
+    });
+    page.on('pageerror', error => failures.push('card studio ' + device + ': ' + error.message));
+    const response = await page.goto(origin + '/cards.html', { waitUntil:'networkidle' });
+    if (!response?.ok()) throw new Error('Card studio page failed on ' + device);
+    await page.locator('#targetUrl').fill('https://example.com/birthday');
+    await page.locator('#recipient').fill('最特别的你');
+    await page.locator('#dateText').fill('生日当天');
+    await page.locator('[data-template="pink-rose"]').click();
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#cardPreview');
+      return canvas?.dataset.rendered === 'true' && canvas?.dataset.hasQr === 'true';
+    }, null, { timeout:15000 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(450);
+    const file = 'docs/previews/card-studio-' + device + '.jpg';
+    await page.screenshot({ path:file, type:'jpeg', quality:90, fullPage:true, animations:'disabled', caret:'hide' });
+    console.log('Captured card studio:', file);
     await page.close();
   }
   if (failures.length) throw new Error('Browser runtime errors: ' + failures.join(' | '));
