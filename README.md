@@ -342,3 +342,18 @@ Windows 也可用 py 代替 python。访问 http://127.0.0.1:8000/，Ctrl+C 停�
 ## 开发者：重新生成页面截图
 
 仓库的 GitHub Actions 会在 `main` 分支的页面代码更新后，先执行公开文件审计，再用 Chromium 重新截取九个桌面页面与九个移动端整页截图，并提交到 `docs/previews/`。如需本机生成，可运行 `npm install --no-save --package-lock=false playwright qrcode`、`npx playwright install chromium`、`node scripts/capture-previews.mjs`。截图脚本只接受未经修改的通用示例配置；发现私人照片或自定义配置时会拒绝截图。发布前仍应人工复核，自动扫描不能替代完整安全审计。
+
+## 独立在线预览：生日贺卡工坊
+
+本仓库包含独立的五款贺卡静态预览站。部署完成后，访客打开站点首页即可选择「深蓝鎏金」「深蓝母贝」「贝母月牙」「贝母封印」「贝母玫瑰」，填写祝福网页链接、称呼和日期，实时预览并下载 1800 × 2700 PNG。
+
+- 预期站点地址：`https://hardzionl.github.io/birthday-wish-template/`
+- 自动部署工作流：`.github/workflows/card-studio-pages.yml`
+- 发布内容只包括贺卡页面、样式、脚本、二维码库及五张脱敏底图；不会发布生日纪念册后台、服务器配置、`data/`、`uploads/` 或私人照片。
+- 二维码在访客浏览器本地生成；填写的链接、称呼和日期不会上传或保存到仓库。
+- 项目源站的原始 `index.html`、在线后台和服务器部署流程不被替换；Pages 构建时仅将 `cards.html` 作为独立预览站首页。
+
+### 首次启用 GitHub Pages（仅需一次）
+
+当前仓库尚未启用 GitHub Pages。仓库管理员需要打开 GitHub 仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。完成后，在 **Actions → Deploy standalone birthday card studio → Run workflow** 启动首次发布；此后贺卡页面、脚本或素材更新到 `main` 时会自动重新部署。
+
