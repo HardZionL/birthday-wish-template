@@ -140,15 +140,31 @@
 ### 一、准备服务器
 
 - Ubuntu 22.04 / 24.04 等 Linux 服务器，具有公网 IPv4 地址。
-- 安装 Node.js 22 或更高版本。
+- Ubuntu 22.04 / 24.04，具有公网 IPv4 地址。
+- Node.js 22 或更高版本（若尚未安装，可执行下面命令）：
+
+~~~bash
+sudo apt update
+sudo apt install -y curl
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs
+node -v
+~~~
 - 云厂商安全组放行 **TCP 8000**。需要让收件人的手机访问时，通常需允许公网访问。
 - 如果系统启用了 UFW，部署脚本会尝试放行 TCP 8000。
 
 ### 二、上传并启动（尽量只需一次）
 
-1. 下载本仓库 ZIP 并完整解压。
-2. 将整个文件夹放到服务器的 /opt/birthday-wish-template。
-3. SSH 登录服务器，执行：
+1. SSH 登录服务器，先安装 Git 并将模板下载到 /opt：
+
+~~~bash
+sudo apt install -y git
+sudo git clone https://github.com/HardZionL/birthday-wish-template.git /opt/birthday-wish-template
+~~~
+
+如果不想使用 Git，也可以下载本仓库 ZIP，完整解压后将文件夹放到同一目录。
+
+2. 执行部署脚本：
 
 ~~~bash
 cd /opt/birthday-wish-template

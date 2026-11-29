@@ -31,6 +31,7 @@ jobs:
         run: |
           node --check server.mjs
           node --check admin.js
+          bash -n deploy.sh
       - name: Smoke-test online server and admin APIs
         run: node scripts/smoke-server.mjs
       - name: Audit public template files
