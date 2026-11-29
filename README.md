@@ -4,6 +4,38 @@
 
 **无需服务器、域名、数据库、API、账号、Node.js 或 Python。** 这是从最新版前端整理的独立本地模板，不包含生产站后台。
 
+## 在线贺卡工坊 · 先体验，再制作
+
+<blockquote>
+  <strong><a href="https://hardzionl.github.io/birthday-wish-template/">立即打开在线贺卡工坊 →</a></strong><br>
+  选择五款贝母主题贺卡，填写祝福网页链接，实时预览并下载 1800 × 2700 高清 PNG。无需注册、登录、安装软件或连接 Vercel。
+</blockquote>
+
+**桌面端 · 工坊实际界面**（含五款选择、填写信息和贺卡实时预览）
+
+<img src="./docs/previews/card-studio-desktop.jpg" alt="生日贺卡工坊桌面端完整界面截图" width="100%">
+
+<details>
+<summary>查看手机端实际界面</summary>
+
+<img src="./docs/previews/card-studio-mobile.jpg" alt="生日贺卡工坊手机端完整界面截图" width="320">
+
+</details>
+
+### 只需 3 步
+
+1. **选择款式。** 在页面上方选择喜欢的贺卡：深蓝鎏金、深蓝母贝、贝母月牙、贝母封印或贝母玫瑰。可以随时切换，已填写的信息会保留。
+2. **填写信息。** 粘贴收件人能够访问的祝福网页链接（必填）；称呼和日期均为选填，留空就不会显示。右侧/下方会实时生成二维码与贺卡预览。
+3. **下载并发送。** 点击「下载高清 PNG」，得到 1800 × 2700 图片。发送图片给收件人，对方用手机相机或微信扫一扫，便会打开二维码中对应的网页。
+
+### 使用前请注意
+
+- **先准备好要打开的网页。** 贺卡工坊只负责把网址制成二维码，不会替你创建、托管或发布生日网站。
+- 请填写收件人可以从互联网访问的完整网址，优先使用 `https://...`。本机 `file://`、`localhost` 或仅局域网可访问的地址，异地收件人通常无法打开。
+- 链接、称呼和日期由当前浏览器本地绘制，不会上传到服务器或写入 GitHub 仓库；页面刷新后也不会替你保存填写内容。
+- 导出的 PNG 会包含二维码以及你填写的称呼、日期。二维码可被任何扫描者读取，请确认目标网页本身的访问权限和分享范围。
+- 公开演示站只包含五张通用、日期脱敏的贺卡底图，不包含私人照片、真实收件人信息或私人祝福内容。
+
 ## 完整页面效果预览
 
 以下均为 Chromium 实际运行本地网页后截取的**整页效果图**，不是单独素材或局部组件。每张截图均包含该章节的顶栏、主视觉、内容布局、底部导航和页脚；同时提供桌面端与手机端视口。
@@ -294,17 +326,19 @@ Windows 也可用 py 代替 python。访问 http://127.0.0.1:8000/，Ctrl+C 停�
 
 **二维码不能让另一台设备直接读取你电脑的本地文件。** 本地版本没有公网链接、七天有效期或远程撤销。配置和 ZIP 未加密，收件人可保存照片及截图；不要公开私人配置或图片。
 
-## 独立二维码贺卡工坊
+## 贺卡工坊：模板与实现
 
-生日纪念册顶部导航新增「贺卡工坊」，也可以直接打开 `cards.html`。它是独立页面，不会改变原有九个生日故事章节、在线管理后台或照片管理流程。
+贺卡工坊与九章生日纪念册相互独立。用户可从在线预览站直接进入，也可下载模板后在本地打开 `cards.html`。
 
-- **五款模板：** 深蓝鎏金极简、深蓝母贝字体、深蓝贝母月牙、粉色贝母信封、粉色贝母玫瑰。
-- **填写信息：** 粘贴收件人能够访问的网页链接；称呼和日期均为选填，留空时不显示。
-- **实时预览：** 切换款式时保留已填写的信息，二维码自动放入对应贺卡的留白框。
-- **高清导出：** 下载 1800 × 2700 PNG，适合转发和打印。
-- **隐私：** 二维码由本地 vendored JavaScript 在浏览器中生成；链接、称呼和日期只用于当前页面绘制，不上传、不写入配置，也不保存到服务器。五张公开模板只含脱敏后的通用画面。
+五款样式分别为：深蓝鎏金极简、深蓝母贝虹彩字体、深蓝贝母月牙、粉色贝母信封封印、粉色贝母玫瑰。所有贺卡均使用原始脱敏底图，二维码和文字按各款独立坐标绘制，不会重绘或替换底图。
 
-**二维码只负责编码网址，不会替你发布网页。** 请填写收件人可以访问的公网 HTTPS 地址；本机 `file://`、`localhost` 或局域网地址通常无法让异地收件人打开。临时 HTTP 地址可以生成，但页面会提示优先使用 HTTPS。若本机浏览器限制直接打开 HTML，可在模板目录运行上方的 Python 本地服务器命令，再访问 `/cards.html`。
+- 页面：`cards.html`
+- 交互与本地绘制：`cards.js`
+- 页面样式：`cards.css`
+- 五款底图：`assets/cards/`
+- 本地二维码库：`vendor/qrcode.min.js`
+
+在线版与本地版使用同一套贺卡代码；在线版由 GitHub Pages 提供静态文件，不需要 Node.js 服务端或数据库。
 
 ## 文件结构
 
@@ -343,17 +377,13 @@ Windows 也可用 py 代替 python。访问 http://127.0.0.1:8000/，Ctrl+C 停�
 
 仓库的 GitHub Actions 会在 `main` 分支的页面代码更新后，先执行公开文件审计，再用 Chromium 重新截取九个桌面页面与九个移动端整页截图，并提交到 `docs/previews/`。如需本机生成，可运行 `npm install --no-save --package-lock=false playwright qrcode`、`npx playwright install chromium`、`node scripts/capture-previews.mjs`。截图脚本只接受未经修改的通用示例配置；发现私人照片或自定义配置时会拒绝截图。发布前仍应人工复核，自动扫描不能替代完整安全审计。
 
-## 独立在线预览：生日贺卡工坊
+## 在线贺卡工坊：发布与维护
 
-本仓库包含独立的五款贺卡静态预览站。部署完成后，访客打开站点首页即可选择「深蓝鎏金」「深蓝母贝」「贝母月牙」「贝母封印」「贝母玫瑰」，填写祝福网页链接、称呼和日期，实时预览并下载 1800 × 2700 PNG。
+- **在线地址：** [https://hardzionl.github.io/birthday-wish-template/](https://hardzionl.github.io/birthday-wish-template/)
+- **发布方式：** GitHub Pages，Source 已设置为 GitHub Actions。
+- **自动部署：** `.github/workflows/card-studio-pages.yml`。贺卡页面、脚本、二维码库或五款底图更新到 `main` 后，会自动重新构建并发布。
+- **隔离原则：** Pages 工作流只打包 `cards.html`（作为站点首页）、`cards.css`、`cards.js`、本地二维码库和 `assets/cards/` 五张底图；不会把生日纪念册原首页、在线管理后台、服务器配置、`data/`、`uploads/` 或私人照片发布到这个预览站。
+- **截图更新：** `.github/workflows/template-previews.yml` 会在公开文件审计和贺卡功能测试通过后，使用 Chromium 生成桌面端、手机端工坊截图，并更新到 `docs/previews/`。
+- **查看发布结果：** [GitHub Actions 工作流记录](https://github.com/HardZionL/birthday-wish-template/actions)。
 
-- 预期站点地址：`https://hardzionl.github.io/birthday-wish-template/`
-- 自动部署工作流：`.github/workflows/card-studio-pages.yml`
-- 发布内容只包括贺卡页面、样式、脚本、二维码库及五张脱敏底图；不会发布生日纪念册后台、服务器配置、`data/`、`uploads/` 或私人照片。
-- 二维码在访客浏览器本地生成；填写的链接、称呼和日期不会上传或保存到仓库。
-- 项目源站的原始 `index.html`、在线后台和服务器部署流程不被替换；Pages 构建时仅将 `cards.html` 作为独立预览站首页。
-
-### 首次启用 GitHub Pages（仅需一次）
-
-当前仓库尚未启用 GitHub Pages。仓库管理员需要打开 GitHub 仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。完成后，在 **Actions → Deploy standalone birthday card studio → Run workflow** 启动首次发布；此后贺卡页面、脚本或素材更新到 `main` 时会自动重新部署。
-
+如需修改五款贺卡的显示、二维码位置或导出逻辑，请编辑 `cards.js`、`cards.css` 或 `assets/cards/` 中对应素材，再提交到 `main`。不要把私人日期、姓名、照片、真实邀请链接或用户填写内容写进公开 README、演示截图和素材。
