@@ -13,11 +13,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-01.png" alt="01 首页 · 拆开礼物 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-01.jpg" alt="01 首页 · 拆开礼物 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-01.png" alt="01 首页 · 拆开礼物 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-01.jpg" alt="01 首页 · 拆开礼物 手机端完整网页截图" width="320">
 
 </details>
 
@@ -26,11 +26,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-02.png" alt="02 拍立得 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-02.jpg" alt="02 拍立得 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-02.png" alt="02 拍立得 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-02.jpg" alt="02 拍立得 手机端完整网页截图" width="320">
 
 </details>
 
@@ -39,11 +39,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-03.png" alt="03 回忆胶卷 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-03.jpg" alt="03 回忆胶卷 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-03.png" alt="03 回忆胶卷 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-03.jpg" alt="03 回忆胶卷 手机端完整网页截图" width="320">
 
 </details>
 
@@ -52,11 +52,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-04.png" alt="04 旅行地图 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-04.jpg" alt="04 旅行地图 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-04.png" alt="04 旅行地图 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-04.jpg" alt="04 旅行地图 手机端完整网页截图" width="320">
 
 </details>
 
@@ -65,11 +65,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-05.png" alt="05 幸运彩票 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-05.jpg" alt="05 幸运彩票 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-05.png" alt="05 幸运彩票 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-05.jpg" alt="05 幸运彩票 手机端完整网页截图" width="320">
 
 </details>
 
@@ -78,11 +78,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-06.png" alt="06 爱心老虎机 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-06.jpg" alt="06 爱心老虎机 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-06.png" alt="06 爱心老虎机 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-06.jpg" alt="06 爱心老虎机 手机端完整网页截图" width="320">
 
 </details>
 
@@ -91,11 +91,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-07.png" alt="07 手机回忆 · 午夜锁屏 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-07.jpg" alt="07 手机回忆 · 午夜锁屏 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-07.png" alt="07 手机回忆 · 午夜锁屏 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-07.jpg" alt="07 手机回忆 · 午夜锁屏 手机端完整网页截图" width="320">
 
 </details>
 
@@ -104,11 +104,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-08.png" alt="08 便签情书 · 生日蛋糕 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-08.jpg" alt="08 便签情书 · 生日蛋糕 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-08.png" alt="08 便签情书 · 生日蛋糕 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-08.jpg" alt="08 便签情书 · 生日蛋糕 手机端完整网页截图" width="320">
 
 </details>
 
@@ -117,11 +117,11 @@
 
 **桌面端 · 完整页面（1440px）**
 
-<img src="./docs/previews/desktop-09.png" alt="09 门后的惊喜 桌面端完整网页截图" width="100%">
+<img src="./docs/previews/desktop-09.jpg" alt="09 门后的惊喜 桌面端完整网页截图" width="100%">
 
 **移动端 · 完整页面（390px）**
 
-<img src="./docs/previews/mobile-09.png" alt="09 门后的惊喜 手机端完整网页截图" width="320">
+<img src="./docs/previews/mobile-09.jpg" alt="09 门后的惊喜 手机端完整网页截图" width="320">
 
 </details>
 

@@ -14,7 +14,7 @@ const config = context.window.BIRTHDAY_CONFIG;
 if (config.photos?.length || config.wallpaper || config.cakePhoto || config.mapImage) throw new Error('Private media found in demo config.');
 
 await mkdir(resolve(root, 'docs/previews'), { recursive:true });
-const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.avif':'image/avif', '.png':'image/png' };
+const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.avif':'image/avif', '.jpg':'image/png' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -60,8 +60,8 @@ try {
         return images.every(img => img.complete && img.naturalWidth > 0);
       }, null, { timeout:20000 });
       await page.waitForTimeout(650);
-      const file = 'docs/previews/' + device + '-' + number + '.png';
-      await page.screenshot({ path:file, fullPage:true, animations:'disabled', caret:'hide' });
+      const file = 'docs/previews/' + device + '-' + number + '.jpg';
+      await page.screenshot({ path:file, type:'jpeg', quality:88, fullPage:true, animations:'disabled', caret:'hide' });
       console.log('Captured full page:', file, '(' + title + ')');
     }
     await page.close();
