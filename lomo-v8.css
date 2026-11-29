@@ -1,0 +1,382 @@
+/* LOMO DREAM DIARY v8 — reference-grounded interactive lockscreen & cake.
+   Two actual iPhone compositions and a 4-stage DOM cake, not screenshots.
+   Visual assets are decorative, real owner photos remain independently loaded. */
+:root{--v8-ink:#584449;--v8-berry:#aa667b;--v8-cream:#fff9f2;--v8-peach:#f5e4de;--v8-line:#e5c6bc;--v8-serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--v8-hand:"KaiTi","STKaiti",cursive;--v8-ease:cubic-bezier(.22,1,.36,1)}
+.scene--phone.scene--lomo.scene--full,.scene--notes.scene--lomo.scene--full{
+ display:block!important;grid-template-columns:none!important;
+ position:relative!important;
+ padding:0!important;min-height:0!important;
+ background:#faece4!important;overflow:visible!important;text-align:left!important;
+}
+.scene--phone>.lomo-chapter-banner,.scene--notes>.lomo-chapter-banner{display:none!important}
+.scene--phone>.scrap-ambient,.scene--notes>.scrap-ambient{display:none!important}
+.scene--phone .v8-lock-page,.scene--notes .v8-cake-page{position:relative;z-index:3;width:100%;min-width:0}
+.scene--phone .v8-lock-page{padding:28px clamp(15px,3.3vw,49px) 85px;background:
+ url("./lomo-ai-hills.webp") center bottom /100% auto no-repeat,
+ radial-gradient(ellipse at 30% 12%,#fff7ee 0,transparent 65%),
+ #fae9e3}
+.v8-lock-title{text-align:center;color:#a56575;margin:0 auto 25px}
+.v8-lock-title>span:nth-child(2){display:block;font:9px/1.5 ui-monospace,monospace;letter-spacing:.35em;color:#745e60}
+.v8-fancy-lock{display:block;font-size:21px;line-height:1.4;color:#aa6274}
+.v8-lock-title h2{margin:8px 0;font:italic 400 clamp(40px,5vw,71px)/1.06 var(--v8-serif);color:#a56175;letter-spacing:-.025em}
+.v8-lock-title p{margin:0;font:10px ui-monospace,monospace;letter-spacing:.23em;color:#796d6d}
+.v8-lock-grid{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(410px,2.55fr) minmax(170px,.84fr);align-items:center;gap:clamp(13px,2vw,28px);max-width:1260px;margin:0 auto}
+.v8-lock-story,.v8-lock-letter{min-width:0;padding:28px 15px 30px;background:#fffaf4dc;
+border:1px solid #e9d2c9;box-shadow:3px 8px 23px #7b57502a;
+clip-path:polygon(0 1%,9% 0,19% 1%,29% 0,40% 1%,50% 0,61% 1%,72% 0,83% 1%,91% 0,100% 1%,100% 99%,91% 100%,81% 99%,70% 100%,58% 99%,45% 100%,32% 99%,20% 100%,9% 99%,0 100%)}
+.v8-lock-story h3{font:italic clamp(27px,3vw,45px)/1.2 var(--v8-serif);color:#a85b71;margin:12px 0 18px}
+.v8-lock-story h3 em{font-weight:400;color:#bc788a}
+.v8-lock-story p,.v8-lock-letter p{font:13px/1.9 "PingFang SC","Microsoft YaHei",sans-serif;color:#765d60}
+.v8-lock-story>small,.v8-lock-hint{display:block;font-size:11px;line-height:1.6;color:#a48680}
+.v8-lock-selector{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:26px 0 13px}
+.v8-lock-selector button{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+min-height:99px;padding:9px 3px;cursor:pointer;background:#fffaf6;border:1px solid #eacdc8;border-radius:13px;color:#ac727e;font-size:23px}
+.v8-lock-selector button.is-active{background:#f9e6e8;border-color:#b46b83;box-shadow:inset 0 0 0 1px #bc8494}
+.v8-lock-selector small{font-size:10px}
+.v8-lock-selector b{font:16px/1.3 var(--v8-serif)}
+.v8-primary,.v8-outline{width:100%;display:block;min-height:44px;padding:11px 10px;border-radius:99px;cursor:pointer;font:15px/1.3 var(--v8-serif)}
+.v8-primary{color:#fff9f2;background:#b36e84;border:1px solid #b36e84}
+.v8-outline{color:#a26173;background:#fffaf3;border:1px solid #c08f95}
+.v8-primary:hover,.v8-outline:hover{transform:translateY(-2px)}
+.v8-lock-story>small{min-height:48px;margin-top:14px}
+.v8-lock-letter h3{font:italic 24px/1.4 var(--v8-serif);color:#aa6879;margin:9px 0}
+.v8-lock-letter .eyebrow{font-size:9px;letter-spacing:.12em}
+.v8-lock-letter .v8-lock-snapshot{height:146px;margin:16px 0 25px;padding:7px 7px 20px;background:#fff;border:1px solid #ecd9d1;box-shadow:3px 7px 17px #8e6e5c32;transform:rotate(3deg)}
+.v8-lock-snapshot img,.v8-lock-snapshot .lomo-image-slot{display:block;width:100%;height:100%;object-fit:cover}
+.v8-lock-letter .v8-outline{margin-top:18px}
+.v8-lock-devices{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:clamp(22px,2.5vw,42px);padding:25px 8px 39px;background:
+radial-gradient(ellipse at 48% 48%,#fffcf8dd 8%,#f9e5df70 60%,transparent 78%);
+border:1px solid #e9d6cc;border-radius:3px;box-shadow:0 7px 15px #b58b7b24}
+.v8-lock-devices:before{content:"";position:absolute;inset:-15px 0 0;background:url("./lomo-botanical.svg") left bottom/180px auto no-repeat;opacity:.35;pointer-events:none}
+.v8-lock-flower-tag{position:absolute;top:2px;left:0;right:0;text-align:center;color:#b27b88;font:italic 12px var(--v8-serif)}
+.v8-device-caption{position:absolute;bottom:11px;left:0;right:0;text-align:center;font:9px ui-monospace,monospace;letter-spacing:.14em;color:#ac8b86}
+.v8-phone-arrow{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font:39px var(--v8-hand);color:#ad6a7d;pointer-events:none}
+.v8-iphone-device{position:relative;width:clamp(180px,18.6vw,242px);aspect-ratio:9 / 18.7;min-width:0;flex:none;
+padding:4px;z-index:1;background:linear-gradient(125deg,#30292a,#ada69f 7%,#252224 20%,#0e0e10 78%,#c6b9ac 94%,#403b3b);
+border:2px solid #75685e;border-radius:clamp(29px,3vw,39px);
+box-shadow:0 2px 0 #e4d6ce,0 12px 24px #654f4d72,inset 0 0 0 1px #d2c6b9;
+outline:0;transition:transform .55s var(--v8-ease),box-shadow .5s}
+.v8-iphone-device:before,.v8-iphone-device:after{content:"";position:absolute;background:#736963;width:2px;left:-4px;border-radius:2px}
+.v8-iphone-device:before{top:19%;height:7%}.v8-iphone-device:after{top:30%;height:11%}
+.v8-iphone-device:focus-visible{outline:3px solid #c08494;outline-offset:5px}
+.v8-iphone-device[data-iphone=after]{transform:translateY(-3px)}
+.v8-iphone-screen{position:relative;height:100%;overflow:hidden;border-radius:clamp(24px,2.7vw,34px);background:#383640;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
+.v8-iphone-wallpaper,.v8-iphone-dim{position:absolute;inset:0}
+.v8-iphone-wallpaper{background-size:cover;background-position:74% center;filter:saturate(.83) brightness(.92)}
+.v8-iphone-dim{background:linear-gradient(180deg,#211d2a70 0%,#100e1a12 27%,#231d2315 65%,#100e1b65 100%);pointer-events:none}
+.v8-iphone-status{position:absolute;top:3.3%;left:8.1%;right:7%;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:clamp(9px,1.12vw,13px);font-weight:650;letter-spacing:-.025em}
+.v8-system-cluster{display:flex;align-items:center;gap:3px}
+.v8-bars{display:flex;gap:2px;align-items:end;height:11px}
+.v8-bars i{display:block;background:#fff;width:3px;border-radius:1.5px}
+.v8-bars i:nth-child(1){height:4px}.v8-bars i:nth-child(2){height:6px}.v8-bars i:nth-child(3){height:9px}.v8-bars i:nth-child(4){height:11px}
+.v8-wifi{width:15px;height:12px;overflow:visible}
+.v8-battery{position:relative;width:23px;height:12px;border-radius:4px;background:#eeeeebed;color:#3a343a;text-align:center;font:700 9px/12px sans-serif}
+.v8-battery:after{content:"";position:absolute;right:-3px;top:4px;width:2px;height:4px;border-radius:1px;background:#eee}
+.v8-dynamic-island{position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:32%;height:5.3%;border-radius:99px;background:#030305;z-index:4;box-shadow:0 1px 1px #b4aca480}
+.v8-dynamic-island i{position:absolute;right:9%;top:40%;width:7px;height:7px;background:radial-gradient(circle,#122638,#050911);border-radius:50%}
+.v8-lock-icon{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:17px;height:24px;color:#fff9f8}
+.v8-lock-icon svg{width:100%;height:100%}
+.v8-lock-date{position:absolute;top:21.6%;left:0;right:0;text-align:center;font-size:clamp(9px,1.1vw,14px);font-weight:400}
+.v8-lock-time{position:absolute;top:26.3%;left:0;right:0;font-weight:200;letter-spacing:-.06em;line-height:1;text-align:center;font-size:clamp(40px,5.7vw,71px)}
+.v8-lock-notification{position:absolute;top:47%;left:4%;right:4%;min-height:52px;display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #ffffff90;border-radius:13px;background:#f1e4e4bf;color:#302932;box-shadow:0 7px 16px #21182a39;backdrop-filter:blur(13px);transition:transform .45s,opacity .45s}
+.v8-iphone-device[data-iphone=before] .v8-lock-notification{opacity:.78;transform:scale(.96)}
+.v8-notify-icon{display:grid;place-items:center;flex:none;width:23px;height:23px;background:linear-gradient(135deg,#e6a6b4,#bd657d);color:white;border-radius:6px;font-size:13px}
+.v8-lock-notification>span:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.v8-lock-notification b,.v8-lock-notification small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v8-lock-notification b{font-size:clamp(8px,.88vw,11px)}.v8-lock-notification small{font-size:clamp(7px,.8vw,9px)}
+.v8-lock-notification em{align-self:start;font-size:8px;font-style:normal;white-space:nowrap;color:#796671}
+.v8-ios-bottom{position:absolute;bottom:7%;left:8%;right:8%;display:flex;justify-content:space-between}
+.v8-ios-tool{display:grid;place-items:center;width:30px;height:30px;background:#23202972;border-radius:50%;backdrop-filter:blur(10px)}
+.v8-ios-tool svg{width:16px;height:16px}
+.v8-iphone-swipe-caption{position:absolute;bottom:5.7%;left:0;right:0;text-align:center;font-size:8px;text-shadow:0 1px 4px #222}
+.v8-home-indicator{position:absolute;bottom:1.75%;left:50%;transform:translateX(-50%);width:36%;height:4px;border-radius:99px;background:#fff;pointer-events:none}
+.v8-unlock-reveal{position:absolute;inset:7% 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:11px;padding:25px;background:linear-gradient(150deg,#e8b9bdba,#e6d5c4c9);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(25%);transition:opacity .7s,transform .8s var(--v8-ease);z-index:8}
+.v8-unlock-reveal span{font:9px ui-monospace,monospace;letter-spacing:.17em}.v8-unlock-reveal strong{font:italic 34px var(--v8-serif)}.v8-unlock-reveal p{font:12px/1.8 var(--v8-serif)}
+.v8-lock-page.is-unlocked .v8-unlock-reveal{opacity:1;visibility:visible;transform:translateY(0)}
+.v8-lock-page[data-moment=before] .v8-iphone-device[data-iphone=before],
+.v8-lock-page[data-moment=after] .v8-iphone-device[data-iphone=after]{box-shadow:0 2px 0 #fff3e9,0 15px 28px #76515f87,0 0 0 3px #e8b2c08c}
+.v8-lock-page.is-midnight-switching .v8-phone-arrow{animation:v8-arrow-pulse 2.4s ease-in-out 1}
+@keyframes v8-arrow-pulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}}
+.v8-lock-page.is-midnight-switching .v8-iphone-device[data-iphone=after] .v8-lock-notification{animation:v8-notif-arrive 2.5s var(--v8-ease)}
+@keyframes v8-notif-arrive{0%,47%{opacity:0;transform:translateY(-25px)}85%,100%{opacity:1;transform:none}}
+
+/* INTERACTIVE CAKE / photo-real art is composed with physical per-tier masks,
+   frosting and topping layers rather than applying a flat filter to a poster. */
+.scene--notes .v8-cake-page{background:
+  url("./lomo-ai-hills.webp") center bottom/100% auto no-repeat,
+  radial-gradient(ellipse at center,#fff8ef,#f8e8e2 78%);
+  padding-bottom:40px}
+.v8-cake-hero{position:relative;isolation:isolate;overflow:hidden;min-height:210px;padding:50px 18px 45px;text-align:center;color:#fffaf3}
+.v8-cake-hero-image{position:absolute;inset:0;z-index:-2}
+.v8-cake-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.89) brightness(.83)}
+.v8-cake-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#72535a80,#57465b42 50%,#795c6680);pointer-events:none}
+.v8-cake-hero h2{margin:4px auto 13px;font:italic 400 clamp(38px,4.9vw,68px)/1.07 var(--v8-serif);text-shadow:0 3px 18px #4c303b9c}
+.v8-cake-hero p{font:10px/1.6 ui-monospace,monospace;letter-spacing:.22em;margin:auto;max-width:420px}
+.v8-cake-hero-note{position:absolute;right:9%;top:18%;padding:13px 20px;background:#fff0e9e8;color:#a45d70;transform:rotate(6deg);font:italic 19px/1.05 var(--v8-hand);clip-path:polygon(0 5%,12% 0,25% 4%,38% 0,50% 3%,63% 0,75% 5%,88% 0,100% 5%,98% 95%,87% 100%,75% 95%,63% 100%,50% 96%,38% 100%,25% 97%,12% 100%,0 96%)}
+.v8-cake-hero-film{position:absolute;left:6%;top:0;bottom:0;width:36px;transform:rotate(9deg);opacity:.55;background:repeating-linear-gradient(0deg,#fff0e3 0 17px,#a46e7b99 17px 27px,#fff0e3 27px 38px);box-shadow:0 0 15px #fff4e070}
+.v8-cake-workbench{display:grid;grid-template-columns:minmax(260px,.96fr) minmax(340px,1.4fr) minmax(240px,.87fr);align-items:start;gap:clamp(12px,1.8vw,28px);max-width:1370px;padding:25px clamp(15px,3.1vw,45px) 8px;margin:0 auto}
+.v8-cake-workbench>*{min-width:0}
+.v8-cake-builder,.v8-cake-flame-card,.v8-cake-wish-card{padding:19px 19px 23px;background:#fff9f2e8;border:1px solid #ead2c7;box-shadow:4px 8px 22px #936c5c24;clip-path:polygon(0 1%,9% 0,19% 1%,30% 0,40% 1%,50% 0,60% 1%,71% 0,82% 1%,92% 0,100% 1%,100% 99%,90% 100%,79% 99%,68% 100%,55% 99%,42% 100%,31% 99%,18% 100%,8% 99%,0 100%)}
+.v8-step-title{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 8px}
+.v8-step-title i{padding:5px 12px;border-radius:30px;background:#ba7187;color:#fff5eb;font:italic 16px var(--v8-serif)}
+.v8-step-title strong{font:italic 22px/1.15 var(--v8-serif);font-weight:400;color:#a35d6e}
+.v8-builder-lead,.v8-cake-flame-card>p,.v8-cake-wish-card>p{color:#866b67;font:12px/1.68 "PingFang SC","Microsoft YaHei",sans-serif;margin:6px 0 16px}
+.v8-mini-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-bottom:16px;padding-bottom:5px;border-bottom:1px solid #e9c8c3}
+.v8-mini-tab{border:0;border-bottom:2px solid transparent;background:transparent;padding:7px 1px 9px;min-width:0;cursor:pointer;color:#9e7b75;font:9px ui-monospace,monospace;letter-spacing:-.025em}
+.v8-mini-tab b{display:block;font:23px/1.2 var(--v8-serif)}
+.v8-mini-tab.is-active{color:#a04f67;background:#f5e0e1;border-color:#b16b7d}
+.v8-material-groups{display:grid;gap:11px}
+.v8-material-group{border:0;border-top:1px solid #e3c8bf;padding:9px 0 0;margin:0;min-width:0;transition:background .4s}
+.v8-material-group legend{font:600 13px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:#925e66;padding:0 7px 0 0}
+.v8-material-group legend small{font-size:10px;font-weight:400;color:#a78c85}
+.v8-material-group.is-highlighted{background:#fae9e4}
+.v8-material-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:9px}
+.v8-material-tile{display:grid;justify-items:center;align-content:space-around;gap:5px;position:relative;cursor:pointer;min-width:0;min-height:91px;border:1px solid #e7cac1;border-radius:8px;padding:7px 3px;background:#fffdf8;color:#856a69;transition:transform .3s var(--v8-ease),background .25s}
+.v8-material-tile:hover{transform:translateY(-3px)}
+.v8-material-tile.is-selected{border-color:#ad687c;box-shadow:inset 0 0 0 1px #bd8193;background:#f9e6e9}
+.v8-material-tile.is-selected:after{content:"♥";position:absolute;top:-7px;right:-3px;background:#b66680;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px}
+.v8-material-tile strong{font:10px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap}
+.v8-material-photo{display:block;position:relative;width:min(90%,59px);height:48px;background:#f0d1b8;border-radius:50% 50% 25% 25% / 24% 24% 18% 18%;border-top:7px solid #fff6e5;box-shadow:0 4px 5px #6c4f4230,inset 0 -7px 8px #74473c25}
+.v8-material-photo--layer.v8-material-photo--strawberry{background:repeating-linear-gradient(0deg,#e9a3a7 0 9px,#f6d1ce 9px 15px)}
+.v8-material-photo--layer.v8-material-photo--vanilla{background:repeating-linear-gradient(0deg,#eecfa8 0 9px,#fff0ce 9px 15px)}
+.v8-material-photo--layer.v8-material-photo--cocoa{background:repeating-linear-gradient(0deg,#996957 0 9px,#d0a78b 9px 15px)}
+.v8-material-photo--layer.v8-material-photo--matcha{background:repeating-linear-gradient(0deg,#aeb28d 0 9px,#e4dfb5 9px 15px)}
+.v8-material-photo--frosting{background:radial-gradient(ellipse at 50% 70%,#fff3e7 0 16%,transparent 17%),conic-gradient(from 30deg,#fff9e7,#f6dbc9,#fffcf4,#dacbbf,#fff5e6)}
+.v8-material-photo--frosting.v8-material-photo--strawberry{background:conic-gradient(#f5bbc9,#fce3df,#e7a6b8,#fff4e7,#f5bbc9)}
+.v8-material-photo--frosting.v8-material-photo--cocoa{background:conic-gradient(#9a695b,#d3a68b,#784f4a,#b68570,#9a695b)}
+.v8-material-photo--frosting.v8-material-photo--matcha{background:conic-gradient(#a9b793,#e7e2bd,#859d7e,#e4e5c4,#a9b793)}
+.v8-material-photo--decor,.v8-material-photo--topping{border:0;background:#fff6ed;box-shadow:none}
+.v8-material-photo--decor:after{content:"✿";font:46px/.95 var(--v8-serif);color:#d895a3}
+.v8-material-photo--decor.v8-material-photo--hydrangea:after{content:"❀";color:#aab0d1}
+.v8-material-photo--decor.v8-material-photo--babybreath:after{content:"✽";color:#c3ad90}
+.v8-material-photo--decor.v8-material-photo--sakura:after{content:"✿";color:#f1b4b9}
+.v8-material-photo--topping:after{content:"🍓";display:block;text-align:center;font-size:31px;line-height:43px}
+.v8-material-photo--topping.v8-material-photo--blueberry:after{content:"🫐"}
+.v8-material-photo--topping.v8-material-photo--raspberry:after{content:"🍒"}
+.v8-material-photo--topping.v8-material-photo--cherry:after{content:"🍒"}
+.v8-builder-progress{display:grid;grid-template-columns:1fr auto;gap:7px;margin:17px 0 11px;font:9px ui-monospace,monospace;letter-spacing:.09em;color:#a9807b}
+.v8-progress-track{grid-column:1/-1;height:3px;background:#ead0c5}
+.v8-progress-track i{display:block;width:0;height:100%;background:#bb7585;transition:width .5s var(--v8-ease)}
+.v8-build-next{min-height:48px}
+.v8-build-next:disabled{opacity:.75;cursor:default}
+#lomoCakeHint{display:block;min-height:42px;padding-top:11px;color:#a47d75;font:11px/1.55 sans-serif}
+.v8-cake-centre{position:relative;min-width:0;text-align:center;align-self:center}
+.v8-cake-kicker{font:italic 12px/1.2 var(--v8-serif);color:#a87181}
+.v8-cake-art{position:relative;isolation:isolate;width:min(100%,535px);aspect-ratio:1/1.06;margin:0 auto;--sponge:#edb2a5;--frost:#f6d9d5;overflow:visible}
+.v8-cake-art>*{pointer-events:none}
+.v8-cake-halo{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#fff4dca1,transparent 72%)}
+.v8-cake-plate{position:absolute;left:7%;right:7%;bottom:10%;height:8%;background:linear-gradient(#fff8ee,#dcc8b5);border-radius:50%;box-shadow:0 12px 24px #77554d29}
+.v8-cake-sponge{position:absolute;left:50%;opacity:0;transform:translate(-50%,50px) scale(.8);border-radius:50% 50% 10% 10% / 20% 20% 14% 14%;
+background:repeating-linear-gradient(0deg,var(--sponge) 0 11px,#fff1dc 12px 17px);border-top:9px solid var(--frost);
+box-shadow:inset -15px -4px 15px #825c5740,0 8px 12px #91625336;
+transition:transform .9s var(--v8-ease),opacity .9s var(--v8-ease)}
+.v8-cake-sponge--bottom{width:78%;height:30%;bottom:17%;z-index:1}
+.v8-cake-sponge--middle{width:60%;height:25%;bottom:42%;z-index:2}
+.v8-cake-sponge--top{width:44%;height:22%;bottom:62%;z-index:3}
+.v8-cake-frosting{position:absolute;left:50%;opacity:0;transform:translate(-50%,20px);
+background:repeating-radial-gradient(circle at 18px 12px,var(--frost) 0 14px,#ffffff9c 14px 18px,transparent 19px 25px);
+height:21px;border-radius:40%;transition:opacity .6s,transform .6s}
+.v8-cake-frosting--bottom{width:79%;bottom:40%;z-index:4}
+.v8-cake-frosting--middle{width:60%;bottom:64%;z-index:5}
+.v8-cake-frosting--top{width:44%;bottom:82%;z-index:6}
+.v8-cake-art[data-step="1"] .v8-cake-sponge--bottom,.v8-cake-art[data-step="2"] .v8-cake-sponge--bottom,
+.v8-cake-art[data-step="3"] .v8-cake-sponge,.v8-cake-art[data-step="4"] .v8-cake-sponge,
+.v8-cake-art[data-step="2"] .v8-cake-sponge--middle{opacity:1;transform:translate(-50%,0) scale(1)}
+.v8-cake-art[data-step="2"] .v8-cake-frosting--bottom,.v8-cake-art[data-step="3"] .v8-cake-frosting,
+.v8-cake-art[data-step="4"] .v8-cake-frosting{opacity:1;transform:translate(-50%,0)}
+.v8-cake-final-photo{position:absolute;z-index:10;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;
+clip-path:inset(80% 0 0 0);transition:opacity 1s var(--v8-ease),clip-path 1.2s var(--v8-ease)}
+.v8-cake-art[data-step="2"] .v8-cake-final-photo{opacity:.75;clip-path:inset(57% 0 0 0)}
+.v8-cake-art[data-step="3"] .v8-cake-final-photo{opacity:.92;clip-path:inset(29% 0 0 0)}
+.v8-cake-art[data-step="4"] .v8-cake-final-photo{opacity:1;clip-path:inset(0 0 0 0)}
+.v8-cake-art.is-material-pulsing{animation:v8-cake-pulse .4s ease-in-out}
+@keyframes v8-cake-pulse{50%{transform:scale(1.025)}}
+.v8-cake-flowers{position:absolute;z-index:12;inset:9% 5% 23%;opacity:0;transition:opacity .8s,transform .8s;transform:scale(.6)}
+.v8-cake-flowers span{position:absolute;font:39px var(--v8-serif);color:#f2abbc;filter:drop-shadow(0 4px 3px #78514a30);transform:rotate(-15deg)}
+.v8-cake-flowers span:nth-child(1){left:9%;top:55%}.v8-cake-flowers span:nth-child(2){left:27%;top:20%}
+.v8-cake-flowers span:nth-child(3){right:18%;top:23%}.v8-cake-flowers span:nth-child(4){right:8%;top:57%}
+.v8-cake-flowers span:nth-child(5){left:43%;top:5%}
+.v8-cake-art[data-step="3"] .v8-cake-flowers,.v8-cake-art[data-step="4"] .v8-cake-flowers{opacity:1;transform:none}
+.v8-cake-berries{position:absolute;z-index:13;inset:20% 5% 24%;opacity:0;transition:opacity .65s}
+.v8-cake-art[data-step="4"] .v8-cake-berries{opacity:1}
+.v8-cake-berries i{position:absolute;display:block;width:24px;height:28px;border-radius:50% 50% 56% 56%;background:#be4e64;box-shadow:inset 4px 3px 4px #ef9c9d;}
+.v8-cake-berries i:nth-child(1){left:25%;top:14%}.v8-cake-berries i:nth-child(2){right:28%;top:24%}
+.v8-cake-berries i:nth-child(3){right:13%;bottom:4%}.v8-cake-berries i:nth-child(4){left:14%;bottom:11%}
+.v8-cake-page[data-layer="vanilla"] .v8-cake-art{--sponge:#edd0a6}
+.v8-cake-page[data-layer="cocoa"] .v8-cake-art{--sponge:#b38b78}
+.v8-cake-page[data-layer="matcha"] .v8-cake-art{--sponge:#b9bca1}
+.v8-cake-page[data-frosting="vanilla"] .v8-cake-art{--frost:#fff3e1}
+.v8-cake-page[data-frosting="cocoa"] .v8-cake-art{--frost:#b88c7d}
+.v8-cake-page[data-frosting="matcha"] .v8-cake-art{--frost:#dbe5c2}
+.v8-cake-page[data-decor="hydrangea"] .v8-cake-flowers span{color:#b1b6da}
+.v8-cake-page[data-decor="babybreath"] .v8-cake-flowers span{color:#f9f4df;font-size:28px}
+.v8-cake-page[data-decor="sakura"] .v8-cake-flowers span{color:#ffc7c9}
+.v8-cake-page[data-topping="blueberry"] .v8-cake-berries i{background:#5c6194}
+.v8-cake-page[data-topping="raspberry"] .v8-cake-berries i{background:#d96882}
+.v8-cake-page[data-topping="cherry"] .v8-cake-berries i{background:#b73c53;border-radius:50%}
+.v8-cake-candles{position:absolute;inset:0;z-index:14;opacity:0;transition:opacity 1s;pointer-events:none}
+.v8-cake-art[data-step="4"] .v8-cake-candles{opacity:1}
+.v8-cake-candles>span{position:absolute;left:calc(28% + var(--i)*11%);top:14%;height:23%;width:3%;border-radius:3px;background:repeating-linear-gradient(145deg,#ffebcd 0 8px,#d18598 8px 13px);box-shadow:1px 2px 3px #6e45453d}
+.v8-cake-candles>span:nth-child(even){background:repeating-linear-gradient(145deg,#ffeecc 0 8px,#dfb66e 8px 13px)}
+.v8-candle-flame{position:absolute;left:-20%;bottom:95%;width:140%;height:30%;border-radius:80% 25% 60% 40%;background:radial-gradient(ellipse at 40% 70%,#fff5d3 0 23%,#ffc477 51%,#da7d4e 82%);opacity:0;transform:scale(.4);transform-origin:bottom;transition:opacity .5s,transform .5s}
+.v8-cake-page.is-lit .v8-candle-flame{opacity:1;transform:rotate(-6deg);filter:drop-shadow(0 0 10px #ffbc6e);animation:v8-flame 1.3s ease-in-out infinite alternate}
+@keyframes v8-flame{to{transform:rotate(5deg) scale(.9,1.12)}}
+.v8-love-toast{position:absolute;z-index:22;left:50%;bottom:6%;width:min(85%,340px);min-height:105px;padding:20px 27px 19px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;color:#9b576b;background:#fff9f0ed;border:1px solid #e8cfbf;box-shadow:0 16px 30px #79585158;transform:translate(-50%,24px) rotate(-3deg) scale(.92);opacity:0;visibility:hidden;transition:opacity .4s,transform .7s var(--v8-ease);clip-path:polygon(0 6%,8% 2%,15% 5%,23% 0,31% 4%,39% 0,47% 4%,55% 0,64% 4%,72% 0,80% 5%,88% 1%,96% 4%,100% 7%,99% 95%,90% 100%,81% 97%,72% 100%,63% 96%,54% 100%,45% 97%,36% 100%,27% 97%,18% 100%,9% 97%,0 100%)}
+.v8-love-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(-3deg) scale(1)}
+.v8-love-toast #v8CakeLoveText{font:19px/1.6 var(--v8-hand)}
+.v8-love-toast .v8-love-blooms{color:#d4a2ab}
+.v8-love-toast button{position:absolute;right:8px;top:8px;width:23px;height:23px;background:#f5e6df;border:0;border-radius:50%;font-size:18px;color:#8d6d69;cursor:pointer;pointer-events:auto}
+.v8-cake-under{font:10px ui-monospace,monospace;letter-spacing:.1em;color:#ac908b}
+.v8-cake-moments{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:17px;flex-wrap:wrap}
+.v8-cake-moments span{padding:6px 7px;border-radius:20px;background:#f2dfd9;color:#a3817d;font-size:10px}
+.v8-cake-moments span.is-done{background:#ca8da0;color:#fff}
+.v8-cake-right{display:grid;gap:15px}
+.v8-cake-flame-card,.v8-cake-wish-card{padding:24px 16px 26px}
+.v8-cake-flame-card>p,.v8-cake-wish-card>p{margin:10px 0 19px}
+.v8-matchbox{position:relative;min-height:119px;padding:11px;background:#f9e1dc;border:1px solid #dfbcb2;box-shadow:3px 5px 0 #dfc4bb}
+.v8-matchbox-lid{position:relative;width:87%;height:75px;padding:9px;color:#9a536c;font:italic 15px var(--v8-serif);text-align:center;border:2px solid #d998a5;background:linear-gradient(125deg,#f6d5cc,#fff4e9,#eebeb9);box-shadow:5px 4px 0 #bd8c83}
+.v8-matchbox-lid em{display:block;font-size:20px}
+.v8-matchbox-lid small{display:block;font:9px ui-monospace,monospace;letter-spacing:.08em}
+.v8-match-sticks{position:absolute;bottom:10px;right:12px;display:flex;gap:5px}
+.v8-match-sticks i{display:block;width:5px;height:37px;border-radius:4px;background:linear-gradient(#b75f5d 0 16%,#e9be8e 16%);transform:rotate(17deg)}
+.v8-match-drag{position:absolute;right:-5px;top:10px;width:84px;height:37px;border:0;background:transparent;transform:translate(var(--drag-x,0px),var(--drag-y,0px)) rotate(-21deg);z-index:25;cursor:grab;touch-action:none}
+.v8-match-drag:before{content:"";position:absolute;left:9px;top:13px;width:75px;height:7px;border-radius:8px;background:linear-gradient(#ffe1ae,#b38160);box-shadow:1px 3px 4px #6e4a3b4a}
+.v8-match-drag i{position:absolute;left:2px;top:11px;width:17px;height:13px;border-radius:70% 50%;background:#ac4f50}
+.v8-match-drag:disabled{opacity:.35;cursor:not-allowed}
+#lomoMatchHint{display:block;min-height:38px;padding-top:14px;color:#a47f7c;font:10px/1.6 "PingFang SC",sans-serif}
+.v8-cake-wish-card label{display:block;font:13px sans-serif;color:#8b6363}
+.v8-cake-wish-card textarea{width:100%;height:118px;resize:vertical;border:1px solid #efd7cf;padding:12px;color:#8e6070;background:repeating-linear-gradient(0deg,#fffcf8 0 30px,#ebc9c742 30px 31px);font:15px/1.75 var(--v8-hand)}
+.v8-wish-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:9px}
+.v8-wish-actions span{font:10px ui-monospace,monospace;color:#b19086}
+.v8-wish-actions button{background:none;border:0;border-bottom:1px solid #b9808b;color:#a3667a;font:italic 13px var(--v8-serif);cursor:pointer}
+#lomoCakeMessage{min-height:34px;font-size:10px;line-height:1.6;color:#9f717d;margin:10px 0 0}
+.v8-cake-journey{display:grid;grid-template-columns:1fr repeat(4,minmax(0,1fr));align-items:center;gap:15px;padding:10px clamp(15px,3.1vw,45px) 24px;max-width:1300px;margin:0 auto}
+.v8-cake-journey>span{color:#a46d7c;font:italic 22px var(--v8-serif)}
+.v8-cake-memory-thumb{position:relative;margin:0;padding:7px 7px 18px;background:#fffaf4;box-shadow:0 8px 13px #795b5033;transform:rotate(-2deg)}
+.v8-cake-memory-thumb:nth-child(odd){transform:rotate(3deg)}
+.v8-cake-memory-thumb:before{content:"";position:absolute;top:-10px;left:34%;width:29%;height:19px;background:#ecd8b4a8;transform:rotate(6deg)}
+.v8-memory-photo{height:108px;overflow:hidden;background:#f6e7dc}
+.v8-memory-photo img,.v8-memory-photo .lomo-image-slot{display:block;width:100%;height:100%;object-fit:cover}
+.v8-cake-memory-thumb figcaption{text-align:center;padding-top:4px;font:italic 10px var(--v8-hand);color:#956b79}
+@media(max-width:1120px){
+ .v8-lock-grid{grid-template-columns:1fr;gap:15px}
+ .v8-lock-devices{grid-row:2;max-width:700px;margin:auto;width:100%}
+ .v8-lock-story{grid-row:1;max-width:700px;width:100%;margin:auto}
+ .v8-lock-letter{grid-row:3;max-width:700px;width:100%;margin:auto}
+ .v8-lock-story h3{font-size:32px}
+ .v8-lock-story>p{max-width:570px}
+ .v8-lock-selector{max-width:330px}
+ .v8-iphone-device{width:min(35vw,230px)}
+ .v8-cake-workbench{grid-template-columns:minmax(250px,.92fr) minmax(330px,1.2fr)}
+ .v8-cake-right{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .v8-cake-centre{align-self:center}
+}
+@media(max-width:700px){
+ .scene--phone .v8-lock-page{padding:19px 11px 65px}
+ .v8-lock-title h2{font-size:38px}
+ .v8-lock-devices{padding:26px 7px 31px;gap:17px}
+ .v8-iphone-device{width:min(41vw,173px);border-radius:27px;padding:3px}
+ .v8-iphone-screen{border-radius:22px}
+ .v8-iphone-status{font-size:9px}
+ .v8-wifi{width:12px}.v8-battery{width:19px;height:10px;font-size:8px;line-height:10px}
+ .v8-bars{gap:1px}.v8-bars i{width:2px}
+ .v8-lock-time{font-size:clamp(38px,10vw,49px)}
+ .v8-lock-date{font-size:9px}
+ .v8-lock-notification{min-height:36px;padding:5px;gap:3px;border-radius:8px}
+ .v8-notify-icon{width:17px;height:17px;font-size:9px;border-radius:4px}
+ .v8-lock-notification b{font-size:7px}.v8-lock-notification small{font-size:6px}
+ .v8-lock-notification em{font-size:6px}
+ .v8-ios-tool{width:23px;height:23px}.v8-ios-tool svg{width:12px}
+ .v8-phone-arrow{font-size:24px}
+ .v8-iphone-swipe-caption{font-size:6px}
+ .v8-lock-story,.v8-lock-letter{padding:21px}
+ .v8-lock-story h3{font-size:30px}
+ .v8-lock-story p,.v8-lock-letter p{font-size:12px}
+ .v8-lock-letter .v8-lock-snapshot{height:115px}
+ .v8-cake-hero{min-height:200px;padding:43px 15px}
+ .v8-cake-hero h2{font-size:35px}
+ .v8-cake-hero p{font-size:9px}
+ .v8-cake-workbench{grid-template-columns:1fr;padding:14px 11px}
+ .v8-cake-builder{grid-row:1}
+ .v8-cake-centre{grid-row:2}
+ .v8-cake-right{grid-column:1;grid-row:3;grid-template-columns:1fr}
+ .v8-cake-art{width:min(100%,390px)}
+ .v8-cake-journey{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px 13px 25px}
+ .v8-cake-journey>span{grid-column:1/-1;text-align:center;font-size:18px}
+ .v8-memory-photo{height:73px}
+ .v8-cake-hero-note{font-size:14px;right:2%;padding:8px}
+}
+@media(max-width:400px){
+ .v8-lock-devices{gap:12px}
+ .v8-iphone-device{width:min(41vw,150px)}
+ .v8-lock-title h2{font-size:33px}
+ .v8-lock-time{font-size:39px}
+ .v8-material-tile{min-height:82px;padding:5px 1px}
+ .v8-material-photo{height:38px}
+ .v8-material-tile strong{font-size:9px}
+ .v8-cake-workbench{padding-inline:7px}
+ .v8-cake-builder{padding:15px 11px}
+ .v8-cake-journey{gap:5px}
+ .v8-memory-photo{height:60px}
+ .v8-cake-hero h2{font-size:29px}
+ .v8-cake-hero p{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.v8-cake-final-photo,.v8-cake-sponge,.v8-cake-flowers,.v8-love-toast,.v8-iphone-device,.v8-unlock-reveal{transition:none!important}.v8-cake-page.is-lit .v8-candle-flame{animation:none}}
+
+
+/* v8.1 visual QA corrections: no duplicated candle stems on the original
+   five-candle photo; only independent, animated flames paint on its wicks. */
+.v8-cake-candles>span{
+ background:transparent!important;box-shadow:none!important;
+}
+.v8-cake-candles>span:nth-child(even){background:transparent!important}
+.v8-cake-flame-card{clip-path:none!important;overflow:visible!important}
+.v8-cake-page[data-frosting="strawberry"] .v8-cake-flowers::before,
+.v8-cake-page[data-frosting="vanilla"] .v8-cake-flowers::before,
+.v8-cake-page[data-frosting="cocoa"] .v8-cake-flowers::before,
+.v8-cake-page[data-frosting="matcha"] .v8-cake-flowers::before{
+ content:"";display:block;position:absolute;left:18%;right:18%;top:54%;
+ height:11px;background:var(--frost);border-radius:50%;
+ opacity:.57;filter:drop-shadow(0 3px 2px #7c504638);
+ pointer-events:none;
+}
+.v8-cake-page[data-layer="vanilla"] .v8-cake-berries::after,
+.v8-cake-page[data-layer="strawberry"] .v8-cake-berries::after,
+.v8-cake-page[data-layer="cocoa"] .v8-cake-berries::after,
+.v8-cake-page[data-layer="matcha"] .v8-cake-berries::after{
+ content:"";position:absolute;left:17%;right:17%;bottom:5%;
+ height:17px;border-radius:50%;background:var(--sponge);opacity:.38;
+ box-shadow:0 2px 6px #6b454c1f;pointer-events:none;
+}
+@media(max-width:700px){
+ /* Put the two real phone screens before the explanation like the reference. */
+ .v8-lock-devices{grid-row:1!important}
+ .v8-lock-story{grid-row:2!important;padding:14px 17px!important}
+ .v8-lock-letter{grid-row:3!important;padding:14px 17px!important}
+ .v8-lock-story h3{display:none!important}
+ .v8-lock-story>.eyebrow{display:none!important}
+ .v8-lock-story>p{margin:2px 0 8px!important;font-size:11px!important;line-height:1.5!important}
+ .v8-lock-selector{max-width:100%;margin:8px 0;gap:7px}
+ .v8-lock-selector button{min-height:69px;padding:5px}
+ .v8-lock-selector button b{font-size:14px}
+ .v8-lock-story>small{min-height:30px;margin-top:5px}
+ .v8-lock-letter .v8-lock-snapshot{display:none!important}
+ .v8-lock-letter h3{font-size:19px;margin:4px 0!important}
+ .v8-lock-letter>p{font-size:11px;line-height:1.5}
+ .v8-lock-letter>.eyebrow:nth-of-type(2),.v8-lock-letter h3:nth-of-type(2){display:none!important}
+ .v8-lock-letter .v8-outline{margin-top:7px}
+ .v8-lock-hint{margin:5px 0}
+ /* All four material groups remain actual accessible DOM and still render
+    on desktop; mobile shows only the currently selected category, enabling
+    a one-screen cake focus rather than an endless column of tiny swatches. */
+ .v8-material-groups .v8-material-group{display:none!important}
+ .v8-cake-page[data-mobile-category="layer"] .v8-material-group[data-material-group="layer"],
+ .v8-cake-page[data-mobile-category="frosting"] .v8-material-group[data-material-group="frosting"],
+ .v8-cake-page[data-mobile-category="decor"] .v8-material-group[data-material-group="decor"],
+ .v8-cake-page[data-mobile-category="topping"] .v8-material-group[data-material-group="topping"]{display:block!important}
+ .v8-cake-builder{padding:14px 14px 16px}
+ .v8-material-tile{min-height:81px}
+ .v8-builder-progress{margin:12px 0 8px}
+ #lomoCakeHint{min-height:31px;padding-top:7px}
+ .v8-cake-centre{padding:6px 0}
+}

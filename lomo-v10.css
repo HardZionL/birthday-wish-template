@@ -1,0 +1,351 @@
+/* Lomo Dream Diary v10 — functional reconstruction of the two approved reference artboards.
+   Existing private album / share auth routes are unchanged. All visual controls are DOM. */
+:root{--v10-rose:#ad6677;--v10-paper:#fff6ef;--v10-ink:#74515a;--v10-ease:cubic-bezier(.22,1,.36,1)}
+/* LOCKSCREEN STORY — fine editorial paper and cinematic wallpaper. */
+.scene--phone .v8-lock-page{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+   url("./lomo-botanical.svg") no-repeat 100% 4%/210px,
+   linear-gradient(180deg,#fff4edbd 0%,#f7e6e4e8 54%,#f4ddcf 100%)!important;
+ padding:34px clamp(16px,3vw,52px) 62px!important;
+}
+.scene--phone .v8-lock-page:before{
+ content:"";position:absolute;inset:0 0 auto;height:310px;pointer-events:none;
+ background:url("./lomo-ai-hills.webp") center 47%/cover no-repeat;
+ opacity:.17;mask-image:linear-gradient(#000,transparent 100%);
+}
+.v8-lock-title,.v8-lock-grid{position:relative;z-index:2}
+.v8-lock-title{margin-bottom:26px!important}
+.v8-lock-title h2{
+ font:italic 400 clamp(42px,4.5vw,71px)/1.05 Georgia,"Songti SC",serif!important;
+ letter-spacing:-.045em;color:#a45e72!important;
+}
+.v10-lock-stamp{position:absolute;top:190px;right:3%;font:10px ui-monospace,monospace;letter-spacing:.19em;color:#c4a19b;transform:rotate(7deg)}
+.v8-lock-grid{
+ grid-template-columns:minmax(165px,.8fr) minmax(510px,2.6fr) minmax(185px,.87fr)!important;
+ max-width:1340px!important;gap:clamp(12px,1.8vw,28px)!important;
+}
+.v8-lock-story,.v8-lock-letter{
+ border:1px solid #edcfbf!important;
+ background:linear-gradient(165deg,#fffaf6f4,#fff4ecf0)!important;
+ box-shadow:5px 12px 20px #93695626!important;
+ clip-path:polygon(0 1.3%,8% 0,17% 1.2%,27% 0,37% 1.3%,48% 0,58% 1%,68% 0,78% 1.4%,89% 0,100% 1%,100% 98%,91% 100%,82% 98.4%,70% 100%,58% 98.8%,46% 100%,35% 98.7%,23% 100%,12% 99%,0 100%);
+}
+.v8-lock-story h3{font:italic 400 clamp(27px,2.2vw,35px)/1.12 Georgia,"Songti SC",serif!important;color:#a05e70!important}
+.v8-lock-story p,.v8-lock-letter p{line-height:1.8!important;color:#896e70!important}
+.v8-lock-letter .v8-lock-snapshot{border:7px solid white;background:#fff;transform:rotate(5deg)!important}
+.v8-lock-devices{
+ min-height:565px;gap:clamp(17px,2.3vw,36px)!important;
+ padding:24px 8px 56px!important;
+ background:radial-gradient(ellipse at 50% 68%,#eec5c084,transparent 68%)!important;
+}
+.v8-lock-devices:before{
+ content:"";position:absolute;top:14px;left:0;right:0;bottom:17px;pointer-events:none;
+ background:radial-gradient(ellipse at 47% 55%,#fff9ee8b,transparent 64%);
+}
+.v8-iphone-device{
+ position:relative;width:clamp(209px,19vw,259px)!important;
+ aspect-ratio:9/19.25!important;
+ padding:5px!important;border:1.5px solid #4c4141!important;
+ border-radius:clamp(36px,3.4vw,44px)!important;
+ background:linear-gradient(115deg,#171619 0,#b0a69b 2.2%,#080809 7%,#121014 88%,#ead8c5 96%,#171516 100%)!important;
+ box-shadow:
+   0 0 0 1px #f7e1d15e,0 0 0 3px #4d353638,
+   0 11px 13px #50363b55,0 27px 44px #51404232,
+   inset 0 0 2px 1px #b6a69a!important;
+ transition:transform .5s var(--v10-ease),box-shadow .5s;
+}
+.v8-iphone-device:before,.v8-iphone-device:after{width:2px!important;background:linear-gradient(#827b73,#e7d9cc,#706968)!important;left:-3px!important}
+.v8-iphone-device:hover{box-shadow:0 11px 21px #6b4d5555,0 35px 52px #6b4d553a,inset 0 0 2px #d9c4bd!important}
+.v8-iphone-screen{
+ height:100%;border-radius:clamp(30px,3vw,39px)!important;
+ overflow:hidden;background:#403844;isolation:isolate;
+}
+.v8-iphone-screen:before{
+ content:"";position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 1px 1px 1px #ffffff56,inset -2px -1px 3px #0005;
+}
+.v8-iphone-wallpaper{
+ background-image:url("./lomo-ai-hills.webp");
+ background-size:auto 100%!important;
+ background-position:55% 50%!important;
+ filter:saturate(1.01) contrast(1.05) brightness(.86)!important;
+ transform:scale(1.05);
+}
+.v8-iphone-dim{background:linear-gradient(180deg,#42384b52 0%,#3b324134 17%,#3b324110 49%,#31191c59 100%)!important}
+.v10-ios-sun-glow{position:absolute;inset:58% -20% 0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 65%,#f2ae787c,transparent 40%);mix-blend-mode:screen}
+.v8-iphone-status{
+ top:3.2%!important;left:9%!important;right:7.5%!important;
+ z-index:6!important;color:#fff!important;
+ font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif!important;
+ font-size:clamp(11px,1.07vw,13px)!important;
+ line-height:1!important;font-weight:700!important;
+}
+.v8-system-cluster{gap:3px!important}
+.v8-bars{height:12px!important;gap:2px!important}
+.v8-wifi{width:15px!important;height:12px!important}
+.v8-battery{width:23px!important;height:12px!important;border:1px solid #ffffffe0;border-radius:4px!important}
+.v8-dynamic-island{
+ top:1.94%!important;left:50%!important;right:auto!important;
+ width:34%!important;height:5.9%!important;transform:translateX(-50%)!important;
+ background:#050506!important;border-radius:30px!important;
+ border:1px solid #1f1d20!important;
+ box-shadow:0 0 0 1px #ffffff17,0 2px 3px #221e2061,inset 0 1px 2px #0f0e13!important;
+ z-index:7!important;
+}
+.v8-dynamic-island i{
+ position:absolute;right:8%;top:27%;width:14%;height:42%;border-radius:50%;
+ background:radial-gradient(circle at 38% 40%,#2e3358,#080912 70%);
+ opacity:.75;
+}
+.v8-lock-icon{top:12.5%!important;z-index:4;filter:drop-shadow(0 1px 3px #2b212a80)}
+.v8-lock-date{top:20.2%!important;font-size:clamp(11px,1.08vw,14px)!important;font-weight:400!important;text-shadow:0 2px 6px #2e263990}
+.v8-lock-time{top:25.2%!important;font-size:clamp(52px,5.5vw,77px)!important;letter-spacing:-.065em!important;font-weight:230!important;color:#fff7f8;text-shadow:0 2px 6px #2920365c}
+.v8-lock-notification{
+ top:44%!important;left:5%!important;right:5%!important;min-height:57px!important;
+ padding:8px 8px!important;gap:7px!important;border-radius:13px!important;
+ background:#ffebefcf!important;border:1px solid #fffefaad!important;
+ box-shadow:0 6px 12px #4c29464a!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.1);
+ backdrop-filter:blur(16px) saturate(1.1);
+ color:#382b36!important;
+}
+.v8-lock-notification .v8-notify-icon{background:linear-gradient(135deg,#d96c85,#aa5471)!important;box-shadow:inset 0 1px 2px #fff7e6a6}
+.v8-lock-notification b{font-size:clamp(8px,.86vw,11px)!important;font-weight:700!important}
+.v8-lock-notification small{font-size:clamp(7px,.72vw,9px)!important}
+.v8-lock-notification em{color:#8c7278}
+.v8-iphone-device[data-iphone="before"] .v8-lock-notification{opacity:.12!important;transform:translateY(7px) scale(.94)!important}
+.v8-iphone-device[data-iphone="after"] .v8-lock-notification{opacity:1!important;transform:none!important;transition:opacity .65s var(--v10-ease),transform .65s var(--v10-ease)}
+.v8-ios-tool{background:#25242788!important;border:1px solid #fff7!important;box-shadow:0 2px 4px #261d297d}
+.v8-iphone-swipe-caption{bottom:5.5%!important;font-size:8px!important;letter-spacing:.02em}
+.v8-home-indicator{bottom:2%!important;width:34%!important;height:4px!important;background:#fff!important}
+.v8-phone-arrow{color:#ad6677!important;font-size:30px!important;transform:translateY(28px)}
+.v10-lock-frame-caption{
+ position:absolute;left:50%;bottom:35px;transform:translateX(-50%);
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ color:#ad7880;font:italic 11px Georgia,serif;letter-spacing:.09em;
+ white-space:nowrap;pointer-events:none;
+}
+.v10-lock-frame-caption>span:nth-child(2){color:#c69a9a;letter-spacing:.25em}
+.v8-device-caption{bottom:8px!important}
+.v8-lock-page.is-midnight-switching .v8-iphone-device[data-iphone="after"]{animation:v10-midnight-glow 2.5s var(--v10-ease)}
+@keyframes v10-midnight-glow{0%,67%{filter:brightness(.7)}85%{filter:brightness(1.16)}100%{filter:none}}
+/* CAKE — shape, decorations and written notes are separate animated layers.
+   Main food photograph is never replaced by a screenshot of a UI. */
+.scene--notes .v8-cake-page{background:#f8e7df!important}
+.scene--notes .v8-cake-workbench{
+ grid-template-columns:minmax(250px,.94fr) minmax(390px,1.5fr) minmax(248px,.95fr)!important;
+ gap:clamp(13px,2vw,30px)!important;
+}
+.v8-cake-builder,.v8-cake-flame-card,.v8-cake-wish-card{
+ background:#fff9f3f2!important;border-color:#ead2ca!important;
+ box-shadow:0 10px 21px #966f6528!important;
+}
+.v8-step-title strong{font-family:Georgia,"Songti SC",serif}
+.v8-cake-centre{min-height:630px!important;isolation:isolate}
+.v8-cake-art{position:relative;isolation:isolate;aspect-ratio:1/1.04!important;min-height:0!important}
+.v10-cake-table{
+ position:absolute;z-index:-1;bottom:6%;left:8%;right:8%;height:11%;
+ border-radius:50%;background:radial-gradient(ellipse at 50%,#fff8f1b9,#e7c7be4a 55%,transparent 79%);
+}
+.v10-cake-outline{
+ position:absolute;z-index:1;left:18%;right:18%;bottom:19%;height:51%;
+ display:grid;align-items:center;justify-items:center;
+ border:1.5px dashed #cda59ca3;border-radius:48% 48% 20% 20% / 20% 20% 12% 12%;
+ color:#bb8d8b;font:italic 13px Georgia,serif;
+ transition:opacity .4s var(--v10-ease);
+}
+.v10-cake-outline span{transform:rotate(-5deg);padding:0 12px;text-align:center}
+.v8-cake-art[data-step="1"] .v10-cake-outline,
+.v8-cake-art[data-step="2"] .v10-cake-outline,
+.v8-cake-art[data-step="3"] .v10-cake-outline,
+.v8-cake-art[data-step="4"] .v10-cake-outline{opacity:0}
+.v9-cake-preview{display:none!important}
+.v8-cake-sponge,.v8-cake-frosting,.v8-cake-flowers,.v8-cake-berries{opacity:0!important;visibility:hidden!important}
+.v8-cake-plate{opacity:.9!important;bottom:12%;height:8%;z-index:0}
+.v8-cake-art[data-step="0"] .v8-cake-final-photo{
+ opacity:0!important;visibility:hidden!important;
+ clip-path:inset(100% 0 0 0)!important;
+}
+.v8-cake-art[data-step="1"] .v8-cake-final-photo{
+ opacity:1!important;visibility:visible!important;clip-path:inset(66% 0 0)!important;
+ animation:v10-cake-arrive 1s var(--v10-ease) both;
+}
+.v8-cake-art[data-step="2"] .v8-cake-final-photo{
+ opacity:1!important;visibility:visible!important;clip-path:inset(41% 0 0)!important;
+ animation:v10-cake-arrive .85s var(--v10-ease) both;
+}
+.v8-cake-art[data-step="3"] .v8-cake-final-photo{
+ opacity:1!important;visibility:visible!important;clip-path:inset(17% 0 0)!important;
+ animation:v10-cake-arrive .8s var(--v10-ease) both;
+}
+.v8-cake-art[data-step="4"] .v8-cake-final-photo{
+ opacity:1!important;visibility:visible!important;clip-path:inset(0)!important;
+ animation:v10-cake-arrive .85s var(--v10-ease) both;
+}
+@keyframes v10-cake-arrive{
+ from{transform:translateY(-37px) scale(.955);filter:drop-shadow(0 2px 3px #8c5b4932);opacity:.5}
+ to{transform:translateY(0) scale(1);filter:drop-shadow(0 12px 18px #93635950);opacity:1}
+}
+.v10-cake-sprinkles{position:absolute;inset:0;z-index:18;pointer-events:none}
+.v10-sprinkle{
+ position:absolute;z-index:1;transform:translate(-50%,-50%);
+ color:#c47189;text-shadow:0 1px 1px #fff6e0,0 3px 3px #85536b50;
+ font:clamp(17px,2.3vw,31px)/1 Georgia,serif;
+ animation:v10-ingredient-drop .75s var(--v10-ease) both;
+}
+.v10-sprinkle--layer{color:#d69f87;font-size:20px}
+.v10-sprinkle--frosting{color:#ffe9d5}
+.v10-sprinkle--decor{color:#dd9db4;font-size:34px}
+.v10-sprinkle--topping{color:#c64c65;font-size:19px}
+.v8-cake-page[data-decor="babybreath"] .v10-sprinkle--decor{color:#fff6df;font-size:25px}
+.v8-cake-page[data-decor="hydrangea"] .v10-sprinkle--decor{color:#bdaacb}
+.v8-cake-page[data-decor="sakura"] .v10-sprinkle--decor{color:#f6b5d2}
+.v8-cake-page[data-topping="blueberry"] .v10-sprinkle--topping{color:#74749f}
+.v8-cake-page[data-topping="cherry"] .v10-sprinkle--topping{color:#ae2a51}
+.v8-cake-page[data-topping="raspberry"] .v10-sprinkle--topping{color:#d65772}
+@keyframes v10-ingredient-drop{
+ from{opacity:0;transform:translate(-50%,-75px) rotate(-25deg) scale(.45)}
+ 60%{opacity:1;transform:translate(-50%,9px) rotate(6deg) scale(1.1)}
+ to{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}
+}
+.v10-cake-note{
+ position:relative;z-index:30;
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;
+ width:min(80%,360px);height:107px;min-height:107px;max-height:107px;
+ margin:-12px 0 5px 1.5%;padding:19px 21px 14px;
+ background:
+   radial-gradient(circle at 5% 65%,#f6b1c52a,transparent 45%),
+   #fff4e9;
+ border:1px solid #f0d4c5;
+ box-shadow:5px 11px 20px #9e6d612b;
+ clip-path:polygon(0 3%,8% 0,17% 2%,27% 0,36% 2%,45% 0,53% 2%,63% 0,71% 2%,80% 0,89% 2%,100% 0,99% 98%,90% 100%,81% 97%,70% 100%,61% 98%,51% 100%,42% 98%,32% 100%,23% 98%,12% 100%,0 98%);
+ transform:rotate(-3.5deg);
+ text-align:left;
+}
+.v10-cake-note:before{content:"";position:absolute;top:0;left:35%;width:27%;height:15px;background:#eac79cb0;transform:rotate(1deg)}
+.v10-cake-note small{grid-column:1/-1;font:9px/1.3 ui-monospace,monospace;letter-spacing:.17em;color:#b68d89}
+.v10-cake-note span{display:block;overflow-wrap:anywhere;max-height:54px;overflow:hidden;font:italic 17px/1.45 "KaiTi","STKaiti",Georgia,serif;color:#986073}
+.v10-cake-note i{font:33px Georgia,serif;color:#dba5b3}
+.v10-cake-note.is-arriving{animation:v10-note-arrive .8s var(--v10-ease)}
+@keyframes v10-note-arrive{
+ from{opacity:.25;transform:translateY(18px) rotate(5deg) scale(.92)}
+ to{opacity:1;transform:translateY(0) rotate(-3.5deg) scale(1)}
+}
+.v9-cake-inscription{display:none!important}
+.v8-cake-under{margin-top:15px}
+.v8-cake-journey figure{box-shadow:0 7px 12px #8d625439}
+.v8-material-group{display:none!important;min-height:278px}
+.v8-cake-page[data-mobile-category="layer"] [data-material-group="layer"],
+.v8-cake-page[data-mobile-category="frosting"] [data-material-group="frosting"],
+.v8-cake-page[data-mobile-category="decor"] [data-material-group="decor"],
+.v8-cake-page[data-mobile-category="topping"] [data-material-group="topping"]{display:block!important;animation:v10-tab-reveal .3s ease-out}
+@keyframes v10-tab-reveal{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.v8-material-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.v8-material-tile{
+ min-width:0;min-height:106px!important;padding:9px 5px!important;
+ background:#fff9f6!important;border-radius:10px!important;
+ border:1px solid #efd5c8!important;
+ box-shadow:0 3px 7px #a26f6c1c;
+}
+.v8-material-tile.is-selected{
+ border:1.5px solid #b96c81!important;
+ background:#fae5e8!important;
+ box-shadow:inset 0 0 0 1px #bf8693,0 5px 9px #b06e7325;
+}
+.v8-material-photo{border-radius:13px!important}
+.v8-material-tile:hover{transform:translateY(-3px)}
+.v8-build-next{min-height:49px!important}
+.v8-cake-workbench .v8-cake-right{align-self:stretch}
+.v8-cake-wish-card textarea{font-family:"Kaiti SC","KaiTi",Georgia,serif!important}
+@media(max-width:1190px){
+ .v8-lock-grid{grid-template-columns:1fr!important;justify-items:center}
+ .v8-lock-story,.v8-lock-letter{width:min(100%,780px)!important}
+ .v8-lock-devices{grid-row:2!important;width:100%;max-width:720px}
+ .v8-cake-workbench{grid-template-columns:minmax(235px,1fr) minmax(300px,1.15fr)!important}
+ .v8-cake-right{grid-column:1/-1!important;display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .scene--phone .v8-lock-page{padding:22px 9px 42px!important}
+ .v8-lock-title h2{font-size:clamp(35px,9.1vw,48px)!important}
+ .v8-lock-grid{gap:10px!important}
+ .v8-lock-story{grid-row:2!important;width:100%;padding:17px!important}
+ .v8-lock-letter{grid-row:3!important;width:100%;padding:17px!important}
+ .v8-lock-devices{
+  grid-row:1!important;min-height:0!important;width:100%;gap:9px!important;
+  padding:21px 0 45px!important;
+ }
+ .v8-iphone-device{
+  width:min(42vw,180px)!important;
+  border-radius:clamp(27px,7.5vw,34px)!important;padding:3px!important;
+ }
+ .v8-iphone-screen{border-radius:clamp(23px,6.6vw,30px)!important}
+ .v8-iphone-status{font-size:clamp(7px,2vw,9px)!important;left:8%!important;right:8%!important}
+ .v8-bars{gap:1px!important;height:9px!important}
+ .v8-bars i{width:2px!important}
+ .v8-wifi{width:10px!important;height:9px!important}
+ .v8-battery{width:18px!important;height:9px!important;font-size:7px!important;line-height:9px!important}
+ .v8-dynamic-island{height:5.6%!important;width:35%!important;top:2.1%!important}
+ .v8-lock-date{font-size:8px!important}
+ .v8-lock-icon{top:14%!important}
+ .v8-lock-time{font-size:clamp(33px,9.3vw,50px)!important;top:27%!important}
+ .v8-lock-notification{
+  top:43%!important;min-height:40px!important;padding:4px!important;
+  gap:4px!important;border-radius:9px!important;
+ }
+ .v8-notify-icon{width:18px!important;height:18px!important;font-size:9px!important}
+ .v8-lock-notification b{font-size:7px!important}
+ .v8-lock-notification small{font-size:6px!important}
+ .v8-lock-notification em{font-size:6px!important}
+ .v8-ios-tool{width:24px!important;height:24px!important}
+ .v8-iphone-swipe-caption{font-size:6px!important}
+ .v8-phone-arrow{font-size:17px!important;transform:none}
+ .v10-lock-frame-caption{bottom:16px;font-size:8px;gap:7px}
+ .v8-device-caption{display:none}
+ .v8-cake-workbench{grid-template-columns:1fr!important;gap:11px!important}
+ .v8-cake-centre{grid-row:2!important;min-height:0!important}
+ .v8-cake-art{width:min(100%,350px)!important}
+ .v8-cake-builder{grid-row:1!important}
+ .v8-cake-right{grid-row:3!important;grid-template-columns:1fr!important}
+ .v8-material-items{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ .v8-material-group{min-height:150px}
+ .v8-material-tile{min-height:93px!important}
+ .v10-cake-note{width:min(88%,305px);height:83px;min-height:83px;max-height:83px;margin:-9px auto 8px;padding:13px 15px 9px}
+ .v10-cake-note span{font-size:13px;max-height:43px}
+ .v10-cake-note i{font-size:23px}
+ .v10-sprinkle{font-size:22px}
+ .v8-cake-art[data-step="4"] .v8-cake-final-photo{filter:drop-shadow(0 8px 16px #8b5a5655)}
+}
+@media(max-width:370px){
+ .v8-iphone-device{width:min(40vw,148px)!important}
+ .v8-lock-notification{top:45%!important}
+ .v8-lock-time{font-size:36px!important}
+ .v8-material-group{min-height:160px}
+}
+@media(prefers-reduced-motion:reduce){
+ .v10-cake-note.is-arriving,.v10-sprinkle,.v8-cake-final-photo,
+ .v8-lock-page.is-midnight-switching .v8-iphone-device{animation:none!important}
+}
+
+
+/* Final visual QA: exactly one affectionate paper note remains visible at a time.
+   The legacy 4.7s popup is replaced by the persistent animated v10 paper note. */
+.scene--notes .v8-love-toast{display:none!important}
+.scene--notes .v8-cake-candles .v8-candle-flame{
+ width:90%!important;height:24%!important;left:4%!important;
+ border-radius:65% 35% 65% 35%!important;
+ filter:drop-shadow(0 0 5px #ffc475)!important;
+}
+/* The reference opens on a beautiful cake, but building must still reveal its
+   real constituent layers; a soft ghost preview disappears on first action. */
+.v8-cake-art[data-step="0"] .v9-cake-preview{
+ display:block!important;opacity:.57!important;visibility:visible!important;
+ filter:saturate(.65) blur(.7px);transform:scale(.94);
+}
+.v8-cake-art[data-step="1"] .v9-cake-preview,
+.v8-cake-art[data-step="2"] .v9-cake-preview,
+.v8-cake-art[data-step="3"] .v9-cake-preview,
+.v8-cake-art[data-step="4"] .v9-cake-preview{display:none!important}
+@media(max-width:700px){
+ .v8-cake-journey{display:none!important}
+}

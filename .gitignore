@@ -1,0 +1,11 @@
+photos/*
+!photos/README.md
+*.zip
+.DS_Store
+node_modules/
+package-lock.json
+docs/previews/
+
+.env
+data/
+uploads/

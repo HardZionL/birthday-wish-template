@@ -1,0 +1,42 @@
+/* V17: original artwork is split into a real moving door and a separate envelope. */
+.scene--door.scene--lomo{background:#faede7;isolation:isolate;}
+.scene--door .door-illustration{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;width:100%;gap:0!important;position:relative;z-index:3;}
+.scene--door .door-illustration>.door-heading{margin:6px 0 12px;text-align:center;max-width:none;font-size:clamp(24px,3.5vw,39px);}
+.scene--door .door-art-stage{position:relative;display:block;width:min(100%,560px);height:auto;aspect-ratio:1.19;isolation:isolate;margin:0 auto;}
+.scene--door .door-art-stage .door-frame{position:absolute;display:block;top:0;right:4%;width:65%;height:auto;aspect-ratio:740/985;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;filter:none!important;overflow:visible!important;padding:0;margin:0;perspective:1100px;cursor:pointer;transform:none!important;}
+.scene--door .door-frame .door-original{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+/* Exact arch outline in the artwork's coordinate system. */
+.scene--door .door-frame .door-glow,.scene--door .door-frame .door-panel{position:absolute;inset:0;display:block;width:100%;height:100%;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(17.7% 88.6%,17.7% 29%,18.3% 25%,20% 21%,22.5% 18%,26.6% 14.5%,31.4% 12%,37% 10.5%,43% 9.6%,48% 9.2%,54% 9.5%,60% 10.6%,65.5% 12.4%,70.4% 15%,74.4% 18.3%,77% 22.1%,78.2% 27%,78.2% 88.6%);pointer-events:none;}
+.scene--door .door-frame .door-glow{background:radial-gradient(ellipse at 50% 62%,#fff6e5 0%,#ffd1ae 42%,#b87472 90%);opacity:0!important;transition:opacity .2s;}
+.scene--door .door-frame .door-panel{background:url('./door-art-v17.webp') center/100% 100% no-repeat!important;transform-origin:17.7% 51%;transform:none!important;opacity:0;transition:transform 1.25s cubic-bezier(.22,.7,.25,1);}
+.scene--door .door-frame .door-panel:before,.scene--door .door-frame .door-panel:after{content:none!important;display:none!important;}
+.scene--door .door-frame.is-open .door-glow{opacity:1!important;}
+.scene--door .door-frame.is-open .door-panel{opacity:1;transform:rotateY(-105deg)!important;}
+.scene--door .door-frame.is-open{cursor:default;}
+.scene--door .door-frame:focus-visible{outline:2px solid #b75d73;outline-offset:4px;}
+.scene--door .door-art-stage .door-memory-print{position:absolute;left:3%;bottom:10%;width:34%;padding:3% 3% 5%;background:#fffaf4;box-shadow:0 9px 17px #97665c35;transform:rotate(10deg);z-index:-1;}
+.scene--door .door-memory-print .print-image{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#f1e4db;}
+.scene--door .door-memory-print .print-image>*{width:100%;height:100%;object-fit:cover;display:block;}
+.scene--door .door-memory-print figcaption{font:italic clamp(7px,1.3vw,11px)/1.3 Georgia,serif;color:#ad7b69;white-space:normal;margin-top:5px;}
+.scene--door .door-memory-print .washi-tape{position:absolute;top:-5%;left:29%;width:46%;height:12%;background:#f8dcadab;transform:rotate(-4deg);}
+.scene--door .scrap-scene-print--door{display:none!important;}
+.scene--door .door-illustration>.action{margin-top:12px!important;}
+.scene--door .door-text{margin-top:9px;}
+.scene--door .door-illustration{transition:opacity .85s,transform .95s;}
+.scene--door.is-envelope-arriving .door-illustration{opacity:.10;transform:scale(.90);pointer-events:none;}
+.scene--door .letter-shell .sealed-envelope{position:absolute!important;top:50%;left:50%;width:min(75%,470px)!important;height:auto!important;aspect-ratio:411/347;display:block!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:none!important;transform:translate(-50%,-50%)!important;}
+.scene--door .sealed-envelope::before,.scene--door .sealed-envelope::after{content:none!important;display:none!important;}
+.scene--door .sealed-envelope .envelope-original{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 13px #96605138);}
+.scene--door.is-letter-open .sealed-envelope{opacity:0;transform:translate(-50%,-75%) rotate(-8deg) scale(.78)!important;}
+.scene--door .letter-shell .letter-paper{border:1px solid #e7bdac!important;border-radius:6px!important;background:repeating-linear-gradient(0deg,#fff9f4 0 36px,#e8c9bc40 36px 37px)!important;color:#79545d;}
+.scene--door .letter-paper h2{color:#ac6877!important;}
+.scene--door .letter-paper .letter-kicker{color:#ad7d64;}
+@media(max-width:840px){.scene--door .door-art-stage{width:min(100%,440px)}.scene--door .door-art-stage .door-frame{width:65%!important;}}
+@media(max-width:480px){.scene--door.scene--lomo{padding-inline:12px!important}.scene--door .door-art-stage{width:100%;aspect-ratio:1.14}.scene--door .door-art-stage .door-frame{width:66%!important;right:2%}.scene--door .door-memory-print{width:35%}.scene--door .letter-shell .sealed-envelope{width:min(89%,350px)!important}.scene--door .door-illustration>.door-heading{font-size:23px!important;}}
+@media(prefers-reduced-motion:reduce){.scene--door .door-frame .door-panel{transition-duration:.1s;}.scene--door .letter-shell,.scene--door .door-illustration{transition-duration:.15s;}}
+/* Keep the real photo in front of the artwork's pale matte, never clipped by a rectangular edge. */
+.scene--door .door-art-stage .door-memory-print{z-index:1;width:30%;left:3%;bottom:12%;pointer-events:none;}
+.scene--door .door-frame .door-original{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent);}
+.scene--door .letter-shell{transform-origin:61% 63%;}
+.scene--door .letter-shell .letter-paper{background:repeating-linear-gradient(0deg,#fff9f4 0 36px,#f5e4dd 36px 37px)!important;}
+@media(max-width:480px){.scene--door .door-art-stage .door-memory-print{width:30%;left:1%;bottom:13%;}}

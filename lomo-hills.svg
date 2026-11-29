@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fcf0e4"/><stop offset=".66" stop-color="#e4d6db"/><stop offset="1" stop-color="#cbd0d1"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9aebb"/><stop offset="1" stop-color="#d3bbb4"/></linearGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9cad9e"/><stop offset="1" stop-color="#8a8e89"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fbd4a2" stop-opacity=".9"/><stop offset="1" stop-color="#ffd4be" stop-opacity="0"/></radialGradient>
+<filter id="mist"><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="2" seed="15" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="7"/></filter>
+</defs>
+<rect width="1440" height="340" fill="url(#sky)"/>
+<ellipse cx="1120" cy="80" rx="300" ry="150" fill="url(#glow)"/>
+<path d="M0 180 Q110 143 213 173 T394 177 Q501 92 620 153 T846 137 Q1020 62 1120 153 T1440 122 V340 H0Z" fill="url(#far)" opacity=".43" filter="url(#mist)"/>
+<path d="M0 223 Q160 146 275 219 T526 197 Q693 135 818 206 T1061 178 Q1207 131 1440 200 V340 H0Z" fill="#a2b2af" opacity=".43" filter="url(#mist)"/>
+<path d="M0 255 Q109 194 228 258 T497 246 Q690 201 829 253 T1165 236 Q1290 216 1440 261 V340 H0Z" fill="url(#near)" opacity=".68" filter="url(#mist)"/>
+<path d="M0 287 Q242 245 422 289 Q607 248 833 304 Q1153 262 1440 295 V340 H0Z" fill="#e7d2c5" opacity=".72" filter="url(#mist)"/>
+<g fill="none" stroke="#e7b8b2" stroke-width="2" stroke-opacity=".55">
+<path d="M0 308 Q214 272 425 314 T872 308 T1440 300"/>
+<path d="M0 316 Q208 287 425 324 T872 319 T1440 314"/>
+</g>
+<g fill="#f5d1d4" opacity=".82">
+<circle cx="82" cy="290" r="8"/><circle cx="169" cy="308" r="5"/><circle cx="331" cy="279" r="7"/><circle cx="477" cy="311" r="8"/><circle cx="622" cy="296" r="6"/><circle cx="785" cy="320" r="10"/><circle cx="927" cy="298" r="7"/><circle cx="1132" cy="310" r="9"/><circle cx="1307" cy="292" r="6"/>
+</g>
+<g stroke="#6d8e7b" stroke-width="1.4" fill="none" opacity=".6">
+<path d="M80 335 l2 -47 M169 340 l0 -31 M332 338 l-1 -58 M477 335 l2 -25 M622 336 l-1 -39 M787 340 l-2 -29 M928 340 l-1 -42 M1132 340 l-1 -28 M1307 336 l0 -44"/>
+</g>
+</svg>

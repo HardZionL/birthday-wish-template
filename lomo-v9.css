@@ -1,0 +1,375 @@
+/* Lomo Dream Diary v9 | reference-based cake and iPhone compositions.
+   All photographs remain interchangeable. All controls remain real DOM nodes.
+   Overrides v8 WITHOUT changing the private album or access control. */
+:root{
+  --v9-rose:#b86880;--v9-rose-ink:#9a5267;
+  --v9-paper:#fff8f1;--v9-peach:#f9e8e3;
+  --v9-ease:cubic-bezier(.22,1,.36,1)
+}
+.scene--phone .v8-lock-page,.scene--notes .v8-cake-page{
+  background-color:#faeae2;
+  background-image:
+   url("./lomo-botanical.svg"),
+   url("./lomo-ai-hills.webp"),
+   radial-gradient(ellipse 75% 65% at 45% 18%,#fff8f0 12%,#f6ded8 100%)!important;
+  background-repeat:no-repeat,no-repeat,no-repeat;
+  background-position:left 84%,center bottom,center;
+  background-size:200px auto,100% auto,cover;
+}
+.v8-lock-page::before,.v8-cake-page::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ inset:0 0 auto;height:260px;
+ background:radial-gradient(ellipse 60% 70% at 60% 28%,#fff5ef90,transparent 80%);
+}
+.v8-lock-page>*,.v8-cake-page>*{position:relative;z-index:1}
+/* LOCKSCREEN: side-by-side phones are actual browser-powered iPhone components.
+   The screenshot reference has 23:59 and 00:00 visible simultaneously. */
+.scene--phone .v8-lock-page{
+ padding:39px clamp(15px,3vw,45px) 135px!important;
+ min-height:810px;
+}
+.v8-lock-title{position:relative;margin-bottom:25px}
+.v8-lock-title:before,.v8-lock-title:after{
+ content:"";position:absolute;top:32px;width:min(11%,110px);
+ border-top:1px solid #b9878d80;
+}
+.v8-lock-title:before{left:calc(50% - 155px)}
+.v8-lock-title:after{right:calc(50% - 155px)}
+.v8-fancy-lock{font-size:24px!important;color:#9b5266!important}
+.v8-lock-title>span:nth-child(2){letter-spacing:.48em;font-size:10px!important}
+.v8-lock-title h2{font-size:clamp(47px,4.4vw,66px)!important;margin:8px 0 16px!important;font-weight:400!important}
+.v8-lock-title p{font-size:10px!important;letter-spacing:.26em}
+.v8-lock-grid{
+ grid-template-columns:minmax(173px,.77fr) minmax(560px,2.85fr) minmax(170px,.83fr)!important;
+ align-items:center;gap:clamp(10px,1.5vw,25px)!important;max-width:1290px;
+}
+.v8-lock-story,.v8-lock-letter{
+ background:#fff8f1df!important;
+ border-color:#e7c6c0!important;
+ box-shadow:0 18px 34px #9b6c6b24!important;
+}
+.v8-lock-story{padding:25px 17px 29px!important}
+.v8-lock-story h3{font:italic 38px/1.17 var(--v8-serif)!important;color:#a55670}
+.v8-lock-story>p{font:13px/1.87 var(--v8-serif)!important}
+.v8-lock-selector button{border-radius:14px;box-shadow:0 4px 10px #9a726c16}
+.v8-lock-selector button.is-active{background:#f2dce2!important}
+.v8-lock-devices{
+ padding:28px 8px 40px;
+ gap:clamp(18px,2vw,34px)!important;
+ border:0!important;
+ background:
+ radial-gradient(ellipse 65% 90% at 51% 52%,#fffaf69c,transparent 86%),
+ url("./lomo-ai-hills.webp") center bottom/120% auto no-repeat!important;
+ box-shadow:none!important;overflow:visible;
+}
+.v8-lock-devices::before{opacity:.64!important;background-size:200px auto!important}
+.v8-iphone-device{
+ width:clamp(208px,19.1vw,270px)!important;
+ border:2px solid #4f4540!important;
+ border-radius:clamp(34px,3vw,44px)!important;
+ padding:4px!important;
+ background:linear-gradient(100deg,#34302f,#e9d1af 5%,#212023 12%,#0f0f11 87%,#b9a68d 96%,#3b3735)!important;
+ box-shadow:
+ 0 1px 1px #fff1e7,0 11px 18px #513b4569,
+ 0 0 0 1px #d9bfa3,inset 0 0 0 1px #c9b6a6!important;
+}
+.v8-iphone-screen{border-radius:clamp(29px,2.8vw,38px)!important}
+.v8-iphone-wallpaper{
+ background-position:center 52%!important;filter:saturate(1.16) brightness(1.1) contrast(.94)!important;
+}
+.v8-iphone-dim{
+ background:linear-gradient(to bottom,#28203071 0,#30233936 28%,#69485406 55%,#29162440 100%)!important;
+}
+.v8-iphone-status{
+ top:3.4%!important;left:9%!important;right:8%!important;z-index:5;
+ font-size:clamp(11px,1.05vw,13px)!important;letter-spacing:-.015em;
+}
+.v8-dynamic-island{
+ top:2.05%!important;height:5.5%!important;
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ width:32%!important;background:#050507!important;box-shadow:0 1px 2px #fff7ed38;
+}
+.v8-lock-icon{top:14%!important}
+.v8-lock-date{top:20.1%!important}
+.v8-lock-time{top:25.9%!important;font-weight:250!important;font-size:clamp(48px,5.5vw,74px)!important}
+.v8-lock-notification{
+ top:43.2%!important;background:#f6e5e6c5!important;
+ backdrop-filter:blur(18px) saturate(1.3)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.3);
+ border-color:#fff9f0c7!important;border-radius:14px!important;
+}
+.v8-iphone-device[data-iphone=before] .v8-lock-notification{
+ opacity:.86!important;transform:scale(.97)!important;
+}
+.v8-device-caption{letter-spacing:.16em;font-size:9px}
+.v8-lock-letter .v8-lock-snapshot{transform:rotate(6deg);box-shadow:0 14px 20px #78565c38}
+.v8-phone-arrow{font-size:32px!important;z-index:4}
+/* A physical little birthday note, in the same visual language as the target. */
+.v8-lock-letter{transform:rotate(-1deg)}
+.v8-lock-letter .v8-outline{font-style:italic;letter-spacing:.02em}
+.v8-iphone-device[data-iphone=after] .v8-lock-notification{animation:none}
+/* CAKE: make the composed real cake photo visible BEFORE any interaction,
+   then deliberately pull it away on the first click to build four real stages. */
+.scene--notes .v8-cake-page{padding-bottom:45px!important}
+.v8-cake-hero{
+ min-height:187px!important;padding:39px 18px 37px!important;
+}
+.v8-cake-hero h2{font-size:clamp(45px,5.1vw,73px)!important}
+.v8-cake-hero:after{background:linear-gradient(90deg,#6946576e,#69495a2a 58%,#81526673)!important}
+.v8-cake-workbench{
+ grid-template-columns:minmax(275px,.98fr) minmax(375px,1.43fr) minmax(265px,.95fr)!important;
+ align-items:start!important;gap:clamp(12px,1.65vw,26px)!important;
+ max-width:1420px!important;padding:18px clamp(13px,2.4vw,39px) 10px!important;
+}
+.v8-cake-builder,.v8-cake-flame-card,.v8-cake-wish-card{
+ background:#fff7f0ed!important;border-color:#edcfc7!important;
+ box-shadow:2px 12px 22px #9f6e682a!important;
+}
+.v8-cake-builder{padding:20px 15px 24px!important}
+.v8-step-title strong{font-size:clamp(19px,1.85vw,25px)!important}
+.v8-cake-centre{
+ position:relative;isolation:isolate;align-self:start!important;
+ min-height:670px;text-align:center;
+}
+.v8-cake-kicker{display:block;margin:8px 0 2px!important;font-size:13px}
+.v8-cake-art{
+ width:min(100%,525px)!important;
+ aspect-ratio:1/1.06!important;margin:2px auto 0!important;
+}
+.v8-cake-halo{
+ inset:8% 0 6%!important;
+ background:radial-gradient(ellipse at 50% 68%,#ffe6d9d9,transparent 70%)!important;
+}
+.v9-cake-preview{
+ position:absolute;z-index:17;inset:0;display:block;
+ pointer-events:none;opacity:1;visibility:visible;
+ transform:translateY(0) scale(1);
+ transition:opacity .65s var(--v9-ease),transform .9s var(--v9-ease),visibility .65s;
+}
+.v9-cake-preview img{
+ display:block;width:100%;height:100%;
+ object-fit:contain;filter:drop-shadow(0 14px 14px #69474934);
+}
+.v9-cake-preview-label{
+ position:absolute;bottom:2%;left:50%;transform:translateX(-50%);
+ display:block;min-width:170px;white-space:nowrap;
+ padding:6px 16px;background:#fff6eddf;color:#a96a7d;
+ box-shadow:0 4px 9px #9e71715c;
+ font:italic 12px var(--v8-serif);
+}
+.v8-cake-art[data-step="1"] .v9-cake-preview,
+.v8-cake-art[data-step="2"] .v9-cake-preview,
+.v8-cake-art[data-step="3"] .v9-cake-preview,
+.v8-cake-art[data-step="4"] .v9-cake-preview{
+ opacity:0;visibility:hidden;transform:translateY(-24px) scale(.94);
+}
+.v8-cake-plate{z-index:0}
+.v8-cake-sponge{box-shadow:inset -15px -4px 15px #825c5740,0 9px 13px #7855583d}
+.v8-cake-sponge:after{
+ content:"";position:absolute;top:4%;left:8%;right:8%;height:15%;
+ border-radius:50%;background:var(--frost);
+ box-shadow:0 3px 7px #7b565a3e;
+}
+.v8-cake-frosting{filter:drop-shadow(0 5px 5px #735a4b26)}
+.v8-cake-art[data-step="1"] .v8-cake-sponge--bottom{
+ animation:v9-sponge-drop .8s var(--v9-ease) both;
+}
+.v8-cake-art[data-step="2"] .v8-cake-sponge--middle{
+ animation:v9-sponge-drop .85s var(--v9-ease) both;
+}
+.v8-cake-art[data-step="3"] .v8-cake-flowers span{
+ animation:v9-flower-arrival .65s var(--v9-ease) both;
+}
+.v8-cake-art[data-step="4"] .v8-cake-berries i{
+ animation:v9-flower-arrival .65s var(--v9-ease) both;
+}
+@keyframes v9-sponge-drop{
+ from{opacity:.1;transform:translate(-50%,-85px) scale(.75)}
+ to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@keyframes v9-flower-arrival{
+ from{opacity:0;transform:translateY(-30px) scale(.55)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.v8-cake-art[data-step="2"] .v8-cake-final-photo{opacity:.20!important;clip-path:inset(80% 0 0)!important}
+.v8-cake-art[data-step="3"] .v8-cake-final-photo{opacity:.30!important;clip-path:inset(55% 0 0)!important}
+.v8-cake-art[data-step="4"] .v8-cake-final-photo{opacity:1!important;clip-path:inset(0)!important;transition:opacity 1s,clip-path 1.3s var(--v9-ease)}
+/* Premium handwritten wish paper, left in view rather than vanishing in 4 s. */
+.v9-cake-inscription{
+ position:relative;z-index:5;width:min(86%,365px);min-height:92px;
+ margin:-5px 0 20px auto;padding:19px 24px 16px;
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ color:#975b6f;background:#fff5e7ec;
+ box-shadow:0 14px 25px #7c53642c;
+ font:italic clamp(15px,1.35vw,20px)/1.65 var(--v8-hand);
+ transform:rotate(-4deg);text-align:center;
+ clip-path:polygon(0 4%,7% 0,15% 5%,23% 0,30% 4%,39% 0,47% 5%,56% 0,65% 4%,75% 0,84% 5%,93% 0,100% 5%,98% 95%,90% 100%,81% 96%,72% 100%,63% 95%,54% 100%,45% 97%,37% 100%,29% 95%,20% 100%,10% 95%,0 98%);
+}
+.v9-cake-inscription:before{
+ content:"";position:absolute;left:35%;top:0;width:30%;height:14px;
+ background:#e8cfa8b8;transform:rotate(1deg);
+}
+.v9-cake-inscription .v9-inscription-flower{font:32px/1 var(--v8-serif);color:#d8a0b0}
+.v9-cake-inscription.is-written{animation:v9-paper-in .75s var(--v9-ease)}
+@keyframes v9-paper-in{
+ from{opacity:.2;transform:translateY(16px) rotate(4deg) scale(.88)}
+ to{opacity:1;transform:translateY(0) rotate(-4deg) scale(1)}
+}
+.v8-cake-under{font-size:9px;letter-spacing:.12em}
+.v8-cake-moments{margin-top:9px}
+.v8-cake-right{gap:13px}
+.v8-cake-flame-card,.v8-cake-wish-card{padding:21px 18px!important}
+.v8-matchbox{background:#f5deda!important;min-height:134px}
+.v8-matchbox-lid{background:linear-gradient(125deg,#f2c7c0,#fff6e9,#f4c5c0)!important}
+.v8-cake-wish-card textarea{background:#fffbf6}
+.v9-cake-mobile-progress{display:none}
+.v8-cake-journey{padding-top:18px}
+.v8-cake-journey>span{font-style:italic}
+@media (max-width:1120px){
+ .v8-lock-grid{grid-template-columns:1fr!important;gap:18px!important}
+ .v8-lock-story{max-width:680px;width:100%;margin:0 auto}
+ .v8-lock-devices{grid-row:2;width:100%;max-width:710px}
+ .v8-lock-letter{max-width:680px;width:100%;margin:0 auto}
+ .v8-iphone-device{width:min(34vw,255px)!important}
+ .v8-cake-workbench{grid-template-columns:minmax(235px,.95fr) minmax(310px,1.25fr)!important}
+ .v8-cake-right{grid-column:1/-1}
+ .v8-cake-centre{min-height:570px}
+}
+@media(max-width:700px){
+ .scene--phone .v8-lock-page{
+  padding:24px 10px 74px!important;
+  background-size:140px auto,auto 350px,cover;
+ }
+ .v8-lock-title{margin-bottom:15px}
+ .v8-lock-title h2{font-size:clamp(32px,8vw,43px)!important;margin:5px 0 10px!important}
+ .v8-lock-title>span:nth-child(2){font-size:8px!important;letter-spacing:.25em}
+ .v8-lock-title p{font-size:8px!important;letter-spacing:.18em}
+ .v8-lock-title:before,.v8-lock-title:after{display:none}
+ .v8-lock-grid{display:grid;grid-template-columns:1fr!important;gap:12px!important}
+ .v8-lock-devices{grid-row:1!important;max-width:100%;padding:24px 0 30px!important;gap:9px!important}
+ .v8-iphone-device{width:min(42vw,180px)!important;padding:3px!important;border-radius:27px!important}
+ .v8-iphone-screen{border-radius:23px!important}
+ .v8-lock-time{font-size:clamp(36px,10vw,53px)!important;top:25%!important}
+ .v8-lock-date{font-size:8px}
+ .v8-lock-notification{padding:4px!important;min-height:36px!important;gap:3px!important}
+ .v8-iphone-status{font-size:8px!important}
+ .v8-lock-story{grid-row:2!important;padding:14px 14px!important}
+ .v8-lock-letter{grid-row:3!important;padding:14px!important}
+ .v8-lock-story>p{font:11px/1.56 var(--v8-serif)!important}
+ .v8-lock-story .v8-lock-selector button{min-height:62px}
+ .v8-phone-arrow{font-size:20px!important}
+ .v8-lock-letter .v8-lock-snapshot{display:none}
+ .v8-lock-letter>p{font-size:11px}
+ .v8-device-caption{font-size:7px}
+ /* Phone screenshot: narrow, readable build menu, prominent cake, then matches and wish. */
+ .v8-cake-hero{min-height:144px!important;padding:27px 10px 24px!important}
+ .v8-cake-hero h2{font-size:clamp(27px,7.4vw,39px)!important}
+ .v8-cake-hero p{font-size:8px}
+ .v9-cake-mobile-progress{
+  display:flex;justify-content:space-around;align-items:center;
+  padding:13px 11px 6px;gap:8px;color:#b07f86;
+  background:#fff7f18c;
+ }
+ .v9-cake-mobile-progress>span{
+  display:grid;justify-items:center;gap:4px;position:relative;flex:1;
+  font:11px var(--v8-serif);
+ }
+ .v9-cake-mobile-progress>span:not(:last-child)::after{
+  content:"";position:absolute;left:70%;top:12px;width:64%;border-top:1px solid #c8999e;
+ }
+ .v9-cake-mobile-progress i{
+  display:grid;place-items:center;width:23px;height:23px;
+  border:1px solid #c99baa;background:#fff4ef;border-radius:50%;
+  font-style:normal;font-size:12px;
+ }
+ .v9-cake-mobile-progress .is-active i,.v9-cake-mobile-progress .is-completed i{
+  color:#fff;background:#b96b83;border-color:#b96b83;
+ }
+ .v9-cake-mobile-progress .is-completed i:after{content:"✓";position:absolute;background:#b96b83}
+ .v8-cake-workbench{grid-template-columns:1fr!important;padding:9px!important;gap:10px!important}
+ .v8-cake-builder{grid-row:1!important;padding:12px 12px 15px!important}
+ .v8-cake-builder .v8-builder-lead{display:none}
+ .v8-cake-builder .v8-step-title{margin-bottom:2px}
+ .v8-cake-builder .v8-step-title strong{font-size:18px!important}
+ .v8-mini-tabs{margin:7px 0;padding-bottom:4px}
+ .v8-material-group{margin:0!important}
+ .v8-material-photo{height:45px}
+ .v8-cake-centre{grid-row:2!important;min-height:0;padding:0!important}
+ .v8-cake-kicker{display:none}
+ .v8-cake-art{width:min(100%,340px)!important;margin:0 auto!important}
+ .v9-cake-preview img{object-fit:contain}
+ .v9-cake-preview-label{bottom:0;font-size:10px;padding:4px 10px;min-width:0}
+ .v9-cake-inscription{margin:-5px auto 13px;min-height:65px;width:min(88%,310px);font-size:13px;padding:12px 17px}
+ .v8-cake-under{font-size:8px}
+ .v8-cake-moments{margin:7px 0}
+ .v8-cake-right{grid-row:3!important;grid-template-columns:1fr!important;gap:8px}
+ .v8-cake-flame-card,.v8-cake-wish-card{padding:14px 15px!important}
+ .v8-cake-flame-card>p,.v8-cake-wish-card>p{margin:5px 0 8px;font-size:11px}
+ .v8-matchbox{min-height:96px}
+ .v8-matchbox-lid{height:64px}
+ #lomoMatchHint{min-height:27px;padding-top:5px}
+ .v8-cake-wish-card textarea{height:70px!important;resize:none}
+ #lomoCakeMessage{min-height:22px}
+ .v8-cake-journey{gap:5px}
+}
+@media(max-width:390px){
+ .v8-iphone-device{width:min(41vw,161px)!important}
+ .v8-lock-devices{gap:7px!important}
+ .v8-lock-title h2{font-size:33px!important}
+ .v8-cake-hero h2{font-size:29px!important}
+ .v8-cake-art{width:min(100%,306px)!important}
+ .v8-material-tile strong{font-size:9px}
+ .v9-cake-inscription{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .v9-cake-preview,.v9-cake-inscription,.v8-cake-sponge,
+ .v8-cake-final-photo{transition:none!important;animation:none!important}
+}
+
+
+/* Real photographed cake assembles from below instead of a plain hue change.
+   The asset is the original isolated cake made specifically for this artboard;
+   the four step masks physically reveal separate portions of the photograph. */
+.v8-cake-art[data-step="1"] .v8-cake-final-photo{
+ opacity:.95!important;clip-path:inset(69% 0 0 0)!important;
+}
+.v8-cake-art[data-step="2"] .v8-cake-final-photo{
+ opacity:.96!important;clip-path:inset(46% 0 0 0)!important;
+}
+.v8-cake-art[data-step="3"] .v8-cake-final-photo{
+ opacity:.97!important;clip-path:inset(23% 0 0 0)!important;
+}
+.v8-cake-art[data-step="4"] .v8-cake-final-photo{
+ opacity:1!important;clip-path:inset(0)!important;
+}
+.v8-cake-final-photo{filter:drop-shadow(0 10px 14px #9b6c6040)}
+.v8-cake-art[data-step="1"] .v8-cake-final-photo,
+.v8-cake-art[data-step="2"] .v8-cake-final-photo,
+.v8-cake-art[data-step="3"] .v8-cake-final-photo{
+ transition:clip-path 1.05s var(--v9-ease),opacity .8s var(--v9-ease);
+}
+/* Wicks of the isolated image are uneven heights, just like five real candles.
+   All five candle *flames* are independent HTML nodes, initially hidden. */
+.v8-cake-candles>span{
+ top:24%!important;height:16%!important;
+ left:calc(31% + var(--i)*8.5%)!important;
+ width:3%!important;
+}
+.v8-cake-candles>span:nth-child(2),.v8-cake-candles>span:nth-child(4){top:21%!important}
+.v8-cake-candles>span:nth-child(3){top:17%!important}
+.v8-cake-candles .v8-candle-flame{
+ width:150%;height:39%;left:-22%;bottom:95%;
+}
+
+
+/* Photographic finale: the generated cutout already contains its own cake
+   sides, flower icing and ribbons. Retire construction-only CSS geometry once
+   finished so no striped rectangles or cartoon flowers show behind it. */
+.v8-cake-art[data-step="4"] .v8-cake-sponge,
+.v8-cake-art[data-step="4"] .v8-cake-frosting,
+.v8-cake-art[data-step="4"] .v8-cake-flowers,
+.v8-cake-art[data-step="4"] .v8-cake-berries,
+.v8-cake-art[data-step="4"] .v8-cake-plate{
+ opacity:0!important;visibility:hidden;
+ transition:opacity .45s var(--v9-ease),visibility .45s;
+}

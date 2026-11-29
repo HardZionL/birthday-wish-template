@@ -1,0 +1,50 @@
+name: Capture full-page template previews
+on:
+  push:
+    branches:
+      - main
+      - local-birthday-template
+    paths-ignore:
+      - 'docs/previews/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout clean template branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright qrcode
+          npx playwright install --with-deps chromium
+      - name: Check server and admin JavaScript syntax
+        run: |
+          node --check server.mjs
+          node --check admin.js
+      - name: Smoke-test online server and admin APIs
+        run: node scripts/smoke-server.mjs
+      - name: Audit public template files
+        run: node scripts/audit-public.mjs
+      - name: Capture complete desktop and mobile pages
+        run: node scripts/capture-previews.mjs
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/previews/*.png
+          if git diff --cached --quiet; then
+            echo "No screenshot changes."
+          else
+            git commit -m "Add full-page desktop and mobile page previews"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

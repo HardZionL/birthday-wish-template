@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8eae4"><title>生日祝福 · 管理后台</title>
+<style>
+:root{color-scheme:light;--ink:#4a3d3d;--muted:#947e7e;--pink:#b76d83;--line:#ead8d2;--paper:#fffaf6;--bg:#f8eee9}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f9efeb,#f4e6e1);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(960px,calc(100% - 28px));margin:36px auto 60px}.brand{font:italic 26px Georgia,serif;color:#a65e74;margin-bottom:5px}.sub{color:var(--muted);margin:0 0 22px}
+.panel{background:#fffaf6ef;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);box-shadow:0 16px 50px #78575a16}
+h1{font:400 30px Georgia,"Songti SC",serif;margin:0 0 8px}h2{font-size:19px;font-weight:600;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+label{display:block;font-size:14px;color:#6f5c5e;margin:0 0 13px}input,textarea{display:block;width:100%;border:1px solid #dfcbc6;border-radius:9px;padding:11px 12px;background:#fffdfa;color:#3f3436;font:inherit;margin-top:5px}input[type=file]{padding:9px}input[type=checkbox]{display:inline-block;width:auto;margin:0 7px 0 0}textarea{resize:vertical;min-height:88px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hint{font-size:12px;color:#9a8582;margin-top:-5px}.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:11px 20px;background:#ad657b;color:#fff;font:inherit;cursor:pointer}.btn.secondary{background:#f1e4df;color:#785c61;border:1px solid #dfc9c4}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.status{min-height:25px;color:#a45f76;margin:10px 0}.existing{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.existing img{width:76px;height:76px;object-fit:cover;border:3px solid white;border-radius:8px;box-shadow:0 2px 8px #6d505022}.qrbox{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff4ee;border:1px solid var(--line);padding:16px;border-radius:14px}.qrbox img{width:180px;height:180px;background:white;padding:8px;border-radius:8px}.url{overflow-wrap:anywhere;color:#8b5366}.hidden{display:none!important}.foot{font-size:12px;color:#9a8582;margin-top:20px}
+@media(max-width:620px){main{margin:16px auto 32px}.grid{grid-template-columns:1fr}.qrbox{justify-content:center;text-align:center}.qrbox>div{width:100%}}
+</style></head><body><main>
+<div class="brand">Lomo Dream Diary ♡</div><p class="sub">生日祝福管理后台 · 只有管理员可以编辑</p>
+<section id="loginPanel" class="panel"><h1>欢迎回来</h1><p class="sub">请输入部署时生成的后台管理员密码。</p>
+<form id="loginForm"><label>管理员密码<input id="password" type="password" autocomplete="current-password" required minlength="12"></label><button class="btn" type="submit">登录后台</button></form><p id="loginStatus" class="status" role="status"></p></section>
+<section id="adminPanel" class="panel hidden"><h1>编辑这份生日心意</h1><p class="sub">保存后，收件人刷新二维码链接即可看到更新。照片会上传到当前服务器。</p>
+<h2>分享二维码</h2><div class="qrbox"><img id="qrImage" alt="生日祝福网页二维码"><div><strong>收件人打开的网页地址</strong><p id="publicUrl" class="url"></p><div class="actions"><button id="copyUrl" class="btn secondary" type="button">复制链接</button><a id="downloadQr" class="btn secondary" href="/api/admin/qr.svg" download="birthday-wish-qr.svg">下载二维码</a></div></div></div>
+<form id="settingsForm">
+<h2>一、称呼与祝福文字</h2><div class="grid">
+<label>收件人称呼<input id="recipient" maxlength="24" required></label><label>生日年龄<input id="age" maxlength="3"></label>
+<label>日期装饰<input id="dateLabel" maxlength="60"></label><label>锁屏日期<input id="lockDate" maxlength="60"></label>
+<label>祝福署名<input id="sender" maxlength="40"></label><label>纪念机票文字<input id="ticket" maxlength="40"></label></div>
+<label>开场祝福<textarea id="greeting" maxlength="300" rows="3"></textarea></label><label>写给对方的信<textarea id="letter" maxlength="2000" rows="7"></textarea></label>
+<h2>二、上传回忆照片</h2><p class="hint">照片按选择顺序排列。重新选择照片会替换整组回忆照片；不选择则保留现有照片。最多 21 张。</p>
+<div id="existingPhotos" class="existing"></div><label>选择最多 21 张照片<input id="photosInput" type="file" accept="image/*" multiple></label><label><input id="clearPhotos" type="checkbox">清空现有回忆照片</label>
+<div class="grid"><div><label>蛋糕照片<input id="cakeInput" type="file" accept="image/*"></label><label><input id="clearCake" type="checkbox">清除蛋糕照片</label></div><div><label>锁屏壁纸<input id="wallpaperInput" type="file" accept="image/*"></label><label><input id="clearWallpaper" type="checkbox">清除锁屏壁纸</label></div></div>
+<label>自定义地图底图（可选）<input id="mapInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label><label><input id="clearMap" type="checkbox">移除自定义地图，恢复默认回忆画板</label>
+<h2>三、六个旅行地点</h2><p class="hint">每行格式：地点名称 | 备注 | X | Y。坐标用于画板上的点位，范围 X 40–1408、Y 40–1046。</p>
+<label>六站内容<textarea id="places" rows="7" spellcheck="false"></textarea></label>
+<div class="actions"><button class="btn" id="saveButton" type="submit">保存并更新线上贺卡 ♡</button><button class="btn secondary" id="logoutButton" type="button">退出登录</button></div><p id="saveStatus" class="status" role="status"></p>
+</form><p class="foot">安全提示：公开网页中的照片可被访问和保存。HTTP 临时部署不加密管理员密码；正式使用请启用 HTTPS。</p></section>
+</main><script src="/admin.js" defer></script></body></html>

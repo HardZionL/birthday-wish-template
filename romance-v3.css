@@ -1,0 +1,1050 @@
+/* ROMANCE / 03 — actual design-system overhaul, 2026-11-19.
+   Written after 9-scene screenshot review. Keep all original interaction geometry.
+   This is the final cascade layer; never use it to gate access to private assets. */
+
+/* A restrained photographic memoir, not another candy-colored H5. */
+:root {
+  --romance-paper: #faf8f3;
+  --romance-warm: #f0ebe3;
+  --romance-ink: #3d3939;
+  --romance-muted: #847b77;
+  --romance-rose: #a65e72;
+  --romance-olive: #85988b;
+  --romance-sea: #73979d;
+  --romance-hairline: #d8d0c8;
+  --romance-shadow: 0 24px 65px rgb(73 53 47 / 7%), 0 2px 8px rgb(73 53 47 / 4%);
+}
+html { background: #f4f1eb; }
+body {
+  background:
+    radial-gradient(ellipse 30% 40% at 1% 15%, #eaded9a8 0%,transparent 86%),
+    radial-gradient(ellipse 40% 36% at 98% 79%, #e6eaddc2 0%,transparent 86%),
+    #f4f1eb;
+  color: var(--romance-ink);
+}
+.app { max-width: 1450px; padding-top: clamp(16px,2vw,28px); }
+.brand { font-size: 13px; letter-spacing: .17em; }
+.brand-mark { width: 45px; height: 45px; }
+.editorial-series { font-size: 9px; color: #967f86; }
+.topbar { border-bottom: 1px solid #ac9f962b; margin-bottom: 16px; }
+.paper-frame {
+  isolation: isolate;
+  background: var(--romance-paper);
+  border: 1px solid #fffefc;
+  outline: 1px solid #d5c8bba8;
+  outline-offset: -7px;
+  box-shadow: var(--romance-shadow);
+  border-radius: 14px;
+}
+.paper-frame::before { opacity: .11; }
+.paper-frame::after { inset: 25px; border-color: #c6b7ae36; border-radius: 3px; }
+.corner-deco { opacity: .55; }
+.scene {
+  background:
+    radial-gradient(ellipse 34% 42% at 91% 14%, #f0e4e154, transparent 89%),
+    radial-gradient(ellipse 37% 41% at 6% 87%, #e0e5dc45, transparent 87%),
+    var(--romance-paper);
+  padding-inline: clamp(44px,6vw,90px);
+}
+.scene--full { overflow: hidden; }
+.scene::after {
+  bottom: 17px;
+  content: "a little archive of us · happy birthday";
+  letter-spacing: .17em;
+  font: italic 10px/1.3 "Iowan Old Style",Georgia,serif;
+  color:#afa39c;
+}
+.section-title {
+  font-family: "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  color: #373135;
+  font-weight: 500;
+  font-size: clamp(39px,4.25vw,58px);
+  line-height: 1.24;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  margin: 10px 0 20px;
+}
+.section-title em { color: #9b6e7b; font-style: normal; }
+.scene-copy .eyebrow, .eyebrow {
+  display: inline-block;
+  color: #aa7b8b;
+  font: 500 10px/1.6 ui-monospace,Consolas,"PingFang SC",monospace;
+  letter-spacing: .23em;
+  border-bottom: 1px solid #c7abb16b;
+  padding-bottom: 7px;
+}
+.copy {
+  font-size: 14px;
+  line-height: 2;
+  color: #79716e;
+  letter-spacing: .035em;
+}
+.scene-hint { color: #998b83; font-size: 12px; }
+.stamp {
+  color:#9d7882;
+  border-color:#ba9a9c;
+  border-radius: 2px;
+  font-weight: 600;
+  box-shadow:none;
+}
+.action, .nav-button--next {
+  border-radius: 6px;
+  background: #766069;
+  border-color: #766069;
+  color: #fffdfa;
+  letter-spacing: .045em;
+  padding: 13px 23px;
+  box-shadow: 0 6px 14px #78616a22;
+}
+.action--pink, .gift-zone .action { background: #aa6b7f!important; border-color:#aa6b7f!important; }
+.action:focus-visible, .nav-button:focus-visible, .map-pin:focus-visible,
+.city-chip:focus-visible { outline:2px solid #954f68; outline-offset:3px; }
+.footer-nav { padding-top: 23px; }
+.progress-dot.is-current { background:#a86a7e; }
+.chapter-label { color:#847a73; }
+.footer-credit { color: #a69b94; }
+.ambient-art { opacity: .19; }
+.bunting { opacity: .25; }
+.bunting i { filter: saturate(.45); }
+
+/* 01 — an editorial portrait poster, with an intentional empty-photo treatment */
+.scene--gift {
+  padding: 40px clamp(38px,5vw,80px) 34px;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 8px clamp(24px,5vw,60px);
+}
+.gift-cover {
+  width: min(100%,390px);
+  height: min(40vh,350px);
+  max-height: 350px;
+}
+.gift-cover .cover-placeholder {
+  clip-path: none;
+  border: 1px solid #d9d1c8;
+  background:
+    radial-gradient(circle at 55% 31%, #dfcdd0, transparent 35%),
+    linear-gradient(140deg,#e5ded5,#d4d6cc 52%,#d8c3c3);
+  box-shadow: 0 10px 25px #77675a25;
+  border-radius: 3px;
+  transform: rotate(-5deg);
+  width: 83%; height: 83%;
+  font: 13px/1.85 "STKaiti","KaiTi",serif;
+  color: #837478;
+}
+.cover-placeholder::after {
+  position: absolute; content: "PORTRAIT / 01";
+  bottom: 10px; right: 10px;
+  font: 8px ui-monospace,monospace;
+  letter-spacing: .12em;
+  color: #93848b;
+}
+.cover-placeholder span { color: #f8f0e5; font-size: 45px; }
+.cover-age {
+  left: -4%; bottom: -6%;
+  font-size: clamp(122px,17vw,216px);
+  color:#8d9ca0;
+  opacity: .8;
+  text-shadow: 3px 3px 0 #faf8f3;
+  letter-spacing: -.07em;
+}
+.cover-hat { opacity: .87; filter: saturate(.58) contrast(.93); }
+.cover-greeting { padding: 6px 0 0; }
+.cover-greeting .intro-title small {
+  font: 500 clamp(54px,5.5vw,78px)/.97 "Iowan Old Style","Baskerville",Georgia,serif;
+  letter-spacing: -.055em;
+  color: #473943;
+}
+.cover-greeting .copy { max-width: 350px; }
+.cover-greeting .scene-hint { font-size: 12px; }
+.gift-zone { margin-top: 1px; gap: 8px 22px; }
+.gift-zone .gift-box { filter:saturate(.74) drop-shadow(0 5px 10px #916b7025); }
+.gift-zone .action { padding:11px 18px; }
+.gift-instruction { letter-spacing:.04em; }
+
+/* 02 — polaroid on museum-grade matte board */
+.scene--photo {
+  grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);
+  gap: clamp(30px,4.5vw,90px);
+}
+.polaroid-stack { transform: rotate(-2deg); }
+.polaroid-stack::after {
+  content:"✧ handwritten memories ✧";
+  position:absolute; bottom:9%; left:1%; right:0;
+  color:#99777d; text-align:center;
+  font: italic 14px "Iowan Old Style",Georgia,serif;
+  letter-spacing:.03em;
+  pointer-events:none;
+}
+.polaroid {
+  border: 1px solid #e4dad1;
+  background: #fffefa;
+  box-shadow: 0 23px 32px #5c4c471e;
+}
+.polaroid .photo-image { background:linear-gradient(140deg,#b9c9c8,#e6d7cb); }
+.polaroid .photo-caption { font-size: 14px; }
+.camera.camera--photoreal { margin-top: 2px; }
+.camera--photoreal img { filter: drop-shadow(2px 18px 9px #51433e32); }
+.scene--photo .doodle { opacity:.45; }
+
+/* 03 — the film strip becomes the central gallery object */
+.scene--film {
+  background:linear-gradient(180deg,#fbfaf6,#f4eee6);
+  gap: 14px;
+  padding: 60px 45px 45px;
+}
+.scene--film .film-top { display:flex; align-items:end; justify-content:space-between; gap:18px; }
+.scene--film .film-top .section-title { max-width: 760px; font-size: clamp(34px,4.2vw,55px); }
+.scene--film .film-track-wrap {
+  padding: 25px 0 30px;
+  margin-top: 12px;
+  border-block: 1px solid #d4c8be62;
+  mask-image: linear-gradient(to right,transparent,black 2%,black 98%,transparent);
+}
+.scene--film .film-track { box-shadow: 0 11px 25px #332d2c28; }
+.scene--film .film-frame { background:linear-gradient(135deg,#b9c9c5,#eddad2); }
+.scene--film .film-controls { margin-top: 10px; }
+.scene--film .film-pill {
+  background:transparent;
+  color:#755f64; border:1px solid #ccbbb5;
+  box-shadow:none; font-size:11px; letter-spacing:.04em;
+}
+
+/* 04 — actual orthographic atlas, legible city callouts and restrained trajectories.
+   The little dot remains EXACTLY at its original geographic point. Only the label
+   is offset, with a hairline leader. The SVG aspect ratio MUST match the 170:130 map SVG viewBox. */
+.scene--map {
+  background:linear-gradient(155deg,#faf8f2,#f2f0e8);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:11px;
+  padding: 38px clamp(28px,5vw,72px) 44px;
+}
+.scene--map .map-head {
+  width:min(100%,800px); display:flex; align-items:end; justify-content:space-between;
+  gap:15px; margin:0 auto;
+}
+.scene--map .map-head .section-title {
+  font-size: clamp(30px,3vw,42px);
+  margin:8px 0 0;
+}
+.scene--map .map-layout { width:min(100%,680px); gap:6px; }
+.scene--map .map-board.map-board--focus {
+  aspect-ratio:170 / 130;
+  width:100%;
+  max-height:none;
+  margin:0;
+  border: 7px solid #fffdf7;
+  border-radius: 4px;
+  box-shadow: 0 16px 32px #645e5235,0 1px 0 #a9a79a44;
+  background:#b6c9c5;
+  isolation:isolate;
+  transform:none;
+}
+.scene--map .map-atlas-svg { width:100%; height:100%; left:0; top:0; transform:none; }
+.scene--map .map-board--focus::after {
+  opacity:.27;
+  background:radial-gradient(ellipse at 40% 42%,transparent 52%,#779a9480 100%);
+  pointer-events:none;
+}
+.scene--map .map-compass {
+  top:12px; left:13px;
+  color:#fff9ed; opacity:.85;
+  font-size:30px; text-shadow:0 1px 2px #6f8d8a;
+}
+.scene--map .map-credit {
+  color: #ecf4ea;
+  text-shadow:0 1px 3px #526f71a8;
+  font: 9px Georgia,serif;
+  letter-spacing:.16em;
+}
+.scene--map .map-board .flight-route {
+  fill:none;
+  stroke: #b65f78;
+  stroke-width: 1.08;
+  stroke-dasharray: 2 2;
+  stroke-linecap: round;
+  filter: none;
+}
+.scene--map .map-board .flight-plane text {
+  fill: #aa6276;
+  font-weight:700;
+  stroke:#fff7ec;
+  stroke-width: .5px;
+  paint-order:stroke;
+}
+/* Override old rules which hid all map-pin descendants on non-hover. */
+.scene--map .map-board.map-board--focus .map-pin {
+  width:15px; height:15px;
+  padding:0; background:#af697f;
+  border:2px solid #fffdf9;
+  box-shadow:0 2px 6px #44595970;
+  transform:translate(-50%,-50%);
+  overflow:visible; line-height:1;
+  z-index:4;
+}
+.scene--map .map-board .map-pin:hover,
+.scene--map .map-board .map-pin:focus-visible {
+  transform:translate(-50%,-50%) scale(1.13);
+  z-index:7;
+}
+.scene--map .map-board .map-pin.is-visited { background:#78988b; }
+.scene--map .map-board .map-pin.is-current {
+  background:#a75271; outline:2px solid #fff5e4; z-index:8;
+}
+.scene--map .map-board .map-pin .pin-dot {
+  display:grid!important;
+  position:absolute;
+  place-items:center;
+  inset:0; top:0; left:0;
+  color:#fff;
+  font-size:7px;
+  line-height:1;
+  pointer-events:none;
+}
+.scene--map .map-board .map-pin .pin-caption {
+  display:block!important;
+  position:absolute; top:var(--label-y,18px); left:var(--label-x,-18px);
+  min-width:48px;
+  padding:5px 8px;
+  transform:translateX(-50%);
+  background: #fffaf2f0;
+  border:1px solid #c7b3a8;
+  border-radius:3px;
+  color:#70535e;
+  text-align:center;
+  white-space:nowrap;
+  font: 600 11px/1.15 "STKaiti","KaiTi","Noto Serif CJK SC",serif;
+  letter-spacing:.05em;
+  box-shadow:0 3px 8px #51494728;
+  pointer-events:none;
+  opacity:1;
+  z-index:9;
+}
+.scene--map .map-board .map-pin .pin-caption::before {
+  content:"";
+  display:block;
+  position:absolute;
+  width:1px;height:12px;
+  left:50%;top:-13px;
+  background:#ad948f;
+  opacity:.75;
+}
+.scene--map .map-board .map-pin[data-pin="0"] { --label-x:-42px; --label-y:-31px; }
+.scene--map .map-board .map-pin[data-pin="1"] { --label-x:-55px; --label-y:17px; }
+.scene--map .map-board .map-pin[data-pin="2"] { --label-x:-31px; --label-y:17px; }
+.scene--map .map-board .map-pin[data-pin="3"] { --label-x:-31px; --label-y:17px; }
+.scene--map .map-board .map-pin[data-pin="4"] { --label-x:40px; --label-y:15px; }
+.scene--map .map-board .map-pin[data-pin="5"] { --label-x:-30px; --label-y:21px; }
+.scene--map .map-board .map-pin[data-pin="0"] .pin-caption::before { top:auto; bottom:-13px; }
+/* Actual dot coordinates remain unchanged in JavaScript alignPinsToMap(). */
+.scene--map .map-detail {
+  width:100%;
+  min-height:36px;
+  padding:7px 13px;
+  background:#faf6ee;
+  border:1px solid #ded2c4;
+  border-radius:2px;
+  box-shadow:none;
+  color:#85726b;
+}
+.scene--map .map-detail-kicker { font-size:9px; color:#967f7b; }
+.scene--map .map-detail .map-status {
+  font-size:12px; line-height:1.65; color:#876472;
+}
+.scene--map .city-picker {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:7px; width:min(100%,680px);
+  margin:3px auto 0;
+}
+.scene--map .city-chip {
+  padding:8px 7px;
+  background:#fffdf8;
+  color:#765961;
+  border:1px solid #d8c8c1;
+  border-radius:3px;
+  font:500 12px "STKaiti","KaiTi",serif;
+  transition:background .25s,transform .25s,border-color .25s;
+}
+.scene--map .city-chip:hover { background:#f7eff0; }
+.scene--map .city-chip.is-current { border-color:#a85e75; color:#a85e75; }
+.scene--map .city-chip.is-visited { background:#ecf2ed; border-color:#a7bcae; }
+.scene--map .map-postcard-overlay {
+  background:#30434a75;
+  backdrop-filter: blur(5px);
+}
+.scene--map .map-postcard {
+  background:#fcf5eb;
+  border:5px solid #fffdfa;
+  box-shadow:0 21px 40px #26343770;
+  border-radius:2px;
+}
+.scene--map .postcard-head strong { color:#745b65; }
+.scene--map .postcard-polaroid {
+  background:#fffefa;
+  box-shadow:0 11px 16px #433f3940;
+}
+.scene--map .postcard-polaroid img {
+  object-fit:contain;
+  background:linear-gradient(145deg,#e7e5dd,#ded8d4);
+}
+.scene--map .postcard-close {
+  color:#705861; background:#fff9f0;
+  border:1px solid #d7bfb8;
+  box-shadow:0 3px 8px #473d4430;
+}
+.scene--map .boarding-ticket { filter:drop-shadow(4px 17px 14px #23343a5c); }
+
+/* 05 — make the archived original-ticket image work with the quiet palette */
+.scene--scratch.scene--full {
+  background:
+    radial-gradient(ellipse at 7% 20%,#e9dfe053,transparent 45%),
+    #faf7f2;
+}
+.scene--scratch .scratch-video-title {
+  color:#6d5962;
+  font:400 clamp(21px,2.4vw,32px) "STKaiti","KaiTi",serif;
+}
+.scene--scratch .scratch-video-instruction {
+  color:#796c6c;
+  font:400 clamp(13px,1.4vw,18px)/1.85 "STKaiti","KaiTi",serif;
+}
+.scene--scratch .single-scratch-ticket {
+  filter:saturate(.69) contrast(.97);
+  box-shadow: 0 23px 30px #41373b29;
+}
+.scene--scratch .scratch-video-header { filter:saturate(.81); }
+.scene--scratch .scratch-video-reveal {
+  border-radius:3px;
+  border:1px solid #c8aeaf;
+  color:#8c6470;
+  background:#fffaf3;
+  font:500 12px "STKaiti","KaiTi",serif;
+}
+
+/* 06 — a little vintage amusement machine, no loud backgrounds */
+.scene--slots {
+  background:
+    radial-gradient(ellipse 40% 45% at 27% 45%,#f6ebeb,transparent),
+    #faf8f3;
+}
+.scene--slots .slot-machine {
+  background:linear-gradient(120deg,#a14f67,#c77789 50%,#a04c65);
+  border:7px solid #9c5667;
+  box-shadow:inset 0 0 0 4px #e6c4a5,0 20px 37px #6d4e5930;
+  filter: saturate(.87);
+}
+.scene--slots .slot-sign {
+  color:#7e4e5d; background:#f2d5af;
+  font-size:25px;
+}
+.scene--slots .slot-window { background:#fffcf5; border-color:#f6dfcb; }
+.scene--slots .reel { background:#fffdfa; border-color:#ead5c9; }
+.scene--slots .slot-symbol { filter:saturate(.83); }
+.scene--slots #slotResult .slot-ticket {
+  background:#fff7ef;
+  border:1px solid #d3b6b1;
+  box-shadow:0 5px 12px #8d72701b;
+}
+
+/* 07 — iPhone is the hero object: preserved controls, better framing */
+.scene--phone { background:#faf7f1; }
+.scene--phone .scene-copy { max-width:450px; }
+.scene--phone .iphone-lockscreen.phone-frame {
+  box-shadow:inset 0 0 0 1px #79736c,0 22px 35px #51454432;
+  border-color:#252525;
+}
+.scene--phone .phone-frame .phone-island { left:50%; transform:translateX(-50%); }
+.scene--phone .phone-frame .phone-wallpaper { filter:saturate(.76); }
+.scene--phone .phone-frame .phone-notification { border-color:#ffffff7c; }
+
+/* 08 — paper-cake scene has been too empty on mobile; shape the artboard */
+.scene--notes.scene--full { background:#f4efe5; }
+.scene--notes .video-cake-stage { min-height:570px; }
+.scene--notes .video-cake-canvas {
+  background-color:#f4efe5;
+  background-image:
+    radial-gradient(circle at 30% 25%,#ddcfcb54,transparent 40%),
+    radial-gradient(#ad9c8f24 .65px,transparent .72px);
+  background-size:auto,8px 8px;
+}
+.scene--notes .cake-copy .section-title {
+  color:#554450;
+  font-family:"STKaiti","KaiTi",serif;
+  font-weight:400;
+  line-height:1.35;
+}
+.scene--notes .cake-pieces .video-paper-pile {
+  filter:drop-shadow(4px 9px 8px #74645b26);
+}
+
+/* 09 — a quiet final letter, make the door feel physical rather than clipart */
+.scene--door {
+  background:
+    radial-gradient(ellipse 37% 55% at 65% 35%,#ede0d75e,transparent 92%),
+    #faf7f2;
+  gap: 34px;
+}
+.scene--door .door-frame {
+  border:10px solid #a47f6b;
+  border-bottom:0;
+  box-shadow: 0 19px 31px #6e544230, inset 0 2px 15px #fff6;
+  background:#e8dbc2;
+  border-radius:55px 55px 2px 2px;
+  overflow:visible;
+}
+.scene--door .door-panel {
+  border:6px solid #9a6d5d;
+  background:
+    linear-gradient(90deg,transparent 47%,#6f4e432a 48% 49%,transparent 50%),
+    linear-gradient(110deg,#b78672,#bd8f7b 35%,#d7ae94 64%,#ae7668);
+  box-shadow:inset -6px 1px 20px #8452423e;
+  border-radius:41px 41px 1px 1px;
+}
+.scene--door .door-text { color:#a46679; font-size:17px; }
+.scene--door .letter-paper {
+  background:linear-gradient(#fffdf8,#fcf8ee);
+  border:1px solid #e9dfd2;
+  box-shadow: 0 21px 38px #78605429;
+}
+.scene--door .letter-paper p { color:#554548; }
+
+/* tablet book pagination */
+@media (max-width:840px) {
+  .paper-frame { border-radius:12px; }
+  .scene { padding:50px 30px 42px; }
+  .section-title { font-size:clamp(32px,6vw,42px); }
+  .scene--gift {
+    padding:36px 28px 39px; display:flex; flex-direction:column;
+    align-items:center; gap:3px;
+  }
+  .gift-cover { height:220px; width:min(66vw,285px); }
+  .cover-greeting { text-align:center; padding:0; }
+  .cover-greeting .intro-title small { font-size:clamp(37px,7.5vw,48px); }
+  .scene--photo { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .scene--photo .polaroid-stack { width:100%; height:280px; }
+  .scene--photo .scene-copy { text-align:center; width:100%; }
+  .scene--film { padding:42px 24px 38px; }
+  .scene--film .film-top .section-title { font-size:34px; }
+  .scene--map { padding:36px 19px 40px; }
+  .scene--map .map-layout,.scene--map .city-picker,.scene--map .map-head { width:min(100%,630px); }
+  .scene--phone .scene-copy { text-align:center; }
+}
+
+/* Carefully compacted mobile layouts: one hero object, clear text and usable CTAs */
+@media (max-width:480px) {
+  body { background:#f4f0ea; }
+  .app { padding:10px 12px max(8px,env(safe-area-inset-bottom)); }
+  .topbar { margin-bottom:11px; padding-bottom:11px; }
+  .brand { font-size:10px; }
+  .brand-mark { width:38px; height:38px; }
+  .editorial-series { display:none; }
+  .paper-frame {
+    outline-offset:-4px;
+    border-radius:11px;
+    box-shadow:0 13px 25px #78635220;
+  }
+  .paper-frame::after { inset:12px; }
+  .scene { padding:36px 16px 36px; }
+  .section-title { font-size:27px; margin:7px 0 9px; line-height:1.3; }
+  .copy { font-size:12px; line-height:1.65; }
+  .eyebrow { font-size:9px; }
+  .bunting { opacity:.17; }
+  .scene::after { font-size:9px; bottom:12px; }
+  .footer-nav { padding-top:12px; }
+  .scene--gift {
+    padding:24px 14px 27px; gap:1px;
+  }
+  .gift-cover { width:min(72vw,260px); height:197px; }
+  .cover-age { font-size:112px; }
+  .cover-hat { filter:saturate(.65); }
+  .cover-greeting .intro-title small { font-size:29px; }
+  .cover-greeting .copy { font-size:12px; line-height:1.5; }
+  .gift-zone { margin-top:3px; gap:5px; }
+  .gift-zone .gift-box { width:148px; max-width:43vw; }
+  .gift-zone .action { font-size:11px; }
+  .scene--photo { padding:27px 15px 35px; gap:5px; }
+  .scene--photo .polaroid-stack { height:248px; }
+  .scene--photo .polaroid-stack::after { bottom:0; font-size:11px; }
+  .scene--photo .polaroid { width:180px; min-height:216px; }
+  .scene--photo .scene-copy .section-title { font-size:25px; }
+  .camera.camera--photoreal { width:168px; height:126px; }
+  .scene--film { padding:35px 13px 32px; }
+  .scene--film .film-top { align-items:start; }
+  .scene--film .film-top .section-title { font-size:27px; }
+  .scene--film .film-track-wrap { padding:20px 0; }
+  .scene--film .film-frame { width:205px; height:155px; }
+  .scene--map { padding:33px 11px 33px; gap:8px; }
+  .scene--map .map-head { gap:6px; }
+  .scene--map .map-head .section-title { font-size:23px; line-height:1.2; }
+  .scene--map .map-head .stamp { display:none; }
+  .scene--map .map-board.map-board--focus {
+    width:100%; border-width:4px;
+    aspect-ratio:170 / 130;
+  }
+  .scene--map .map-board .map-pin .pin-caption {
+    font-size:9px; min-width:35px; padding:4px 5px;
+  }
+  .scene--map .map-board .map-pin {
+    width:12px;height:12px;
+  }
+  .scene--map .map-board .map-pin .pin-dot { font-size:6px; }
+  .scene--map .map-board .map-pin[data-pin="0"] { --label-x:-33px; --label-y:-27px; }
+  .scene--map .map-board .map-pin[data-pin="1"] { --label-x:-42px; --label-y:17px; }
+  .scene--map .map-board .map-pin[data-pin="2"] { --label-x:-25px; --label-y:15px; }
+  .scene--map .map-board .map-pin[data-pin="3"] { --label-x:39px; --label-y:15px; }
+  .scene--map .map-board .map-pin[data-pin="4"] { --label-x:28px; --label-y:17px; }
+  .scene--map .map-board .map-pin[data-pin="5"] { --label-x:-19px; --label-y:19px; }
+  .scene--map .city-picker { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  .scene--map .city-chip { font-size:11px; padding:7px 5px; }
+  .scene--map .map-detail { min-height:34px; padding:6px 8px; }
+  .scene--map .map-detail .map-status { font-size:10px; }
+  .scene--map .map-detail-kicker { display:none; }
+  .scene--map .map-compass { font-size:20px; top:8px;left:7px; }
+  .scene--map .map-postcard { inset:7% 6%; width:88%; height:85%; }
+  .scene--map .map-postcard .postcard-head strong { font-size:17px; }
+  .scene--scratch.scene--full { padding:20px 10px 31px; }
+  .scene--scratch .single-scratch-ticket { width:min(85%,340px); }
+  .scene--scratch .scratch-video-title { font-size:21px; top:3%; }
+  .scene--scratch .scratch-video-instruction { font-size:12px; bottom:10%; }
+  .scene--slots { padding:30px 16px 34px; }
+  .scene--slots .slot-machine { transform:scale(.94); }
+  .scene--phone { padding:31px 17px 32px; }
+  .scene--phone .iphone-lockscreen.phone-frame { width:min(61vw,212px); }
+  .scene--phone .scene-copy .section-title { font-size:26px; }
+  .scene--notes.scene--full { padding:0; min-height:570px; }
+  .scene--notes .video-cake-stage { min-height:570px; }
+  .scene--notes .cake-copy {
+    top:6%; left:8%; width:84%;
+    text-align:center;
+  }
+  .scene--notes .cake-copy .section-title { font-size:24px; line-height:1.3; }
+  .scene--notes .video-cake-canvas {
+    left:-5%; top:28%; width:175%; height:60%;
+  }
+  .scene--notes .cake-pieces {
+    left:23%; top:63%; width:54%;
+  }
+  .scene--notes .video-paper-pile span { font-size:11px; }
+  .scene--door { padding:35px 14px 36px; gap:14px; }
+  .scene--door .door-frame { border-width:9px; }
+  .scene--door .door-heading { font-size:27px; }
+  .scene--door .door-text { font-size:15px; }
+}
+@media (max-height:700px) and (max-width:480px) {
+  .scene--notes.scene--full,.scene--notes .video-cake-stage { min-height:510px; }
+  .scene--notes .video-cake-canvas { top:27%; height:61%; }
+  .scene--notes .cake-pieces { top:74%; }
+  .scene--phone .iphone-lockscreen.phone-frame { width:min(50vw,180px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scene--map .map-pin,.scene--photo .polaroid-stack { transition:none!important; }
+}
+
+
+/* ROMANCE / 03.1 — structural composition, not just a color treatment.
+   On desktop the story copy leads from the left; the interactive collectible
+   becomes the main object on the right. Mobile reverses this into a single
+   focused vertical narrative so controls cannot become thumbnail-sized. */
+@media (min-width: 841px) {
+  .scene--gift {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows:auto 1fr;
+    align-items:center;
+    column-gap:clamp(36px,5vw,85px);
+  }
+  .scene--gift > .cover-greeting {
+    grid-column:1; grid-row:1; justify-self:start; text-align:left;
+    align-self:end; padding:3px 0 4px 7px;
+  }
+  .scene--gift > .gift-cover {
+    grid-column:2; grid-row:1 / span 2; align-self:center;
+    justify-self:center; position:relative;
+    width:min(100%,410px); height:min(60vh,430px);
+  }
+  .scene--gift > .gift-zone {
+    grid-column:1; grid-row:2; align-self:start;
+    justify-items:start; min-height:240px;
+  }
+  .scene--gift .gift-zone .gift-box { width:min(235px,100%); }
+  .scene--gift .gift-zone::after { display:none; }
+  .scene--photo {
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    align-items:center;
+    gap:clamp(35px,5vw,90px);
+  }
+  .scene--photo > .polaroid-stack {
+    grid-column:2; grid-row:1; align-self:center;
+    width:min(100%,400px); height:375px;
+  }
+  .scene--photo > div:last-child {
+    grid-column:1; grid-row:1; justify-self:start;
+    display:flex;flex-direction:column;align-items:flex-start;
+  }
+  .scene--photo .camera.camera--photoreal {
+    margin:16px 0 0 35px;
+  }
+  .scene--slots {
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    column-gap:clamp(30px,5vw,85px);
+    align-items:center;
+  }
+  .scene--slots > .slot-machine {
+    grid-column:2; grid-row:1; justify-self:center;
+  }
+  .scene--slots > div:last-child {
+    grid-column:1;grid-row:1;align-self:center;justify-self:start;
+  }
+  .scene--phone {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    align-items:center;gap:clamp(35px,7vw,105px);
+  }
+  .scene--phone > .phone-frame {
+    grid-column:2;grid-row:1;justify-self:center;
+  }
+  .scene--phone > div:last-child {
+    grid-column:1;grid-row:1;justify-self:start;
+  }
+  .scene--map {
+    display:grid;
+    grid-template-columns:minmax(215px,.64fr) minmax(0,1.36fr);
+    grid-template-rows:auto auto;
+    align-items:center;
+    gap:18px clamp(22px,4vw,70px);
+    padding:clamp(48px,6vw,74px) clamp(40px,5vw,78px) 53px;
+  }
+  .scene--map .map-head {
+    grid-column:1;grid-row:1;display:flex;flex-direction:column;
+    align-items:flex-start;justify-content:center;gap:20px;
+    width:100%; max-width:300px;margin:0;
+  }
+  .scene--map .map-head .section-title {
+    font-size:clamp(35px,3.8vw,52px);
+    line-height:1.36;margin:14px 0 0;
+  }
+  .scene--map .map-head .stamp { transform:rotate(-5deg); }
+  .scene--map .map-layout {
+    grid-column:2;grid-row:1;
+    width:100%;max-width:660px;margin:0;
+    align-self:center;justify-self:center;
+  }
+  .scene--map .city-picker {
+    grid-column:2;grid-row:2;
+    width:100%;max-width:660px; margin:0 auto;
+  }
+  .scene--map::after {
+    content:"six little destinations · one long love story";
+  }
+  .scene--door .door-illustration {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows: auto auto auto auto;
+    gap:12px 35px;
+    align-items:center;
+    justify-items:start;
+    width:100%;
+  }
+  .scene--door .door-illustration > .eyebrow {
+    grid-column:1;grid-row:1;
+  }
+  .scene--door .door-illustration > .door-heading {
+    grid-column:1;grid-row:2;
+    align-self:end;max-width:420px;
+    font-size:clamp(36px,4vw,52px);text-align:left;
+  }
+  .scene--door .door-illustration > .door-frame {
+    grid-column:2;grid-row:1 / span 4;
+    justify-self:center;align-self:center;
+    margin:0;
+  }
+  .scene--door .door-illustration > #openDoor {
+    grid-column:1;grid-row:3;
+  }
+  .scene--door .door-illustration > #doorText {
+    grid-column:1;grid-row:4;justify-self:start;max-width:320px;
+    text-align:left;
+  }
+}
+
+/* Three actual, individually scratchable gift coupons; unlike the previous
+   one-piece screenshot-shaped panel, every coupon is a separate tactile card. */
+.scene--scratch.scene--full {
+  display:flex!important;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+  padding:58px clamp(26px,5.5vw,78px) 50px;
+  background:
+    radial-gradient(ellipse 40% 48% at 13% 3%,#eedfdc88,transparent 80%),
+    radial-gradient(ellipse 33% 36% at 94% 89%,#dae2d754,transparent 85%),
+    #faf8f3;
+}
+.scene--scratch .scratch-editorial-head {
+  width:min(100%,900px);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:4px;z-index:1;
+}
+.scene--scratch .scratch-editorial-head .section-title {
+  font-size:clamp(32px,3.8vw,50px);
+  line-height:1.35;
+  margin:8px 0 4px;
+}
+.scene--scratch .scratch-editorial-head .copy {
+  font-size:13px;max-width:630px;margin:4px 0 0;
+}
+.scene--scratch .scratch-tickets {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:clamp(14px,2.5vw,30px);
+  width:min(100%,880px);
+  z-index:2;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone {
+  display:flex!important;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+  min-width:0;
+  min-height:315px;
+  padding:17px;
+  overflow:visible;
+  isolation:isolate;
+  position:relative;
+  border:1px solid #ddc1bb;
+  border-top:6px solid #ae7085;
+  border-radius:4px;
+  background:
+    radial-gradient(circle at 60% 40%,#fffaf4,transparent 80%),
+    #faf1e9;
+  box-shadow:6px 10px 0 #c9b6af2e,0 13px 25px #77646117;
+  transform:rotate(-1.4deg);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone:nth-child(2) {
+  transform:translateY(-9px) rotate(1deg);
+  background:#f6f3eb;
+  border-top-color:#7999a0;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone:nth-child(3) {
+  transform:rotate(1.3deg);
+  background:#f4f0e7;
+  border-top-color:#95a18b;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone:hover {
+  transform:translateY(-5px) rotate(0);
+  box-shadow:0 19px 29px #6f605124;
+}
+.scene--scratch .scratch-tickets .coupon-top,
+.scene--scratch .scratch-tickets .coupon-bottom {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:6px;
+  color:#9a827d;
+  font:9px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;
+  letter-spacing:.09em;
+}
+.scene--scratch .scratch-tickets .coupon-top { border-bottom:1px solid #e0d5cd; padding-bottom:8px; }
+.scene--scratch .scratch-tickets .coupon-mark { font:20px Georgia,serif;color:#b17b8b; }
+.scene--scratch .scratch-tickets .coupon-heading {
+  font:500 clamp(20px,2vw,27px)/1.38 "Songti SC","STSong","Noto Serif CJK SC",serif;
+  text-align:center;color:#856174;letter-spacing:.01em;
+  margin:18px 0 11px;
+}
+.scene--scratch .scratch-tickets .coupon-scratch-surface {
+  position:relative;
+  width:100%;
+  height:139px;
+  border:2px solid #e1d6ca;
+  background:
+    linear-gradient(135deg,#f9ebeb,#f7e9da);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone .prize {
+  position:relative;
+  display:flex;
+  align-items:center;justify-content:center;
+  flex-direction:column;gap:7px;
+  width:100%;height:100%;
+  padding:6px 2px;
+  color:#946176;
+  text-align:center;
+  font-family:"STKaiti","KaiTi",serif;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone .prize b {font:27px/1 Georgia,serif;color:#b26d80;margin:0;}
+.scene--scratch .scratch-tickets .scratch-ticket-zone .prize strong {font-size:14px;line-height:1.4;}
+.scene--scratch .scratch-tickets .scratch-ticket-zone .prize small {font:10px/1.3 "STKaiti","KaiTi",serif;opacity:.75;}
+.scene--scratch .scratch-tickets .scratch-ticket-zone .scratch-canvas {
+  position:absolute; inset:0;
+  display:block;width:100%;height:100%;
+  cursor:crosshair;touch-action:none;
+}
+.scene--scratch .scratch-tickets .coupon-bottom {
+  border-top:1px dashed #cdbcb4;
+  margin-top:17px;padding-top:11px;
+  color:#a59089;
+}
+.scene--scratch .scratch-tickets .scratch-ticket-zone.is-cleared {
+  border-top-color:#b07988;
+}
+.scene--scratch .scratch-bottom-line {
+  width:min(100%,880px);
+  display:flex;
+  align-items:center;justify-content:space-between;gap:18px;
+  z-index:3;
+}
+.scene--scratch .scratch-bottom-line .scene-hint {
+  font-size:12px;margin:0;max-width:570px;
+}
+.scene--scratch .scratch-bottom-line .scratch-video-reveal {
+  display:inline-flex;align-items:center;
+  position:static!important;
+  border:1px solid #c8b9ad;
+  background:#fffdf8;color:#956b77;
+  border-radius:3px;
+  font:500 12px/1.5 "STKaiti","KaiTi",serif;
+  padding:10px 16px;white-space:nowrap;
+}
+.scene--scratch .scratch-bottom-line .scratch-video-reveal:hover {
+  border-color:#b87588;background:#f9eff0;
+}
+.scene--scratch .coupon-win-stamp.win-banner {
+  position:absolute;
+  top:50%;left:50%;
+  z-index:8;
+  width:auto;max-width:min(90%,480px);
+  border:1px solid #a46d7a;
+  border-radius:3px;
+  background:#fff8f1;
+  padding:19px 26px;
+  color:#a15976;
+  box-shadow:0 24px 65px #4c3b3b52;
+  text-align:center;
+  font:600 clamp(18px,2.6vw,28px)/1.55 "STKaiti","KaiTi",serif;
+  letter-spacing:.05em;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-50%,-30%) rotate(-4deg) scale(.9);
+  transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s;
+}
+.scene--scratch .coupon-win-stamp.win-banner.is-visible {
+  opacity:1;
+  transform:translate(-50%,-50%) rotate(-3deg) scale(1);
+}
+
+/* Respect privacy of imagery: LOMO-like styling is only CSS; originals are
+   never written back or re-encoded for the sole purpose of visual preview. */
+.scene--map .postcard-polaroid img,
+.scene--film .film-frame img,
+.scene--photo .polaroid img {
+  filter:sepia(.075) saturate(.85) contrast(.98);
+}
+.scene--photo .polaroid .photo-image::after,
+.scene--film .film-frame::after {
+  content:"";position:absolute;inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 59%,#61554b21 100%);
+  mix-blend-mode:multiply;
+  opacity:.4;
+}
+
+/* Mobile: quiet single-column story; geography remains unaltered and all
+   control surfaces are at least finger-target sized where practicable. */
+@media (max-width: 840px) {
+  .scene--map {
+    display:flex!important;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  .scene--map .map-head {
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    max-width:none;
+    margin:0 auto;
+  }
+  .scene--map .map-layout,.scene--map .city-picker {width:100%;max-width:680px;margin:0 auto;}
+  .scene--map .map-head .section-title {font-size:clamp(27px,4.5vw,34px);line-height:1.3;}
+  .scene--gift > .cover-greeting,.scene--gift > .gift-cover,.scene--gift > .gift-zone {order:initial;}
+  .scene--photo > .polaroid-stack, .scene--photo > div:last-child,
+  .scene--slots > .slot-machine, .scene--slots > div:last-child,
+  .scene--phone > .phone-frame, .scene--phone > div:last-child {order:initial;}
+  .scene--scratch.scene--full {gap:21px;min-height:625px;padding:41px 28px 42px;}
+  .scene--scratch .scratch-tickets {gap:13px;}
+  .scene--scratch .scratch-tickets .scratch-ticket-zone {
+    min-height:285px; padding:12px 11px;
+  }
+  .scene--scratch .scratch-tickets .coupon-heading {font-size:clamp(16px,2.5vw,22px);}
+  .scene--scratch .scratch-tickets .coupon-scratch-surface {height:120px;}
+  .scene--scratch .scratch-tickets .scratch-ticket-zone .prize strong {font-size:11px;}
+}
+@media (max-width: 480px) {
+  .scene--scratch.scene--full {
+    min-height:600px;
+    gap:16px;
+    padding:36px 13px 38px;
+  }
+  .scene--scratch .scratch-editorial-head .section-title {
+    font-size:clamp(24px,6vw,28px);margin:4px 0 3px;
+  }
+  .scene--scratch .scratch-editorial-head .copy {
+    max-width:260px;font-size:11px;line-height:1.6;
+  }
+  .scene--scratch .scratch-tickets {
+    width:100%;
+    gap:6px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .scene--scratch .scratch-tickets .scratch-ticket-zone {
+    min-width:0;min-height:275px;padding:9px 5px;
+    box-shadow:3px 6px 0 #c9b6af2b;
+  }
+  .scene--scratch .scratch-tickets .coupon-top,
+  .scene--scratch .scratch-tickets .coupon-bottom {
+    font-size:7px;letter-spacing:0;gap:2px;
+  }
+  .scene--scratch .scratch-tickets .coupon-top {min-height:24px;}
+  .scene--scratch .scratch-tickets .coupon-mark {font-size:13px;}
+  .scene--scratch .scratch-tickets .coupon-heading {
+    font-size:clamp(13px,3.8vw,17px);line-height:1.42;
+    min-height:47px;margin:8px 0;
+  }
+  .scene--scratch .scratch-tickets .coupon-scratch-surface {
+    height:115px;border-width:1px;
+  }
+  .scene--scratch .scratch-tickets .scratch-ticket-zone .prize {
+    gap:5px;padding:4px 2px;
+  }
+  .scene--scratch .scratch-tickets .scratch-ticket-zone .prize b {font-size:20px;}
+  .scene--scratch .scratch-tickets .scratch-ticket-zone .prize strong {font-size:10px;}
+  .scene--scratch .scratch-tickets .scratch-ticket-zone .prize small {font-size:9px;}
+  .scene--scratch .scratch-tickets .coupon-bottom {flex-direction:column;gap:0;text-align:center;margin-top:8px;padding-top:6px;}
+  .scene--scratch .scratch-bottom-line {flex-direction:column;gap:9px;text-align:center;}
+  .scene--scratch .scratch-bottom-line .scene-hint {font-size:10px;}
+  .scene--scratch .scratch-bottom-line .scratch-video-reveal {padding:9px 13px;font-size:11px;}
+  .scene--map .map-board.map-board--focus .map-pin .pin-caption {
+    display:none!important;
+  }
+  .scene--map .map-board.map-board--focus .map-pin.is-current .pin-caption,
+  .scene--map .map-board.map-board--focus .map-pin:focus-visible .pin-caption {
+    display:block!important;
+    position:absolute;top:16px;left:0;
+    color:#70535e;background:#fffaf2;
+  }
+  .scene--map .map-board.map-board--focus .map-pin {
+    min-width:16px;min-height:16px;
+  }
+  .scene--map .city-chip {min-height:34px;}
+  .scene--door .door-illustration {display:flex;flex-direction:column;}
+  .scene--door .door-illustration > .door-heading {text-align:center;}
+  .scene--gift .cover-greeting {text-align:center;}
+  .scene--gift .gift-zone {justify-items:center;}
+}

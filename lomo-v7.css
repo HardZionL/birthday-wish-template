@@ -1,0 +1,479 @@
+/* LOMO DREAM DIARY / Vol. 07 — bundled generic artwork + live browser controls.
+   All photographic/analog materials are real image layers, not SVG imitations or a flattened site screenshot. */
+:root{
+ --v7-paper:#f9f0e6; --v7-milk:#fff7ef; --v7-rose:#b66c7c;
+ --v7-wine:#944f60; --v7-gold:#d9b98d; --v7-ink:#5a4544;
+ --v7-hand:"Segoe Print","Kaiti SC","KaiTi",cursive;
+ --v7-serif:"Iowan Old Style",Georgia,"Songti SC",serif;
+}
+html,body{background:#f4e6df!important;color:var(--v7-ink)}
+body{
+ min-height:100svh;
+ background:
+  linear-gradient(#f4e9e8cc,#f5e9e5dd),
+  url('./lomo-ai-hills.webp') center bottom / cover fixed no-repeat,
+  #f5e9e5!important;
+}
+body::before{
+ pointer-events:none;content:"";position:fixed;z-index:-1;inset:0;
+ background:radial-gradient(circle at 8% 5%,#fff2dfb6,transparent 50%),radial-gradient(circle at 90% 82%,#f4d4d0a8,transparent 48%);
+}
+.app{max-width:1395px!important;padding:17px clamp(10px,2.2vw,32px) 20px!important}
+.lomo-site-header{
+ min-height:68px;display:grid;grid-template-columns:minmax(185px,auto) 1fr auto;
+ gap:clamp(12px,2.2vw,32px);padding:22px 27px 12px!important;
+ background:#fff6efe8!important;border-radius:13px 13px 0 0!important;
+ border:1px solid #ffffffb7;box-shadow:0 12px 33px #906d6640;
+}
+.lomo-site-header::before{
+ content:"";position:absolute;top:10px;left:21px;width:8px;height:8px;border-radius:50%;
+ background:#d66e61;box-shadow:14px 0 #edc062,28px 0 #a1b58c;
+}
+.lomo-site-header .lomo-brand-wordmark{font:italic clamp(17px,1.8vw,25px)/1 var(--v7-serif)!important;color:#9a5868;letter-spacing:-.065em}
+.lomo-navigation{gap:clamp(3px,1vw,17px)!important}
+.lomo-navigation button{font:500 clamp(10px,.91vw,14px)/1.1 var(--v7-serif)!important;color:#514d4d!important;padding:11px clamp(4px,.7vw,11px)!important}
+.lomo-navigation button.is-active{color:var(--v7-wine)!important;border-bottom:1px solid var(--v7-wine)}
+.paper-frame{background:#fbf1e9!important;box-shadow:0 26px 60px #81646b40!important;overflow:hidden;border-radius:0 0 12px 12px}
+.scene--lomo{color:#5e4645}
+/* CINEMATIC FLORAL HERO — imagery is a separate GPT-created WebP. */
+.scene--gift.scene--lomo{background:#fbefe6!important}
+.lomo-home-hero{height:clamp(375px,34.5vw,462px)!important;background:#6e4d53;isolation:isolate}
+.lomo-home-image{inset:0!important;z-index:-3!important}
+.lomo-home-image .memory-photo,.lomo-banner-image .memory-photo{
+ display:block;width:100%;height:100%;object-fit:cover;object-position:55% 48%;
+ opacity:1!important;filter:saturate(1.02) contrast(1.04)!important;
+}
+.lomo-home-filter{
+ background:linear-gradient(90deg,#291b23a1 0%,#3f2d34ad 30%,#47343a35 60%,transparent 90%),
+ radial-gradient(circle at 0 18%,#f5a46962,transparent 32%)!important;
+}
+.lomo-home-hero .lomo-hero-inner{margin-left:clamp(67px,18%,238px)!important;max-width:min(58%,540px)!important}
+.lomo-hero-inner h1{
+ margin:8px 0 17px!important;
+ font:italic 400 clamp(58px,7.7vw,111px)/.79 var(--v7-serif)!important;
+ letter-spacing:-.072em;color:#fff9f0;filter:drop-shadow(0 4px 14px #37272a8c)
+}
+.lomo-hero-inner p{letter-spacing:.23em;font:12px/1.75 ui-sans-serif,sans-serif!important;text-transform:uppercase;color:#fff8e9}
+.lomo-home-hero .lomo-hero-kicker{letter-spacing:.22em;color:#f7e9d8}
+.lomo-paper-button{
+ background:#fff0e4!important;box-shadow:0 8px 17px #3628324d!important;
+ padding:9px 22px!important;min-height:44px;
+ font:italic 17px var(--v7-serif)!important;color:#925d63!important;
+}
+.lomo-hero-handwritten{top:9%!important;right:8%!important;transform:rotate(8deg)!important;
+ background:#fff4edeb!important;font:italic 27px/1.05 var(--v7-hand)!important}
+.lomo-home-hero:after{height:24px!important;background:#f9eee6!important}
+/* Film sprocket is a true decorative layer that does not swallow inputs. */
+.lomo-film-sprocket{width:46px!important;left:4%!important;background:#ffc4ada6!important;mask-image:none!important;opacity:.7}
+.lomo-film-sprocket:before{content:"";position:absolute;inset:0 12px;background:repeating-linear-gradient(to bottom,transparent 0 17px,#86555e 17px 30px,transparent 30px 51px);opacity:.68;clip-path:inset(0 round 4px)}
+.lomo-hero-stars{top:22%;left:20%;font-size:30px;color:#f4c7b4}
+/* Full handmade magazine composition: camera | editorial | stacked polaroids */
+.lomo-home-chapters{
+ display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,.92fr) minmax(0,1.22fr)!important;
+ grid-template-areas:
+  "camera intro teaser"
+  "journey memories memories"
+  "features features features"
+  "lock lock lock"
+  "gift gift gift"
+  "foot foot foot";
+ gap:clamp(10px,2vw,27px)!important;
+ align-items:center!important;
+ padding:0 clamp(20px,3.9vw,58px) 0!important;
+ background:radial-gradient(ellipse at 50% 10%,#fffaf2,#f8eee5 76%)!important;
+ position:relative;isolation:isolate;
+}
+.lomo-home-chapters:before{
+ content:""!important;position:absolute;inset:0;pointer-events:none;z-index:0;
+ background-image:radial-gradient(#9a696523 .55px,transparent .65px);
+ background-size:7px 7px;opacity:.40!important;
+}
+.lomo-home-chapters:after{
+ content:"";pointer-events:none;position:absolute;z-index:0;
+ inset:35% 0 0;background:linear-gradient(180deg,transparent 0%,#fff1e5a3 70%),url('./lomo-ai-hills.webp') center bottom / 100% auto no-repeat;opacity:.28;
+}
+.lomo-home-chapters>*{z-index:1;position:relative;min-width:0}
+.lomo-home-camera-object{
+ grid-area:camera;position:relative;display:block;width:100%;height:260px;
+ margin:0;padding:0;border:0;background:transparent;cursor:pointer;
+ transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.lomo-home-camera-object:hover{transform:rotate(-2deg) translateY(-6px)}
+.lomo-home-camera-object img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 12px 14px #84625845)}
+.lomo-home-camera-object span{
+ position:absolute;bottom:-4px;right:16px;display:block;
+ color:#a57878;font:italic 13px var(--v7-hand);
+}
+.lomo-cover-intro{grid-area:intro;text-align:left;padding:14px 0 2px 10px}
+.lomo-cover-intro:before{content:"☆";position:absolute;top:8px;left:-19px;float:none;color:#aa7077;font:38px var(--v7-hand)}
+.lomo-cover-intro h2{font:italic 400 clamp(29px,3vw,48px)/1 var(--v7-serif)!important;color:#a45e70!important;letter-spacing:-.065em}
+.lomo-cover-intro p{font-size:13px!important;line-height:1.65;max-width:230px;color:#6d5955}
+.lomo-home-photo-teaser{grid-area:teaser;display:flex;align-items:center;justify-content:center;min-height:270px;padding:23px 12px;isolation:isolate}
+.lomo-teaser-print{
+ flex:0 0 37%;position:relative;min-width:0;height:206px;margin:0 -6%;
+ padding:8px 8px 23px;background:#fffdfa;
+ box-shadow:0 11px 20px #775d5c40;transform:rotate(-9deg);z-index:2;
+ transition:transform .45s ease;
+}
+.lomo-teaser-print:nth-child(2){z-index:3;transform:rotate(7deg) translateY(-17px)}
+.lomo-teaser-print:nth-child(3){z-index:1;transform:rotate(13deg) translateY(9px)}
+.lomo-teaser-print:hover{z-index:5;transform:rotate(0) translateY(-19px)}
+.lomo-teaser-image{width:100%;height:100%;overflow:hidden;background:#e0c4b4}
+.lomo-teaser-image .memory-photo{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.07) saturate(.86)}
+.lomo-teaser-print figcaption{font:italic 11px/1.2 var(--v7-hand);color:#aa8781;text-align:center;margin-top:5px}
+.lomo-teaser-print .lomo-home-tape{top:-12px;left:28%;background:#e8cb9abe}
+.lomo-cover-journey{grid-area:journey;padding:4px 8px 6px 10px}
+.lomo-cover-journey h2{font-size:clamp(27px,2.7vw,42px)!important;line-height:1.15;color:#925a69}
+.lomo-cover-journey:before{content:"⌁";position:absolute;left:-13px;top:6px;font:37px var(--v7-hand);color:#bc7d87}
+.lomo-home-polaroids{grid-area:memories;min-height:220px!important;justify-content:space-around!important;align-items:center;gap:13px;padding:2px 11px 17px}
+.lomo-home-polaroids figure{flex:0 1 32%;height:197px;max-width:195px;margin:0!important;padding:8px 8px 27px!important;box-shadow:0 14px 24px #76554d48}
+.lomo-home-polaroids figure:nth-child(2){transform:rotate(4deg) translateY(7px)}
+.lomo-home-polaroids figure:nth-child(3){transform:rotate(-4deg) translateY(0)}
+.lomo-home-polaroids .memory-photo{object-fit:cover!important;height:100%;filter:sepia(.09) saturate(.89)}
+.lomo-home-polaroids figcaption{margin-top:7px;font:italic 12px var(--v7-hand)}
+.lomo-feature-list{
+ grid-area:features;grid-column:1/-1!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:9px!important;margin:0 0 17px!important;
+}
+.lomo-feature-link{
+ border:1px solid #e8d3c9!important;border-radius:4px!important;min-height:159px!important;
+ color:#745b5e;padding:14px 7px 11px!important;
+ background:radial-gradient(ellipse at 55% 15%,#efb5b228,transparent 80%),#fffaef!important;
+ box-shadow:0 5px 9px #a882712b!important;
+ clip-path:polygon(0 2%,9% 0,17% 2%,26% 0,35% 2%,44% 0,53% 2%,62% 0,71% 2%,80% 0,89% 2%,98% 0,100% 2%,99% 98%,90% 100%,80% 98%,70% 100%,60% 98%,50% 100%,40% 98%,30% 100%,20% 98%,10% 100%,0 98%)!important;
+}
+.lomo-feature-link:nth-child(2),.lomo-feature-link:nth-child(5){background:#f8dedaed!important}
+.lomo-feature-link:nth-child(3),.lomo-feature-link:nth-child(6){background:#edf0ebea!important}
+.lomo-feature-link:nth-child(4){background:#f3eadd!important}
+.lomo-feature-icon{font-size:32px!important;color:#9e5e6c!important}
+.lomo-feature-link strong{font-size:18px!important;letter-spacing:-.04em;color:#935366!important}
+.lomo-feature-link small{font-size:10px!important;max-width:145px}
+.lomo-feature-link:hover{transform:translateY(-5px) rotate(-1deg)}
+/* The reference's quiet lockscreen/letter footer is a pair of real buttons. */
+.lomo-home-lock-and-letter{
+ grid-area:lock;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) minmax(0,1.1fr);
+ gap:20px;align-items:center;padding:6px 15px 17px;
+}
+.lomo-lock-postcard{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ aspect-ratio:1.95/1;max-height:195px;width:100%;border:6px solid #fff6ee;border-radius:17px;
+ background:linear-gradient(160deg,#3c303c83,#44343860),url('./lomo-ai-hero.webp') center 73%/cover;
+ color:white;box-shadow:0 10px 22px #71505d3d;cursor:pointer;
+}
+.lomo-lock-postcard span{font-size:15px}.lomo-lock-postcard strong{font:400 clamp(35px,4vw,60px)/1.1 var(--v7-serif)}
+.lomo-lock-postcard small{font:italic 17px var(--v7-serif)}
+.lomo-lock-copy{padding:15px 6px}
+.lomo-lock-copy h3{font:italic 25px/1.15 var(--v7-serif);color:#935869;margin:9px 0}
+.lomo-lock-copy p{font-size:12px;line-height:1.7;color:#816e67}
+.lomo-little-letter{
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+ min-height:178px;padding:27px 34px;border:0;text-align:left;
+ color:#975967;background:#fff9f0eb;cursor:pointer;
+ box-shadow:3px 8px 19px #79534d30;
+ clip-path:polygon(0 3%,10% 0,20% 3%,30% 0,40% 3%,50% 0,60% 3%,70% 0,80% 3%,90% 0,100% 2%,100% 99%,90% 97%,80% 100%,70% 98%,60% 100%,50% 97%,40% 100%,30% 98%,20% 100%,10% 98%,0 100%);
+ transform:rotate(-2deg)
+}
+.lomo-little-letter:before{content:"";position:absolute;width:72px;height:18px;top:1px;left:43%;background:#e4ccabbb;transform:rotate(8deg)}
+.lomo-little-letter strong{font:italic 22px/1.4 var(--v7-hand);color:#8c6468}
+.lomo-little-letter i{position:absolute;right:12%;bottom:8%;font:48px var(--v7-serif);color:#d797a9}
+.lomo-little-letter .lomo-letter-arrow{font:italic 14px var(--v7-serif);color:#9c6774}
+/* The gift interaction becomes an OVERLAY instead of an unrelated full-width block.
+   This also prevents the old expanding/shrinking page-height glitch. */
+.lomo-home-gift{
+ position:fixed!important;z-index:105!important;top:50%;left:50%;
+ width:min(90vw,780px)!important;min-width:0;margin:0!important;
+ transform:translate(-50%,-50%) scale(.94);visibility:hidden;opacity:0;
+ pointer-events:none;transition:opacity .5s,transform .5s;
+ padding:24px 32px!important;background:#fff1eaf5!important;
+ box-shadow:0 30px 100px #3425298a!important;
+ border:10px solid #fffaf1!important;
+}
+.lomo-home.is-unwrapping .lomo-home-gift{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.lomo-home-gift .gift-box{max-width:150px}
+.lomo-home-foot{
+ grid-area:foot;grid-column:1/-1!important;min-height:145px;display:flex;justify-content:center;align-items:flex-end;
+ margin:0 calc(-1 * clamp(20px,3.9vw,58px))!important;padding-bottom:12px!important;
+ font:10px var(--v7-serif)!important;letter-spacing:.17em;
+ background:linear-gradient(180deg,#f9eee600,#f6e4d5b8 75%),url('./lomo-ai-hills.webp') center 80% / cover no-repeat;
+}
+/* Shared cinematic chapter treatment – match materials, not generic H5 cards. */
+.scene--lomo:not(.scene--gift){background:#f9eee6!important}
+.scene--lomo:not(.scene--gift)>.lomo-chapter-banner{height:clamp(245px,23vw,318px)!important}
+.lomo-banner-image .memory-photo{object-position:58% 40%}
+.lomo-banner-words h1{color:#fffaf4;font:italic 400 clamp(46px,5vw,75px)/.89 var(--v7-serif)!important}
+.lomo-chapter-banner:before{background:linear-gradient(90deg,#37252b91,#49333c80 46%,transparent)!important}
+.lomo-banner-note{background:#fff1e8dc!important}
+.scene--photo .photo-editorial-copy{background:#fcf0e9!important}
+.scene--photo .camera--photoreal{background:transparent!important;box-shadow:none!important;border:0!important;max-width:min(100%,365px)}
+.scene--photo .camera--photoreal img{width:100%;height:auto;max-height:315px;object-fit:contain;filter:drop-shadow(0 13px 15px #6e52583d)}
+.scene--photo .photo-moodboard{background:linear-gradient(155deg,#c0a9a0,#f2dacc)!important;border:8px solid #f8eee8!important}
+.scene--map .map-board.map-board--focus{background:#d6bea7!important}
+.scene--map .map-atlas-svg{transform:none!important}
+.scene--scratch .scratch-ticket-zone{filter:drop-shadow(0 5px 12px #a66e7d20)}
+.scene--slots .slot-machine{box-shadow:0 17px 27px #753d4b38!important}
+/* Real photographic cake replaces the previously crude SVG/flat cake as the main visual. */
+.scene--notes.scene--lomo{
+ background:linear-gradient(165deg,#f8e9e2,#fff5e7 68%,#f0dad4)!important;
+}
+.scene--notes .lomo-cake-atelier{
+ max-width:1190px;grid-template-columns:minmax(205px,.91fr) minmax(310px,1.42fr) minmax(205px,.91fr);
+ align-items:center;gap:11px clamp(10px,2.2vw,34px);
+}
+.lomo-cake-choice,.lomo-cake-light-section,.lomo-cake-wish-section{
+ background:#fff9f2e8!important;border-color:#f6e2d6!important;
+ box-shadow:0 7px 20px #9e6a6230!important;
+}
+.lomo-cake-choice{padding:25px 21px 16px}
+.lomo-cake-choice h2,.lomo-cake-ritual h3{color:#a05d6f;font:italic 400 clamp(25px,2.65vw,37px)/1.08 var(--v7-serif)!important}
+.lomo-cake-ritual h3{font-size:clamp(22px,2.4vw,32px)!important}
+.lomo-cake-atelier .lomo-cake-centrepiece{padding:0!important}
+.lomo-cake-atelier .lomo-cake-scene{
+ position:relative;width:min(100%,540px);aspect-ratio:1/1.03!important;
+ isolation:isolate;background:transparent!important;
+ filter:drop-shadow(0 9px 20px #8a615b28);
+}
+.lomo-cake-scene .lomo-cake-default-photo{
+ display:block!important;position:absolute!important;z-index:4;
+ left:0;top:0;width:100%;height:100%;object-fit:contain;
+ mix-blend-mode:normal!important;border:0;border-radius:0!important;
+ filter:contrast(1.02) saturate(1.05)!important;
+}
+.lomo-cake-scene .lomo-cake-shimmer{z-index:0;inset:0;background:radial-gradient(ellipse at 50% 65%,#ebc3b7a1,transparent 75%)}
+.lomo-cake-scene.has-demo-photo .lomo-cake-tier,.lomo-cake-scene.has-demo-photo .lomo-cake-ribbon,
+.lomo-cake-scene.has-demo-photo .lomo-cake-birthday-tag,.lomo-cake-scene.has-demo-photo .lomo-cake-plate{
+ display:none!important;
+}
+/* Decorative HTML petals remain interactive overlays, subtly bright, not paper emojis. */
+.lomo-cake-flowers{opacity:.33!important;z-index:7!important;inset:11% 7% 13%;pointer-events:none}
+.lomo-cake-blossom{font-size:clamp(20px,2.2vw,28px)!important;filter:blur(.3px);text-shadow:0 3px 8px #7f59622b}
+.lomo-cake-atelier[data-decor='floral'] .lomo-cake-flowers{opacity:.4!important}
+.lomo-cake-atelier[data-decor='bow'] .lomo-cake-flowers{opacity:.04!important}
+.lomo-cake-atelier[data-decor='stars'] .lomo-cake-blossom{font-size:24px!important;color:#c9ab6c!important}
+.lomo-cake-atelier[data-topping='pearls'] .lomo-cake-blossom{color:#fff0d8!important}
+.lomo-cake-atelier[data-layer='cocoa'] .lomo-cake-default-photo{filter:sepia(.26) saturate(.88) contrast(1.04)!important}
+.lomo-cake-atelier[data-frosting='lavender'] .lomo-cake-default-photo{filter:hue-rotate(11deg) contrast(1.01)!important}
+.lomo-cake-atelier[data-frosting='vanilla'] .lomo-cake-default-photo{filter:saturate(.82) brightness(1.05)!important}
+.lomo-cake-atelier[data-layer='strawberry'][data-frosting='strawberry'] .lomo-cake-default-photo{filter:saturate(1.06) contrast(1.02)!important}
+/* Actual flame DOM elements line up with generated photo candles; unlit by default. */
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster{
+ position:absolute!important;z-index:10;inset:0!important;width:100%!important;height:100%!important;
+ opacity:1!important;pointer-events:none;
+}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i{
+ position:absolute!important;display:block;left:auto!important;bottom:auto!important;
+ width:5px!important;height:5px!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;
+}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i:nth-child(1){left:36%!important;top:21.2%!important}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i:nth-child(2){left:44.2%!important;top:19.8%!important}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i:nth-child(3){left:50.7%!important;top:14.2%!important}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i:nth-child(4){left:57.3%!important;top:22.7%!important}
+.lomo-cake-scene.has-demo-photo .lomo-cake-candle-cluster i:nth-child(5){left:64.2%!important;top:22.5%!important}
+.lomo-cake-scene.has-demo-photo .lomo-candle-flame{
+ position:absolute!important;width:17px!important;height:31px!important;
+ left:-6px!important;top:-23px!important;
+ border-radius:80% 18% 75% 27%;opacity:0!important;
+ transform:rotate(-9deg) scale(.6)!important;
+ background:radial-gradient(ellipse at 52% 75%,#fffdf3 0 18%,#ffe5ab 36%,#ffc166 68%,#dd764a 90%)!important;
+ box-shadow:0 0 15px #ffb76791!important;
+}
+.lomo-cake-atelier.is-lit .lomo-cake-scene .lomo-candle-flame{
+ opacity:1!important;transform:rotate(-9deg) scale(1)!important;animation:lomo-flame-shimmer 1.45s ease-in-out infinite alternate;
+}
+.lomo-cake-atelier.is-lit .lomo-cake-scene:after{
+ content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
+ background:radial-gradient(circle at 50% 25%,#ffdb9e36,transparent 52%);
+}
+.lomo-cake-scene.is-owner-cake .lomo-cake-candle-cluster{opacity:.7}
+.lomo-cake-under{padding-top:0;color:#ac7f7c;font-size:9px}
+.lomo-cake-gallery>span{font-size:18px}
+.lomo-cake-option.is-selected{background:#f9e3e5!important}
+/* Photo-based layout should never accidentally stretch horizontally on small screens. */
+@media(max-width:1100px){
+ .lomo-home-chapters{grid-template-columns:1fr 1fr!important;grid-template-areas:
+  "camera intro" "teaser teaser" "journey memories" "features features" "lock lock" "gift gift" "foot foot"}
+ .lomo-home-camera-object{height:250px}
+ .lomo-home-photo-teaser{min-height:235px;max-width:650px;width:100%;margin:auto}
+ .lomo-home-lock-and-letter{grid-template-columns:1fr 1fr}
+ .lomo-little-letter{grid-column:1/-1}
+ .lomo-feature-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .scene--notes .lomo-cake-atelier{grid-template-columns:1fr 1.12fr}
+}
+@media(max-width:840px){
+ .lomo-home-hero{height:340px!important}
+ .lomo-site-header{padding:12px 17px!important;min-height:55px}
+ .lomo-site-header::before{display:none}
+ .scene--notes.scene--lomo{padding-top:235px!important}
+ .scene--notes .lomo-cake-atelier{grid-template-columns:1fr!important}
+ .lomo-cake-choice,.lomo-cake-centrepiece,.lomo-cake-ritual{grid-column:1!important;grid-row:auto!important}
+ .lomo-cake-ritual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .lomo-cake-scene{max-width:560px}
+}
+@media(max-width:480px){
+ .app{padding:7px!important}
+ .lomo-site-header{padding:9px 11px!important;gap:6px;min-height:51px}
+ .lomo-site-header .lomo-brand-wordmark{font-size:19px!important}
+ .lomo-home-hero{height:clamp(280px,77vw,338px)!important}
+ .lomo-home-hero .lomo-hero-inner{margin-left:8%!important;max-width:77%!important;margin-right:0}
+ .lomo-home-image .memory-photo{object-position:60% center!important}
+ .lomo-hero-inner h1{font-size:clamp(44px,12vw,57px)!important;line-height:.83}
+ .lomo-home-hero .lomo-hero-kicker{font-size:7px!important;letter-spacing:.13em}
+ .lomo-home-hero .lomo-hero-inner p{font-size:9px!important;letter-spacing:.13em}
+ .lomo-hero-handwritten{right:2%!important;top:5%!important;font-size:14px!important;padding:5px 8px!important}
+ .lomo-film-sprocket{width:20px!important;left:2%!important}
+ .lomo-home-chapters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"camera intro" "teaser teaser" "journey journey" "memories memories" "features features" "lock lock" "gift gift" "foot foot";
+ gap:10px!important;padding:0 10px!important;}
+ .lomo-home-camera-object{height:185px;align-self:center}
+ .lomo-home-camera-object span{font-size:8px;right:0;bottom:0}
+ .lomo-cover-intro{padding:8px 0}
+ .lomo-cover-intro:before{font-size:18px;left:-9px;top:-9px}
+ .lomo-cover-intro h2{font-size:25px!important}
+ .lomo-cover-intro p{font-size:10px!important}
+ .lomo-home-photo-teaser{min-height:170px;padding:13px 12px 10px;margin:0}
+ .lomo-teaser-print{height:148px;padding:5px 5px 18px;flex-basis:35%;margin:0 -5%}
+ .lomo-teaser-print figcaption{font-size:8px}
+ .lomo-cover-journey{text-align:center;padding:7px 5px 2px}
+ .lomo-cover-journey h2{font-size:26px!important}
+ .lomo-cover-journey:before{display:none}
+ .lomo-home-polaroids{min-height:153px!important;padding:6px 0}
+ .lomo-home-polaroids figure{height:141px;flex-basis:31%;padding:5px 5px 22px!important}
+ .lomo-home-polaroids figcaption{font-size:8px}
+ .lomo-feature-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ .lomo-feature-link{min-height:114px!important;padding:10px 4px!important}
+ .lomo-feature-link strong{font-size:12px!important}
+ .lomo-feature-link small{font-size:8px!important}
+ .lomo-feature-icon{font-size:23px!important}
+ .lomo-home-lock-and-letter{grid-template-columns:1fr 1fr;padding:7px 0 4px;gap:9px}
+ .lomo-lock-copy{padding:3px}
+ .lomo-lock-copy h3{font-size:17px}
+ .lomo-lock-copy p{font-size:10px}
+ .lomo-little-letter{min-height:124px;padding:18px 20px}
+ .lomo-little-letter strong{font-size:15px}
+ .lomo-home-foot{min-height:116px;margin:0 -10px!important}
+ .lomo-home-gift{grid-template-columns:1fr!important;max-height:78svh;overflow-y:auto;padding:16px!important}
+ .lomo-home-gift .gift-box{max-width:140px}
+ .scene--photo .camera--photoreal img{max-height:220px}
+ .scene--notes.scene--lomo.scene--full{padding:228px 9px 34px!important}
+ .scene--notes .lomo-cake-atelier{gap:4px!important}
+ .lomo-cake-scene{width:min(100%,380px)!important}
+ .lomo-cake-ritual{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .lomo-home-camera-object,.lomo-teaser-print,.lomo-feature-link{transition:none!important}
+ .lomo-cake-atelier.is-lit .lomo-candle-flame{animation:none!important}
+}
+
+/* Reference lockup: strictly two lines, “Lomo” / “Dream Diary”.
+   The third-line wrap in the first real browser screenshot was incorrect. */
+.lomo-home-hero .lomo-hero-inner h1{
+ font-size:clamp(52px,6.9vw,91px)!important;
+ line-height:.87!important;max-width:none!important;
+}
+.lomo-home-hero .lomo-hero-inner h1 em{
+ white-space:nowrap!important;display:inline-block!important;
+ font-size:.85em!important;letter-spacing:-.075em!important;
+}
+/* Cut-out GPT cake photo is true alpha WebP; let the parchment texture
+   run behind its organic edges instead of displaying a square image card. */
+.lomo-cake-scene .lomo-cake-default-photo{
+ background:transparent!important;mix-blend-mode:normal!important;
+ -webkit-mask-image:none!important;mask-image:none!important;
+}
+@media(max-width:480px){
+ .lomo-home-hero .lomo-hero-inner h1{font-size:clamp(43px,10.5vw,55px)!important}
+ .lomo-home-hero .lomo-hero-inner h1 em{font-size:.84em!important}
+}
+
+
+/* The approved phone artboard is intentionally NOT the long desktop magazine
+   squashed to 390px: hero → six taps → midnight lockscreen → little letter. */
+@media(max-width:480px){
+ .lomo-home-chapters{
+   grid-template-areas:"features features" "lock lock" "gift gift" "foot foot"!important;
+   padding:15px 11px 0!important;gap:10px!important;
+ }
+ .lomo-home-camera-object,.lomo-cover-intro,
+ .lomo-home-photo-teaser,.lomo-cover-journey,
+ .lomo-home-polaroids{display:none!important}
+ .lomo-feature-list{margin:0!important}
+ .lomo-home-lock-and-letter{padding:0!important;gap:8px!important}
+ .lomo-home-foot{min-height:82px!important;margin:0 -11px!important}
+ .scene--notes .lomo-cake-atelier{
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   grid-template-areas:"photo" "builder" "ritual" "gallery"!important;
+ }
+ .scene--notes .lomo-cake-centrepiece{grid-area:photo!important}
+ .scene--notes .lomo-cake-choice{grid-area:builder!important}
+ .scene--notes .lomo-cake-ritual{grid-area:ritual!important}
+ .scene--notes .lomo-cake-gallery{grid-area:gallery!important}
+ .scene--notes .lomo-cake-centrepiece:before{
+   content:"01. Build Your Cake";
+   color:#a35d6e;font:italic 22px var(--v7-serif);
+   align-self:start;margin:0 auto 2px;
+ }
+}
+
+
+/* Artboard matching: bring the cake forward as the page's visual hero.
+   Scale the complete scene rather than the raster alone so flame hotspots
+   stay exactly attached to their five candle wicks. */
+@media(min-width:1101px){
+ .scene--notes .lomo-cake-scene{transform:scale(1.09);transform-origin:center 54%}
+}
+
+
+/* The real cream camera photograph is the interactive focal object,
+   not a miniature thumbnail tucked under the chapter copy. */
+.scene--photo .photo-editorial-copy .camera.camera--photoreal{
+ display:block!important;width:min(100%,370px)!important;max-width:370px!important;
+ height:auto!important;min-height:215px!important;
+ margin:14px auto 4px!important;padding:0!important;
+ background:transparent!important;border:0!important;
+}
+.scene--photo .photo-editorial-copy .camera.camera--photoreal img{
+ width:100%!important;height:235px!important;max-height:none!important;
+ display:block;object-fit:contain;
+ filter:drop-shadow(0 12px 16px #70504932)!important;
+ transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.scene--photo .photo-editorial-copy .camera.camera--photoreal:hover img{
+ transform:translateY(-7px) rotate(-2deg)
+}
+.scene--photo .photo-editorial-copy .scene-hint{text-align:center}
+
+/* Raised ticket edges, analogue film and restrained Lomo paper materials. */
+.scene--scratch .scratch-ticket-zone{
+ background:linear-gradient(162deg,#fff5ef,#f1d9d7)!important;
+ outline:5px solid #fff9f296;outline-offset:0;
+ box-shadow:5px 6px 0 #cfadb09c,0 14px 27px #6a474432!important;
+}
+.scene--slots .slot-machine{
+ width:min(100%,400px)!important;
+ filter:drop-shadow(1px 9px 10px #684d5540);
+}
+.scene--map .map-memory-ephemera{
+ transform:rotate(-7deg)!important;
+ box-shadow:0 9px 19px #926d6b50!important;
+}
+.scene--door .sealed-envelope,.scene--door .letter-paper{
+ box-shadow:0 15px 28px #92686833!important;
+}
+@media(max-width:480px){
+ .scene--photo .photo-editorial-copy .camera.camera--photoreal{
+   width:min(100%,295px)!important;min-height:175px!important;
+ }
+ .scene--photo .photo-editorial-copy .camera.camera--photoreal img{height:180px!important}
+ .scene--slots .slot-machine{width:min(100%,315px)!important}
+}
+
+
+/* Phone cake: the hero already says "Build Your Cake", so don't repeat a
+   second large heading above the working choice tabs. Keep controls accessible. */
+@media(max-width:480px){
+ .scene--notes .lomo-cake-choice h2,
+ .scene--notes .lomo-cake-choice>p{display:none!important}
+ .scene--notes .lomo-cake-choice>.eyebrow{display:none!important}
+ .scene--notes .lomo-cake-gallery{display:none!important}
+ .scene--notes .lomo-cake-choice{padding-top:12px!important}
+}

@@ -1,0 +1,337 @@
+/* User-defined illustration board — no geographic data supplied. */
+.scene--map.scene--lomo{
+  display:flex;flex-direction:column;justify-content:center;align-content:center;
+  gap:12px;padding:34px clamp(14px,3.5vw,46px) 36px;
+  color:#825c63;
+  background:
+    radial-gradient(ellipse at 8% 7%,#fffaf4 0,transparent 35%),
+    linear-gradient(135deg,#fff4ed 0%,#f8e9e3 58%,#f5e8e2 100%);
+}
+.scene--map .map-head{width:min(100%,980px);margin:0 auto;align-items:end}
+.scene--map .map-head .section-title{
+  color:#a85e72;font:italic 400 clamp(27px,3.2vw,45px)/1.18 Georgia,"Songti SC",serif;
+}
+.scene--map .map-head .eyebrow{color:#bc7e86;letter-spacing:.15em}
+.scene--map .map-layout{
+  position:relative;width:min(100%,770px);margin:0 auto;
+  display:flex;flex-direction:column;gap:8px;isolation:isolate;
+}
+.scene--map .map-layout:before{display:none!important}
+.scene--map .map-board.map-board--focus{
+  position:relative;width:100%;height:auto;max-height:none;aspect-ratio:215/157;
+  margin:0;border:8px solid #fff9f2;border-bottom-width:14px;
+  border-radius:5px;transform:none!important;overflow:hidden;
+  background:#c4dbea;isolation:isolate;
+  box-shadow:0 0 0 1px #e7c4be,0 14px 32px #a96f7133,4px 6px 0 #e8d6ca;
+}
+.scene--map .map-board--focus:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 48% 44%,transparent 48%,#f0c9c44a 100%),
+    radial-gradient(#e7a2ad .65px,transparent .85px);
+  background-size:auto,7px 7px;
+  mix-blend-mode:soft-light;opacity:.56;
+}
+.scene--map .map-board .map-atlas-svg{z-index:0;width:100%;height:100%;inset:0}
+.scene--map .map-board .map-atlas-svg image{image-rendering:auto}
+.scene--map .map-pixel-ornaments{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;
+  object-fit:fill;pointer-events:none;user-select:none;
+}
+.scene--map .map-board .map-pin{
+  z-index:8;display:grid;place-items:center;overflow:visible!important;
+  width:24px;height:24px;padding:0;border:0;border-radius:0;
+  color:#fff;background:transparent;box-shadow:none;
+  transform:translate(-50%,-50%);transition:filter .18s,transform .18s;
+}
+.scene--map .map-board .map-pin:hover{transform:translate(-50%,-58%) scale(1.08);filter:saturate(1.12)}
+.scene--map .map-board .map-pin .pin-dot{
+  position:relative!important;inset:auto!important;top:auto!important;left:auto!important;
+  display:grid!important;place-items:center;width:16px;height:16px;
+  border:2px solid #fffaf3;border-radius:4px;
+  background:linear-gradient(145deg,#ee9ba8,#ce667e);
+  box-shadow:2px 2px 0 #ae5e75;
+  transform:none!important;color:#fffaf4;font:10px/1 Georgia,serif;
+  text-shadow:0 1px 1px #a64e66;
+}
+.scene--map .map-board .map-pin{overflow:visible!important;visibility:visible!important}
+.scene--map.scene--lomo .map-board.map-board--focus .map-pin .pin-caption{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+.scene--map .map-board .map-pin .pin-caption{
+  display:block!important;position:absolute;z-index:7;
+  top:-24px;left:11px;transform:none!important;
+  min-height:18px;padding:4px 7px;
+  border:1px solid #e5aaa9;border-radius:2px;
+  color:#8d4f5d;background:#fffaf3;
+  box-shadow:2px 2px 0 #e9c8bf;
+  font:600 11px/1.05 "Songti SC","Noto Serif CJK SC",serif;
+  letter-spacing:.04em;white-space:nowrap;text-shadow:none;
+  pointer-events:none;
+}
+.scene--map .map-board .map-pin[data-pin="0"] .pin-caption{left:11px;top:-25px}
+.scene--map .map-board .map-pin[data-pin="1"] .pin-caption{left:-9px;top:13px;transform:translateX(-100%)!important}
+.scene--map .map-board .map-pin[data-pin="2"] .pin-caption{left:10px;top:-25px}
+.scene--map .map-board .map-pin[data-pin="3"] .pin-caption{left:10px;top:12px}
+.scene--map .map-board .map-pin[data-pin="4"] .pin-caption{left:10px;top:12px}
+.scene--map .map-board .map-pin[data-pin="5"] .pin-caption{left:10px;top:10px}
+.scene--map .map-board .map-pin.is-visited{background:transparent;box-shadow:none}
+.scene--map .map-board .map-pin.is-visited .pin-dot{
+  background:linear-gradient(145deg,#e9a2a7,#c77986);box-shadow:2px 2px 0 #a45f70;
+}
+.scene--map .map-board .map-pin.is-current{z-index:9}
+.scene--map .map-board .map-pin.is-current .pin-dot{outline:2px solid #fff7e9;outline-offset:2px}
+.scene--map .map-board .map-pin:focus-visible{outline:3px solid #d86f86;outline-offset:4px}
+.scene--map .map-board .flight-route{
+  stroke:#ed667f;stroke-width:2.05;stroke-linecap:round;stroke-dasharray:2.5 2.1;
+  filter:drop-shadow(.8px 1px 0 #fff8ee);
+}
+.scene--map .map-board .flight-plane{filter:drop-shadow(1px 2px 0 #8e5c6b55)}
+.scene--map .map-board .flight-plane text{fill:#d96d83;stroke:#fff8ef;stroke-width:.9}
+.scene--map .map-compass{z-index:4;left:12px;top:10px;color:#c47783;font-size:31px;text-shadow:1px 1px 0 #fff8ee}
+.scene--map .map-compass small{color:#b77b82;font:9px Georgia,serif}
+.scene--map .map-credit{
+  z-index:4;left:10px;bottom:7px;color:#b87980;
+  font:8px Georgia,serif;letter-spacing:.13em;text-shadow:0 1px 0 #fff8ef;
+}
+.scene--map .map-postcard-overlay{z-index:12;background:#8d6c7859;backdrop-filter:blur(4px)}
+.scene--map .map-postcard{
+  border:7px solid #fffaf2;border-radius:3px;
+  background:linear-gradient(145deg,#fff7ef,#f7e8e2);
+  box-shadow:0 17px 38px #694a554a;
+}
+.scene--map .postcard-head{color:#865864}
+.scene--map .postcard-head strong{color:#9d596c}
+.scene--map .postcard-polaroid{border-color:#f3e5d9;box-shadow:0 6px 12px #8a62613a}
+.scene--map .postcard-close{
+  color:#96596a;background:#fff7ef;border:1px solid #e5b8b4;
+  border-radius:3px;box-shadow:2px 2px 0 #d9b9ae;
+}
+.scene--map .map-detail{
+  width:100%;min-height:48px;padding:8px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid #e6c9c0;border-radius:2px;
+  background:linear-gradient(180deg,#fffaf4,#fff5ed);
+  box-shadow:2px 3px 0 #ead8ce;overflow:hidden;
+}
+.scene--map .map-detail:before{display:none}
+.scene--map .map-detail-kicker{
+  color:#a66c78;font:700 9px Georgia,serif;letter-spacing:.14em;
+}
+.scene--map .map-detail .map-status{
+  position:static;min-height:20px;margin:0;text-align:right;
+  color:#a86a7a;font:12px/1.5 "Songti SC","Noto Serif CJK SC",serif;
+}
+.scene--map .city-picker{
+  width:min(100%,770px);margin:0 auto;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
+}
+.scene--map .city-chip{
+  min-width:0;padding:9px 6px;border:1px solid #e6b9b6;border-radius:3px;
+  color:#985c6a;background:#fffaf4;
+  box-shadow:2px 2px 0 #ead6ce;
+  font:600 12px/1.25 "Songti SC","Noto Serif CJK SC",serif;
+  transition:transform .18s,background .18s,border-color .18s;
+}
+.scene--map .city-chip span{color:#d96d83;margin-right:4px}
+.scene--map .city-chip:hover,.scene--map .city-chip:focus-visible{
+  background:#fff0ed;transform:translateY(-2px);outline:2px solid #e8b4b4;outline-offset:2px;
+}
+.scene--map .city-chip.is-visited{border-color:#d48c99;background:#f9e8e7;color:#8e5362}
+.scene--map .city-chip.is-current{border-style:solid;border-color:#c86d82;background:#fbe8e7;color:#994c62}
+.scene--map .lomo-map-ticket-teaser{
+  width:min(100%,770px);margin:0 auto;padding:12px 15px;
+  border:1px solid #e7c9c1;background:#fff8f1;
+  box-shadow:2px 3px 0 #ead8cf;color:#95616e;
+}
+.scene--map .lomo-map-ticket-teaser strong{color:#a65770}
+.scene--map .map-finale{z-index:13;background:#986978e8}
+.scene--map .boarding-ticket{filter:drop-shadow(4px 10px 7px #563b4b66)}
+.scene--map .boarding-main{background:#fff4e9;color:#875467}
+.scene--map .boarding-main strong{color:#a9536c}
+.scene--map .boarding-stub{background:#f0d5d1;color:#985b6c}
+.scene--map .heart-flight-dashes{stroke:#f0788e}
+.scene--map #heartFlightPlane{fill:#fff6e9;filter:drop-shadow(0 2px 1px #8c5365)}
+.scene--map .heart-flight-message{color:#fff8ef;text-shadow:1px 2px 4px #7b4f5c}
+@media(max-width:840px){
+  .scene--map.scene--lomo{padding:28px 13px 27px;gap:9px}
+  .scene--map .map-head{display:block;text-align:center}
+  .scene--map .map-head .section-title{font-size:clamp(22px,5.5vw,30px)}
+  .scene--map .map-head .stamp{display:none}
+  .scene--map .map-layout{width:100%;gap:7px}
+  .scene--map .map-board.map-board--focus{width:100%;aspect-ratio:215/157;border-width:6px;border-bottom-width:11px}
+  .scene--map .map-board .map-pin{width:22px;height:22px}
+  .scene--map .map-board .map-pin .pin-dot{width:14px;height:14px;font-size:8px}
+  .scene--map .map-board .map-pin .pin-caption{font-size:9px;min-height:15px;padding:3px 5px}
+  .scene--map .map-detail{min-height:38px;padding:6px 8px}
+  .scene--map .map-detail-kicker{font-size:8px}
+  .scene--map .map-detail .map-status{font-size:10px}
+  .scene--map .city-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .scene--map .city-chip{padding:7px 4px;font-size:11px}
+  .scene--map .map-postcard{inset:9% 7%;width:86%;height:82%;padding:7px 9px;border-width:4px}
+  .scene--map .postcard-head strong{font-size:18px}
+  .scene--map .postcard-head span{font-size:9px}
+  .scene--map .postcard-close{right:4%;bottom:3%;font-size:10px;padding:5px 10px}
+  .scene--map .map-compass{font-size:23px;left:6px;top:5px}
+  .scene--map .map-credit{font-size:6px;left:6px;bottom:4px}
+}
+@media(max-width:380px){
+  .scene--map.scene--lomo{padding-inline:8px}
+  .scene--map .map-board.map-board--focus{border-width:4px;border-bottom-width:8px}
+  .scene--map .map-board .map-pin{width:20px;height:20px}
+  .scene--map .map-board .map-pin .pin-dot{width:12px;height:12px;font-size:7px}
+  .scene--map .map-board .map-pin .pin-caption{font-size:8px;padding:2px 4px}
+  .scene--map .map-detail .map-status{font-size:9px}
+  .scene--map .city-chip{font-size:10px;padding:6px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene--map .map-pin,.scene--map .city-chip{transition:none!important}
+}
+
+/* Calibrated romantic pixel atlas: vector geography remains the source of truth. */
+.scene--map .map-board.map-board--focus{background:#d5e7ed;border-color:#fffaf2;box-shadow:0 0 0 1px #e9c6bf,0 16px 36px #a96f7130,5px 7px 0 #ead9ce}
+.scene--map .map-board .map-atlas-svg{shape-rendering:geometricPrecision}
+.scene--map .map-board .map-landmarks{pointer-events:none}
+.scene--map .map-board .map-landmark{opacity:.96;filter:drop-shadow(0 1px 0 #fff8ef)}
+.scene--map .map-board .map-landmark path,.scene--map .map-board .map-landmark rect,.scene--map .map-board .map-landmark circle{vector-effect:non-scaling-stroke}
+.scene--map .map-board .map-pin{width:22px;height:22px;border:2px solid #fffaf3;border-radius:3px;background:#d97f91;box-shadow:2px 2px 0 #b86d7e,0 2px 7px #714c5630}
+.scene--map .map-board .map-pin .pin-dot{font-size:11px}
+.scene--map .map-board .map-pin.is-visited{background:#bd7184}
+.scene--map .map-board .flight-route{stroke:#e86f83;stroke-width:2.25;stroke-dasharray:2.1 2;filter:drop-shadow(0 1px 0 #fffaf2)}
+.scene--map .map-board .flight-plane text{fill:#c9697d;stroke:#fffaf2;stroke-width:1.1}
+.scene--map .map-compass{color:#c77b86}
+.scene--map .map-detail{background:#fffaf3;border-color:#e7c9c1;box-shadow:2px 3px 0 #ead8cf}
+.scene--map .city-chip{background:#fffaf4;border-color:#e6b9b6;box-shadow:2px 2px 0 #ead6ce}
+.scene--map .city-chip.is-visited{background:#f8e5e5}
+@media(max-width:840px){.scene--map .map-board .map-landmark{opacity:.9}.scene--map .map-board .map-pin{width:19px;height:19px}}
+
+/* The approved illustration is the map itself; only interactions remain as overlays. */
+.scene--map .map-layout{width:min(100%,900px);display:flex;flex-direction:column;gap:8px}
+.scene--map .map-board.map-board--focus{
+  position:relative;width:100%;height:auto;max-height:none;aspect-ratio:4/3;
+  margin:0;border:0!important;border-radius:0;transform:none!important;
+  overflow:hidden;background:transparent;box-shadow:none!important;isolation:isolate;
+}
+.scene--map .map-board.map-board--focus:before,
+.scene--map .map-board.map-board--focus:after{content:none!important;display:none!important}
+.scene--map .map-board .map-art-base{
+  position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  object-fit:fill;pointer-events:none;user-select:none;
+}
+.scene--map .map-board .map-atlas-svg{
+  position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;
+  overflow:visible;pointer-events:none;
+}
+.scene--map .map-board .flight-route{
+  fill:none;stroke:#e86f83;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:16 9;filter:drop-shadow(0 2px 1.5px #fff9f0);
+}
+.scene--map .map-board .flight-plane{filter:drop-shadow(2px 3px 2px #9b657799);pointer-events:none}
+.scene--map .map-board .flight-plane text{fill:#d76f83;stroke:#fff8ef;stroke-width:3;paint-order:stroke}
+.scene--map .map-board .map-pin{
+  z-index:5;width:30px;height:30px;padding:0;border:0;border-radius:0;
+  display:grid;place-items:center;overflow:visible!important;
+  background:transparent;box-shadow:none;transform:translate(-50%,-50%);
+}
+.scene--map .map-board .map-pin .pin-dot{
+  display:grid!important;place-items:center;width:19px;height:19px;
+  border:2px solid #fff9f0;border-radius:4px;color:#fff;font:12px/1 Georgia,serif;
+  background:linear-gradient(145deg,#e99aa7,#c96d83);
+  box-shadow:2px 2px 0 #ad6276,0 2px 6px #6f48522b;text-shadow:0 1px 1px #9e5067;
+}
+.scene--map .map-board .map-pin .pin-caption{
+  display:block!important;position:absolute;z-index:6;left:13px;top:-23px;
+  min-height:19px;padding:4px 7px;border:1px solid #e5aaa9;border-radius:2px;
+  color:#8d4f5d;background:#fffaf3;box-shadow:2px 2px 0 #e9c8bf;
+  font:600 11px/1.05 "Songti SC","Noto Serif CJK SC",serif;
+  letter-spacing:.04em;white-space:nowrap;pointer-events:none;text-shadow:none;
+}
+.scene--map .map-board .map-pin[data-pin="1"] .pin-caption{left:-10px;top:13px;transform:translateX(-100%)}
+.scene--map .map-board .map-pin[data-pin="2"] .pin-caption{left:13px;top:-22px}
+.scene--map .map-board .map-pin[data-pin="3"] .pin-caption{left:13px;top:12px}
+.scene--map .map-board .map-pin[data-pin="4"] .pin-caption{left:-10px;top:12px;transform:translateX(-100%)}
+.scene--map .map-board .map-pin[data-pin="5"] .pin-caption{left:-10px;top:12px;transform:translateX(-100%)}
+.scene--map .map-board .map-pin.is-visited .pin-dot{background:linear-gradient(145deg,#d98a9a,#b9677d)}
+.scene--map .map-board .map-pin.is-current .pin-dot{outline:2px solid #fff7e9;outline-offset:3px}
+.scene--map .map-postcard-overlay{z-index:12}
+.scene--map .map-finale{z-index:13}
+.scene--map .heart-flight-svg{pointer-events:none}
+@media(max-width:840px){
+  .scene--map .map-layout{width:100%;gap:7px}
+  .scene--map .map-board.map-board--focus{width:100%;aspect-ratio:4/3;border:0!important}
+  .scene--map .map-board .map-pin{width:23px;height:23px}
+  .scene--map .map-board .map-pin .pin-dot{width:16px;height:16px;font-size:10px}
+  .scene--map .map-board .map-pin .pin-caption{font-size:9px;min-height:16px;padding:3px 5px}
+}
+@media(max-width:380px){
+  .scene--map .map-board .map-pin{width:20px;height:20px}
+  .scene--map .map-board .map-pin .pin-dot{width:14px;height:14px;font-size:8px}
+  .scene--map .map-board .map-pin .pin-caption{font-size:8px;padding:2px 4px}
+}
+
+/* Give the approved postcard map the full desktop canvas; no empty former collage column. */
+@media(min-width:841px){
+  .scene--map{display:flex!important;flex-direction:column!important;align-items:center!important;gap:16px!important}
+  .scene--map .map-head{
+    grid-column:auto!important;grid-row:auto!important;display:flex!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    width:min(100%,640px)!important;max-width:640px!important;margin:0 auto!important;text-align:center!important;
+  }
+  .scene--map .map-layout{
+    grid-column:auto!important;grid-row:auto!important;width:min(100%,640px)!important;
+    max-width:640px!important;margin:0 auto!important;align-self:center!important;
+  }
+  .scene--map .city-picker{
+    grid-column:auto!important;grid-row:auto!important;width:min(100%,640px)!important;
+    max-width:640px!important;margin:0 auto!important;
+  }
+}
+
+/* V18 mobile polish: scoped overrides after earlier scrapbook styles. */
+.lomo-mini-art{display:block;width:100%;height:100%;overflow:visible}
+.lomo-home .lomo-feature-icon{display:block;width:46px;height:46px;margin:0 auto;flex:none;filter:drop-shadow(0 2px 1px #b77c8725)}
+.lomo-home .lomo-feature-go{display:grid;place-items:center;width:22px;height:22px;border:1px solid #c5a3a3;background:#fff8ef;border-radius:50%}
+.lomo-home .lomo-feature-go .lomo-mini-art{width:16px;height:16px}
+.lomo-home .lomo-paper-button>span{display:inline-flex;align-items:center;width:24px;height:24px;flex:none}
+.lomo-home .lomo-hero-stars{width:46px;height:46px;pointer-events:none}
+.lomo-home .lomo-lock-postcard>span{display:block;width:28px;height:28px;margin:auto}
+.scene--map .map-board .flight-route,.scene--map .heart-flight-dashes{
+ stroke:#c94969!important;stroke-width:17!important;stroke-dasharray:24 16;stroke-dashoffset:0;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:1;filter:drop-shadow(0 2px 1px #fff9f0)!important
+}
+.scene--map .journey-plane-art{fill:#c95170;stroke:#fff8ef;stroke-width:5;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 3px 2px #81506290)}
+@media(min-width:841px){.scene--map .map-board .flight-route,.scene--map .heart-flight-dashes{stroke-width:11!important;stroke-dasharray:19 13}}
+@media(max-width:380px){.scene--map .map-board .flight-route,.scene--map .heart-flight-dashes{stroke-width:20!important;stroke-dasharray:26 17}}
+.scene--phone .v8-unlock-reveal{padding:clamp(8px,2vw,24px);gap:clamp(8px,2vw,15px)}
+.scene--phone .v8-unlock-reveal strong{font-size:clamp(17px,3.6vw,34px);line-height:1.3;white-space:nowrap;letter-spacing:-.045em}
+.scene--phone .v8-unlock-reveal p{font-size:clamp(11px,2.5vw,16px);line-height:1.65;margin:0;max-width:100%;overflow-wrap:anywhere}
+.scene--phone .v8-unlock-reveal span{font-size:clamp(7px,1.8vw,10px);letter-spacing:.12em;line-height:1.5}
+@media(max-width:700px){
+ .lomo-home .lomo-feature-icon{width:36px;height:36px}
+ .lomo-home .lomo-feature-go{width:19px;height:19px}
+ .lomo-home .lomo-feature-go .lomo-mini-art{width:14px;height:14px}
+ .lomo-home .lomo-hero-stars{width:30px;height:30px}
+ .lomo-home .lomo-paper-button>span{width:21px;height:21px}
+ .v13-cake-ritual{order:0!important;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 12px!important;margin:0;box-shadow:0 3px 8px #956c6720}
+ .v13-cake-ritual>h3{font-size:17px!important;margin:0!important}
+ .v13-cake-ritual>p:not(.v13-match-hint){font-size:11px!important;margin:0!important}
+ .v13-cake-ritual>p:not(.v13-match-hint) br{display:none}
+ .v13-cake-ritual .v13-matchbox{min-height:50px;padding:3px 10px;max-width:none;width:100%}
+ .v13-cake-ritual .v13-matchbox-art{gap:2px}
+ .v13-cake-ritual .v13-matchbox-art i{display:none}
+ .v13-cake-ritual .v13-match-drag{height:48px;flex-basis:94px}
+ .v13-cake-ritual .v13-match-drag .v13-match-stick{top:20px}
+ .v13-cake-ritual .v13-match-drag .v13-match-tip{top:15px}
+ .v13-cake-ritual .v13-match-hint{height:34px;min-height:34px;max-height:34px;margin:0!important;font-size:10px!important;line-height:1.5}
+ .v13-cake-ritual .v13-cake-accessible{display:none}
+ .v13-cake-center{order:1!important}
+ .v13-cake-dedication{order:3!important}
+}
+
+/* Keep the airplane substantial even after the 1448-unit atlas is reduced to a phone. */
+.lomo-home .lomo-hero-stars{top:12%;left:10%}
+@media(max-width:700px){
+ .scene--map .journey-plane-art{transform:scale(1.42);transform-origin:0 0;transform-box:view-box}
+ .lomo-home .lomo-hero-stars{top:7%;left:7%}
+}
+
+.scene--map.scene--lomo .map-board.map-board--focus{aspect-ratio:4/3!important;max-height:none!important;background:#fff5ed!important}.scene--map.scene--lomo .map-board.map-board--focus .map-atlas-svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}.scene--map .map-board--focus:after{opacity:.12;}
