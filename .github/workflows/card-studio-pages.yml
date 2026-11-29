@@ -1,0 +1,83 @@
+name: Deploy standalone birthday card studio
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'cards.html'
+      - 'cards.css'
+      - 'cards.js'
+      - 'vendor/qrcode.min.js'
+      - 'vendor/qrcode-generator.LICENSE'
+      - 'assets/cards/**'
+      - '.github/workflows/card-studio-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: birthday-card-studio-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Assemble isolated static preview site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets/cards _site/vendor
+          cp cards.html _site/index.html
+          cp cards.css cards.js _site/
+          cp vendor/qrcode.min.js vendor/qrcode-generator.LICENSE _site/vendor/
+          cp assets/cards/*.avif _site/assets/cards/
+          touch _site/.nojekyll
+
+          # In the standalone preview, the header link goes to the source repository,
+          # not back to the preview's own index page.
+          sed -i 's|href="./index.html"|href="https://github.com/HardZionL/birthday-wish-template"|' _site/index.html
+          sed -i 's|aria-label="返回生日纪念册"|aria-label="打开项目仓库"|' _site/index.html
+          sed -i 's|← <span>返回纪念册</span>|← <span>项目仓库</span>|' _site/index.html
+
+      - name: Validate static site payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check _site/cards.js
+          node --check _site/vendor/qrcode.min.js
+          test -s _site/index.html
+          test -s _site/cards.css
+          test -s _site/cards.js
+          test -s _site/vendor/qrcode.min.js
+          test -s _site/vendor/qrcode-generator.LICENSE
+          test "$(find _site/assets/cards -maxdepth 1 -type f -name '*.avif' | wc -l)" -eq 5
+          grep -q "connect-src 'none'" _site/index.html
+          ! grep -q 'href="./index.html"' _site/index.html
+          echo "PASS: isolated card studio homepage, five templates, local QR library and restrictive CSP."
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy static card studio
+        id: deployment
+        uses: actions/deploy-pages@v4
